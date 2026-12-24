@@ -11,6 +11,20 @@ defaults:
       layout: "apuntes"
       author: "Anxo López Rodríguez"
       university: "Universidade de Vigo"
+      degree:
+        gl: "Grao en Intelixencia Artificial"
+        es: "Grado en Inteligencia Artificial"
+        en: "Degree in Artificial Intelligence"
       use_math: true
+# Cartafoles ocultos que si se deben publicar
+include:
+  - ".well-known"
+
+# Páxinas de proba: quedan no repositorio, pero non se publican
+exclude:
+  - gl/demo
+  - exemplo-apuntes.md
+  - assets/apuntes/demo.md
+
 plugins:
   - jekyll-sitemap

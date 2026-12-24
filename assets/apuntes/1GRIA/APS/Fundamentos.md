@@ -1,5 +1,6 @@
 ---
 layout: apuntes
+lang: es
 title: "Fundamentos del proc. de señales"
 subject: "Aplicación y procesamiento de la señal"
 use_math: true

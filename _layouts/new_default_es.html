@@ -60,6 +60,8 @@
 
     <script>
         (function() {
+            // Lembrar o idioma para as páxinas que ligan á raíz (/)
+            localStorage.setItem('lang', 'es');
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark');
@@ -79,7 +81,7 @@
     <!-- Header -->
     <header class="w-full max-w-7xl mx-auto px-6 py-6 flex justify-between items-center z-50 relative">
         <div class="text-xl font-bold tracking-tight theme-title">
-            <a href="{{ '/' | relative_url }}">Anxo López Rodríguez</a>
+            <a href="{{ '/es/' | relative_url }}">Anxo López Rodríguez</a>
         </div>
         
         <!-- Desktop menu -->
@@ -107,14 +109,14 @@
                         </div>
                     </div>
                 </div>
-                <button class="theme-text-social hover:opacity-80 ml-2" id="theme-toggle" aria-label="Toggle theme">
+                <button class="theme-text-social hover:opacity-80 ml-2" id="theme-toggle" aria-label="Cambiar tema">
                     <i class="fa-solid fa-moon text-lg"></i>
                 </button>
             </div>
         </nav>
 
         <!-- Mobile button -->
-        <button id="mobile-menu-open" class="md:hidden theme-text-social hover:opacity-80 p-2" aria-label="Open menu">
+        <button id="mobile-menu-open" class="md:hidden theme-text-social hover:opacity-80 p-2" aria-label="Abrir menú">
             <i class="fa-solid fa-bars text-2xl"></i>
         </button>
     </header>
@@ -123,7 +125,7 @@
     <div id="mobile-menu" class="fixed inset-y-0 right-0 w-72 theme-bg border-l theme-border-social z-50 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl md:hidden flex flex-col p-6 pointer-events-auto">
         <div class="flex justify-between items-center mb-8">
             <span class="text-sm font-bold theme-muted uppercase tracking-wider"></span>
-            <button id="mobile-menu-close" class="theme-text-social hover:opacity-80 p-2" aria-label="Close menu">
+            <button id="mobile-menu-close" class="theme-text-social hover:opacity-80 p-2" aria-label="Cerrar menú">
                 <i class="fa-solid fa-xmark text-2xl"></i>
             </button>
         </div>
@@ -156,9 +158,9 @@
             </div>
             <div class="flex items-center justify-between">
                 <span class="text-sm font-semibold theme-muted">Tema</span>
-                <button class="theme-text-social hover:opacity-80 flex items-center gap-2" id="mobile-theme-toggle" aria-label="Toggle theme">
+                <button class="theme-text-social hover:opacity-80 flex items-center gap-2" id="mobile-theme-toggle" aria-label="Cambiar tema">
                     <i class="fa-solid fa-moon text-lg"></i>
-                    <span class="text-sm font-semibold">Modo Oscuro</span>
+                    <span class="text-sm font-semibold">Modo oscuro</span>
                 </button>
             </div>
         </div>
@@ -199,11 +201,11 @@
             if (isDarkMode) {
                 desktopIcon.className = 'fa-solid fa-sun text-lg text-yellow-400';
                 mobileIcon.className = 'fa-solid fa-sun text-lg text-yellow-400';
-                mobileText.textContent = 'Light Mode';
+                mobileText.textContent = 'Modo claro';
             } else {
                 desktopIcon.className = 'fa-solid fa-moon text-lg theme-text-social';
                 mobileIcon.className = 'fa-solid fa-moon text-lg theme-text-social';
-                mobileText.textContent = 'Dark Mode';
+                mobileText.textContent = 'Modo oscuro';
             }
         }
 
@@ -218,11 +220,11 @@
             if (isDarkMode) {
                 desktopIcon.className = 'fa-solid fa-sun text-lg text-yellow-400';
                 mobileIcon.className = 'fa-solid fa-sun text-lg text-yellow-400';
-                mobileText.textContent = 'Light Mode';
+                mobileText.textContent = 'Modo claro';
             } else {
                 desktopIcon.className = 'fa-solid fa-moon text-lg theme-text-social';
                 mobileIcon.className = 'fa-solid fa-moon text-lg theme-text-social';
-                mobileText.textContent = 'Dark Mode';
+                mobileText.textContent = 'Modo oscuro';
             }
         });
 

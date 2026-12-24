@@ -210,16 +210,14 @@
             border-radius: 6px;
             overflow-x: auto;
             margin-bottom: 1rem;
-            border-left: 4px solid var(--accent-color);
         }
         
         blockquote {
             background: var(--blockquote-bg);
             padding: 1rem;
-            border-left: 4px solid var(--accent-color);
             margin: 1rem 0;
             font-style: italic;
-            border-radius: 0 6px 6px 0;
+            border-radius: 6px;
         }
         
         table {
@@ -276,6 +274,18 @@
         }
         
         @media print {
+            /* Imprimir sempre coas cores do modo claro */
+            [data-theme="dark"] {
+                --bg-color: #faf5ff;
+                --text-color: #4c1d95;
+                --heading-color: #581c87;
+                --accent-color: #8b5cf6;
+                --border-color: #d8b4fe;
+                --code-bg: #f3e8ff;
+                --blockquote-bg: #ede9fe;
+                --shadow: 0 4px 6px rgba(139, 92, 246, 0.1);
+            }
+
             body {
                 max-width: none;
                 padding: 0;
@@ -320,7 +330,7 @@
         <div class="document-subtitle">{{ page.subtitle }}</div>
         {% endif %}
         {% if page.subject %}
-        <div class="document-author">{{ page.subject }} - {{ page.university }}</div>
+        <div class="document-author">{% include apuntes-materia.html %}</div>
         {% endif %}
         {% if page.date %}
         <div class="document-date">{{ page.date | date: "%d/%m/%Y" }}</div>
@@ -370,15 +380,17 @@
             let sectionCounter = 0;
             let subsectionCounter = 0;
             
-            document.querySelectorAll('h2').forEach(function(h2) {
-                sectionCounter++;
-                subsectionCounter = 0;
-                h2.textContent = sectionCounter + '. ' + h2.textContent;
-            });
-            
-            document.querySelectorAll('h3').forEach(function(h3) {
-                subsectionCounter++;
-                h3.textContent = sectionCounter + '.' + subsectionCounter + '. ' + h3.textContent;
+            document.querySelectorAll('.document-content h2, .document-content h3').forEach(function(heading) {
+                let number;
+                if (heading.tagName === 'H2') {
+                    sectionCounter++;
+                    subsectionCounter = 0;
+                    number = sectionCounter + '. ';
+                } else {
+                    subsectionCounter++;
+                    number = sectionCounter + '.' + subsectionCounter + '. ';
+                }
+                heading.textContent = number + heading.textContent;
             });
             {% endif %}
             

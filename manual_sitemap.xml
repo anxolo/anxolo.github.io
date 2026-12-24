@@ -1,57 +1,12 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
+{%- assign paxinas = site.html_pages | where_exp: "p", "p.url != '/404.html'" | sort: "url" %}
+{%- for p in paxinas %}
   <url>
-    <loc>/index.html</loc>
+    <loc>{{ p.url | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc>
   </url>
-  <url>
-    <loc>/GLPI-AssistIA.html</loc>
-  </url>
-  <url>
-    <loc>/apuntes.html</loc>
-  </url>
-  <url>
-    <loc>/contactme.html</loc>
-  </url>
-  <url>
-    <loc>/en.html</loc>
-  </url>
-  <url>
-    <loc>/es.html</loc>
-  </url>
-  <url>
-    <loc>/gl.html</loc>
-  </url>
-
-  <!-- EN -->
-  <url>
-    <loc>/en/aboutme.html</loc>
-  </url>
-  <url>
-    <loc>/en/contactme.html</loc>
-  </url>
-  <url>
-    <loc>/en/notes.html</loc>
-  </url>
-  <url>
-    <loc>/en/projects.html</loc>
-  </url>
-  <url>
-    <loc>/en/projects/GLPI-AssistIA.html</loc>
-  </url>
-
-  <!-- ES -->
-  <url>
-    <loc>/es/apuntes.html</loc>
-  </url>
-  <url>
-    <loc>/es/contactme.html</loc>
-  </url>
-  <url>
-    <loc>/es/proyectos.html</loc>
-  </url>
-  <url>
-    <loc>/es/sobre-mi.html</loc>
-  </url>
-
+{%- endfor %}
 </urlset>

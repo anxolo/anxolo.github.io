@@ -489,7 +489,6 @@
             overflow-x: auto;
 
             border: 1px solid var(--border);
-            border-left: 3px solid var(--accent);
             border-radius: .7rem;
 
             background: var(--code-bg) !important;
@@ -562,8 +561,8 @@
             margin: 1.25rem 0;
             padding: .85rem 1rem;
 
-            border-left: 3px solid var(--accent);
-            border-radius: 0 .6rem .6rem 0;
+            border: 1px solid var(--border);
+            border-radius: .6rem;
 
             background: var(--quote-bg);
             color: var(--text-muted);
@@ -752,6 +751,23 @@
            ========================================================= */
 
         @media print {
+            /* Imprimir sempre coas cores do modo claro */
+            body.dark-mode {
+                --bg-body: #F8FAFC;
+                --bg-surface: #FFFFFF;
+                --text-title: #0F172A;
+                --text-body: #334155;
+                --text-muted: #64748B;
+                --accent: #6F7D95;
+                --accent-soft: #E2E8F0;
+                --border: #E2E8F0;
+                --code-bg: #F1F5F9;
+                --quote-bg: #F8FAFC;
+                --code-text: #334155;
+                --bg-footer: #6F7D95;
+                --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+            }
+
             @page {
                 size: A4;
                 margin: 18mm 16mm;
@@ -872,7 +888,7 @@
                     class="theme-control"
                     id="theme-toggle"
                     type="button"
-                    aria-label="{% if page.lang == 'en' %}Toggle dark mode% elsif page.lang == 'es' %}Cambiar a modo oscuro{% else %}Cambiar modo escuro{% endif %}">
+                    aria-label="{% if page.lang == 'en' %}Toggle dark mode{% elsif page.lang == 'es' %}Cambiar a modo oscuro{% else %}Cambiar modo escuro{% endif %}">
 
                     <i class="fa-solid fa-moon"></i>
 
@@ -924,7 +940,7 @@
 
             {% if page.subject %}
             <div class="document-author">
-                {{ page.subject }} - {{ page.university }}
+                {% include apuntes-materia.html %}
             </div>
             {% endif %}
 
@@ -1006,7 +1022,7 @@
                 {% if page.lang == 'en' %}
                     All rights reserved.
                 {% elsif page.lang == 'es' %}
-                    Tódos los derechos reservados.
+                    Todos los derechos reservados.
                 {% else %}
                     Todos os dereitos reservados.
                 {% endif %}
@@ -1094,8 +1110,8 @@
             themeToggle.setAttribute(
                 'aria-label',
                 dark
-                    ? '{% if page.lang == "en" %}Switch to light mode{% else %}Cambiar ao modo claro{% endif %}'
-                    : '{% if page.lang == "en" %}Switch to dark mode{% else %}Cambiar ao modo escuro{% endif %}'
+                    ? '{% if page.lang == "en" %}Switch to light mode{% elsif page.lang == "es" %}Cambiar a modo claro{% else %}Cambiar ao modo claro{% endif %}'
+                    : '{% if page.lang == "en" %}Switch to dark mode{% elsif page.lang == "es" %}Cambiar a modo oscuro{% else %}Cambiar ao modo escuro{% endif %}'
             );
         }
 
@@ -1157,30 +1173,21 @@
 
 
                 document
-                    .querySelectorAll('.document-content h2')
-                    .forEach(function (h2) {
+                    .querySelectorAll('.document-content h2, .document-content h3')
+                    .forEach(function (heading) {
 
-                        sectionCounter++;
-                        subsectionCounter = 0;
+                        let number;
 
-                        h2.textContent =
-                            sectionCounter + '. ' + h2.textContent;
+                        if (heading.tagName === 'H2') {
+                            sectionCounter++;
+                            subsectionCounter = 0;
+                            number = sectionCounter + '. ';
+                        } else {
+                            subsectionCounter++;
+                            number = sectionCounter + '.' + subsectionCounter + '. ';
+                        }
 
-                    });
-
-
-                document
-                    .querySelectorAll('.document-content h3')
-                    .forEach(function (h3) {
-
-                        subsectionCounter++;
-
-                        h3.textContent =
-                            sectionCounter +
-                            '.' +
-                            subsectionCounter +
-                            '. ' +
-                            h3.textContent;
+                        heading.textContent = number + heading.textContent;
 
                     });
 
