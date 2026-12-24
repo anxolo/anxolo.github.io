@@ -60,6 +60,8 @@
 
     <script>
         (function() {
+            // Lembrar o idioma para as páxinas que ligan á raíz (/)
+            localStorage.setItem('lang', 'en');
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark');
@@ -79,7 +81,7 @@
     <!-- Header -->
     <header class="w-full max-w-7xl mx-auto px-6 py-6 flex justify-between items-center z-50 relative">
         <div class="text-xl font-bold tracking-tight theme-title">
-            <a href="{{ '/' | relative_url }}">Anxo López Rodríguez</a>
+            <a href="{{ '/en/' | relative_url }}">Anxo López Rodríguez</a>
         </div>
         
         <!-- Desktop menu -->
