@@ -1,19 +1,10 @@
 ---
 layout: new_apuntamentos
+title: "Tema 3 - Eficiencia"
+subject: "Programación II"
 lang: gl
 use_math: true
 ---
-
-
-
-# Tema 3 - Eficiencia
-*Programación II - 1º Grao en Inteligencia Artificial*
-
-*Anxo López Rodríguez*
-
-*Escola Superior de Enxeñaría Informática - Universidade de Vigo*
-
------
 
 ### Tema 3: Análise da eficiencia de algoritmos
 

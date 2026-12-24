@@ -1,17 +1,9 @@
 ---
 layout: new_apuntamentos
+title: "T1 - Introducción a las computadoras"
+subject: "Introducción a los computadores"
 lang: es
 use_math: true
----
-
-
-# T1 - Introducción a las computadoras
-*IC - 1.º Grado en Inteligencia Artificial*
-
-*Anxo López Rodríguez*
-
-*Escuela Superior de Enxeñaría Informática - Universidade de Vigo*
-
 ---
 
 ### Sistema informático

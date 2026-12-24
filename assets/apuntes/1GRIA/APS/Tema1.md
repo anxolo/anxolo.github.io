@@ -1,16 +1,9 @@
 ---
 layout: new_apuntamentos
+title: "T1: Adquisición y Procesamiento de la Señal"
+subject: "Aplicación y procesamiento de la señal"
 lang: es
 use_math: true
----
-
-# T1: Adquisición y Procesamiento de la Señal
-*1.º Grado en Inteligencia Artificial*
-
-*Anxo López Rodríguez*
-
-*Escuela Superior de Ingeniería Informática - Universidade de Vigo*
-
 ---
 
 ## Digitalización de Señales

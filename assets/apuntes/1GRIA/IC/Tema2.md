@@ -1,21 +1,11 @@
 ---
 layout: new_apuntamentos
+title: "T2 - Sistemas de numeración"
+subject: "Introducción a los computadores"
 lang: es
 use_math: true
 ---
 
-
-# T2 - Sistemas de numeración
-*IC - 1.º Grado en Inteligencia Artificial*
-
-*Anxo López Rodríguez*
-
-*Escuela Superior de Enxeñaría Informática - Universidade de Vigo*
-
----
-
-
-### Tema 2 - Sistemas de Numeración
 Os números son cruciais na informática, xa que son a forma que temos de almacenar datos nun ordenador (Por ex. codificación en Binario).
 
 Un Número é unha representación dun valor o cal lle podemos aplicar certas operacións aritméticas (suma, resta). Dentro deles atopamos os naturais (0 a ∞), negativos, enteiros (Neg. e positivos) ou racionais (Enteiros ou cocientes de 2 enteiros - Fraccións). 

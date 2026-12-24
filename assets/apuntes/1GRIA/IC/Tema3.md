@@ -1,18 +1,9 @@
 ---
 layout: new_apuntamentos
+title: "T3 - Hardware"
+subject: "Introducción a los computadores"
 lang: es
 use_math: true
----
-
-
-
-# T3 - Hardware
-*IC - 1.º Grado en Inteligencia Artificial*
-
-*Anxo López Rodríguez*
-
-*Escuela Superior de Enxeñaría Informática - Universidade de Vigo*
-
 ---
 
 ## Placa base / Motherboard
