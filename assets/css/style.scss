@@ -262,15 +262,6 @@ body {
     }
 }
 
-.highlight {
-    color: var(--accent-color);
-    font-weight: 700;
-    background: linear-gradient(135deg, var(--accent-color), #8b5cf6);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
 /* Imaxe de perfil */
 .profile-image {
     width: 100%;
@@ -625,5 +616,103 @@ body {
     .px-6 {
         padding-left: 1rem !important;
         padding-right: 1rem !important;
+    }
+}
+
+
+/* Páxina de proxecto: GLPI AssistIA */
+.glpi-hero {
+    background: url('/assets/pictures/glpi/portada.png') center / cover;
+}
+
+.glpi-hero-overlay {
+    background: rgba(15, 23, 42, 0.7);
+}
+
+.glpi-illustration {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 0.75rem;
+}
+
+.glpi-link {
+    display: inline-block;
+    color: #7ba1a1;
+    font-weight: 600;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.glpi-video {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.75rem;
+    overflow: hidden;
+
+    iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.glpi-slider {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 0.75rem;
+
+    .slides {
+        display: flex;
+        align-items: center;
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+    }
+
+    .slider-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background: #6f7d95;
+        color: #ffffff;
+        cursor: pointer;
+        transition: opacity 0.15s ease;
+
+        &:hover {
+            opacity: 0.85;
+        }
+    }
+
+    .prev-btn { left: 0.75rem; }
+    .next-btn { right: 0.75rem; }
+}
+
+.dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: rgba(128, 128, 128, 0.4);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &.active-dot,
+    &:hover {
+        background: #6f7d95;
     }
 }
