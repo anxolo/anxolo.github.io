@@ -1,11 +1,11 @@
 {%- if page.erasmus -%}
 {%- assign centro = "ISCTE - Instituto Universitario de Lisboa" -%}
 {%- if page.lang == 'en' -%}
-Notes for the course {{ page.subject }}, taken on Erasmus at {{ centro }}
+Notes for the course {{ page.subject }}, taken at {{ centro }}
 {%- elsif page.lang == 'es' -%}
-Apuntes de la asignatura {{ page.subject }}, cursada de Erasmus en el {{ centro }}
+Apuntes de la asignatura {{ page.subject }}, cursada en el {{ centro }}
 {%- else -%}
-Apuntamentos da materia {{ page.subject }}, cursada de Erasmus no {{ centro }}
+Apuntamentos da materia {{ page.subject }}, cursada no {{ centro }}
 {%- endif -%}
 {%- elsif page.lang == 'en' -%}
 Notes for the course {{ page.subject }} of the {{ page.degree.en }} at the {{ page.university }}
