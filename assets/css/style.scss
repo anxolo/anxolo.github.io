@@ -637,6 +637,72 @@ body {
     border-radius: 0.75rem;
 }
 
+.glpi-timeline {
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0.75rem;
+        width: 2px;
+        transform: translateX(-50%);
+        background: rgba(128, 128, 128, 0.4);
+    }
+}
+
+.glpi-timeline-item {
+    position: relative;
+    padding: 0 0 1.5rem 2.75rem;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0.125rem;
+        left: 0;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        background: #6f7d95;
+    }
+
+    &:last-child {
+        padding-bottom: 0;
+    }
+}
+
+/* En pantallas anchas, liña centrada e prototipos a ambos lados */
+@media (min-width: 768px) {
+    .glpi-timeline::before {
+        left: 50%;
+    }
+
+    .glpi-timeline-item {
+        width: 50%;
+        padding-left: 0;
+        padding-right: 2.75rem;
+        text-align: right;
+
+        &::before {
+            left: auto;
+            right: -0.75rem;
+        }
+
+        &:nth-child(even) {
+            margin-left: 50%;
+            padding-left: 2.75rem;
+            padding-right: 0;
+            text-align: left;
+
+            &::before {
+                left: -0.75rem;
+                right: auto;
+            }
+        }
+    }
+}
+
 .glpi-link {
     display: inline-block;
     color: #7ba1a1;
