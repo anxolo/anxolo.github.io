@@ -31,7 +31,7 @@ trans_en: "/en/projects/GLPI-AssistIA"
                         <img src="/assets/pictures/glpi/viñeta1.png" alt="Información adicional" class="glpi-illustration">
                     </div>
                     <div class="w-full md:w-2/3 space-y-4">
-                        <h2 class="text-2xl font-bold mb-4">Caso de uso</h2>
+                        <h2 class="text-2xl font-bold mb-4 text-center md:text-left">Caso de uso</h2>
                         <p class="opacity-90 leading-relaxed">La gestión de incidencias, especialmente en departamentos de IT, requiere de tareas que muchas veces son repetitivas como revisar wikis, documentación o la ejecución de comandos de verificación a determinados servidores. GLPI AssistIA busca servir como base para reducir toda esta carga de trabajo proporcionando un informe previo de la incidencia a tratar. Una vez se registra una incidencia en el sistema, esta se envía a un servidor (GLPI AssistIA Server) que busca toda la información relacionada y que genera un informe con posibles soluciones. Este informe estará visible para el agente que trate esta incidencia como una nota privada en el momento que tome el caso, para que solo se tenga que preocupar en brindar el mejor servicio posible al cliente.</p>
                     </div>
                 </div>
@@ -40,28 +40,18 @@ trans_en: "/en/projects/GLPI-AssistIA"
             <section class="rounded-xl shadow-lg p-8 text-left" style="background-color: var(--card-bg); color: var(--text-color);">
                 <h2 class="text-2xl font-bold mb-4">Evolución de los Agentes</h2>
                 <p class="opacity-90 leading-relaxed mb-6">Los agentes de GLPI AssistIA han evolucionado a través de varios prototipos, cada uno añadiendo nuevas funcionalidades y capacidades para mejorar la gestión de incidencias. A continuación, se describen los principales hitos en esta evolución:</p>
-                <div class="relative space-y-6">
-                    <div class="absolute left-3 top-0 h-full w-0.5" style="background-color: var(--text-color); opacity: 0.2;"></div>
-                    <div class="flex items-start space-x-4">
-                        <div class="relative flex-shrink-0 w-6 h-6 rounded-full z-10" style="background-color:#6f7d95;"></div>
-                        <div class="flex-grow">
-                            <h3 class="text-xl font-semibold">Prototipo 1</h3>
-                            <p class="opacity-90 leading-relaxed mt-2">Se implementó un agente básico con una sola función de resumen para un ticket de GLPI, enviando el resultado a un archivo en el servidor.</p>
-                        </div>
+                <div class="glpi-timeline">
+                    <div class="glpi-timeline-item">
+                        <h3 class="text-xl font-semibold mb-2">Prototipo 1</h3>
+                        <p class="opacity-90 leading-relaxed">Se implementó un agente básico con una sola función de resumen para un ticket de GLPI, enviando el resultado a un archivo en el servidor.</p>
                     </div>
-                    <div class="flex items-start space-x-4">
-                        <div class="relative flex-shrink-0 w-6 h-6 rounded-full z-10" style="background-color:#6f7d95;"></div>
-                        <div class="flex-grow">
-                            <h3 class="text-xl font-semibold">Prototipo 2</h3>
-                            <p class="opacity-90 leading-relaxed mt-2">Se introdujo la capacidad de realizar un ping a una dirección IP proporcionada en el ticket y se mejoró la lectura de la documentación de Wiki.js. Esto permitió al agente responder de manera más efectiva a incidentes de conectividad.</p>
-                        </div>
+                    <div class="glpi-timeline-item">
+                        <h3 class="text-xl font-semibold mb-2">Prototipo 2</h3>
+                        <p class="opacity-90 leading-relaxed">Se introdujo la capacidad de realizar un ping a una dirección IP proporcionada en el ticket y se mejoró la lectura de la documentación de Wiki.js. Esto permitió al agente responder de manera más efectiva a incidentes de conectividad.</p>
                     </div>
-                    <div class="flex items-start space-x-4">
-                        <div class="relative flex-shrink-0 w-6 h-6 rounded-full z-10" style="background-color:#6f7d95;"></div>
-                        <div class="flex-grow">
-                            <h3 class="text-xl font-semibold">Prototipo 3</h3>
-                            <p class="opacity-90 leading-relaxed mt-2">Se integraron múltiples agentes con roles específicos (Analista, Resolutor) y se implementó un flujo de trabajo para que los agentes pudieran interactuar y colaborar en la resolución de problemas más complejos. Se introdujo el concepto de un bus de datos MCP.</p>
-                        </div>
+                    <div class="glpi-timeline-item">
+                        <h3 class="text-xl font-semibold mb-2">Prototipo 3</h3>
+                        <p class="opacity-90 leading-relaxed">Se integraron múltiples agentes con roles específicos (Analista, Resolutor) y se implementó un flujo de trabajo para que los agentes pudieran interactuar y colaborar en la resolución de problemas más complejos. Se introdujo el concepto de un bus de datos MCP.</p>
                     </div>
                 </div>
             </section>
@@ -95,7 +85,7 @@ trans_en: "/en/projects/GLPI-AssistIA"
             </section>
 
             <section class="rounded-xl shadow-lg p-8 text-left" style="background-color: var(--card-bg); color: var(--text-color);">
-                <h2 class="text-2xl font-bold mb-4">Configuración y Ejemplo de Uso</h2>
+                <h2 class="text-2xl font-bold mb-4 text-center">Configuración y Ejemplo de Uso</h2>
                 <div class="glpi-video">
                     <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Me0OWoNrdao?si=thh1uUtsR9nxoE9K" title="YouTube video player" width="560"></iframe>
                 </div>
@@ -152,9 +142,9 @@ trans_en: "/en/projects/GLPI-AssistIA"
             </section>
 
             <section class="rounded-xl shadow-lg p-8 text-left" style="background-color: var(--card-bg); color: var(--text-color);">
-                <h2 class="text-2xl font-bold mb-4">Colaboración</h2>
-                <p class="opacity-90 leading-relaxed mb-4">Este proyecto ha sido posible gracias al programa de Becas de Verano de ANFAIA y la colaboración de Aitire.</p>
-                <a href="https://anfaia.org" target="_blank" rel="noopener noreferrer" class="inline-block">
+                <h2 class="text-2xl font-bold mb-4 text-center">Colaboración</h2>
+                <p class="opacity-90 leading-relaxed mb-8 text-center">Este proyecto ha sido posible gracias al programa de Becas de Verano de ANFAIA y la colaboración de Aitire.</p>
+                <a href="https://anfaia.org" target="_blank" rel="noopener noreferrer" class="block w-28 mx-auto">
                     <img src="/assets/pictures/glpi/anfaia.png" alt="Logo de ANFAIA" class="w-28 h-auto rounded-lg">
                 </a>
             </section>
