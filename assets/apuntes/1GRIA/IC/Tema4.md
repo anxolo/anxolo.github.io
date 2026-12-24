@@ -1,19 +1,11 @@
 ---
 layout: new_apuntamentos
+title: "T4 - Procesos"
+subject: "Introducción a los computadores"
 lang: es
 use_math: true
 ---
 
-
-
-# T4 - Procesos
-*IC - 1.º Grado en Inteligencia Artificial*
-
-*Anxo López Rodríguez*
-
-*Escuela Superior de Enxeñaría Informática - Universidade de Vigo*
-
----
 ## Multiprogramación
 Técnica que oermite que varios programas se alojen en la memoria principal de forma simultanea. La cantidad de programas que pueden estar presentes al mismo tiempo se llama **grado de multiprogramación**
 

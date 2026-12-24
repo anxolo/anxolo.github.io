@@ -1,17 +1,10 @@
 ---
 layout: apuntes
+title: "Fundamentos del proc. de señales"
+subject: "Aplicación y procesamiento de la señal"
 use_math: true
 ---
 
-
-# Fundamentos del proc. de señales
-*APS - 1.º Grado en Inteligencia Artificial*
-
-*Anxo López Rodríguez*
-
-*Escuela Superior de Enxeñaría Informática - Universidade de Vigo*
-
----
 # Fundamentos del procesamiento digital de señales
 
 ## Procesamiento Digital de Señales (DSP)

@@ -1,17 +1,9 @@
 ---
 layout: new_apuntamentos
+title: "T2: Acondicionamiento de Señal y Conversión Analógico-Digital"
+subject: "Aplicación y procesamiento de la señal"
 lang: es
 use_math: true
----
-
-
-# T2: Acondicionamiento de Señal y Conversión Analógico-Digital
-*APS - 1.º Grado en Inteligencia Artificial*
-
-*Anxo López Rodríguez*
-
-*Escuela Superior de Ingeniería Informática - Universidade de Vigo*
-
 ---
 
 ### Aplicación de Filtrado

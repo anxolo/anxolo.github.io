@@ -1,17 +1,9 @@
 ---
 layout: new_apuntamentos
+title: "T3: Muestreo, Cuantización y Reconstrucción"
+subject: "Aplicación y procesamiento de la señal"
 lang: es
-
 use_math: true
----
-
-# T3: Muestreo, Cuantización y Reconstrucción
-*APS - 1.º Grado en Inteligencia Artificial*
-
-*Anxo López Rodríguez*
-
-*Escuela Superior de Ingeniería Informática - Universidade de Vigo*
-
 ---
 
 ## 1. Muestreo

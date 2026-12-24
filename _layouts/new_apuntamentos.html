@@ -922,13 +922,11 @@
             {% endif %}
 
 
+            {% if page.subject %}
             <div class="document-author">
-                {% if page.lang == 'en' %}
-                    By Anxo López Rodríguez
-                {% else %}
-                    Por Anxo López Rodríguez
-                {% endif %}
+                {{ page.subject }} - {{ page.university }}
             </div>
+            {% endif %}
 
 
             {% if page.date %}

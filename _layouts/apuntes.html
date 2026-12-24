@@ -319,7 +319,9 @@
         {% if page.subtitle %}
         <div class="document-subtitle">{{ page.subtitle }}</div>
         {% endif %}
-        <div class="document-author">Anxo López Rodríguez</div>
+        {% if page.subject %}
+        <div class="document-author">{{ page.subject }} - {{ page.university }}</div>
+        {% endif %}
         {% if page.date %}
         <div class="document-date">{{ page.date | date: "%d/%m/%Y" }}</div>
         {% endif %}

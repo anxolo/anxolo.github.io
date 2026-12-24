@@ -1,19 +1,11 @@
 ---
 layout: new_apuntamentos
+title: "T6 - Trabajar con procesos"
+subject: "Introducción a los computadores"
 lang: es
 use_math: true
 ---
 
-
-
-# T6 - Trabajar con procesos
-*IC - 1.º Grado en Inteligencia Artificial*
-
-*Anxo López Rodríguez*
-
-*Escuela Superior de Enxeñaría Informática - Universidade de Vigo*
-
----
 # Procesos en linux
 Juegan un papel muy importante ya que son los que consumen recursos de hardware en entornos de producción. Estos procesos y la gestión del sistema sobre ellos hacen posible que el servidor funcione sin necesidad de reiniciar tras un cambio o actualización importante. Es por ello que Linux se usa en el 90% de los servidores a nivel mundial.
 ## Foreground
