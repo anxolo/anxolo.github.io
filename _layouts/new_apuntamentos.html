@@ -33,7 +33,7 @@
                 }
             },
             options: {
-                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
                 ignoreHtmlClass: 'tex2jax_ignore',
                 processHtmlClass: 'tex2jax_process'
             }
@@ -606,13 +606,55 @@
         }
 
         .document-content th {
-            background: var(--accent);
+            background: #475569;
             color: #fff;
             font-weight: 700;
         }
 
         .document-content tr:last-child td {
             border-bottom: 0;
+        }
+
+        /* Táboas anchas: desprazamento horizontal en pantallas pequenas */
+        .document-content .table-scroll {
+            overflow-x: auto;
+        }
+
+        .document-content .table-scroll table {
+            min-width: 34rem;
+        }
+
+        .document-content th strong,
+        .document-content th em,
+        .document-content th a,
+        .document-content th .MathJax {
+            color: #fff !important;
+        }
+
+        /* Figuras con pé de imaxe */
+        .document-content figure {
+            margin: 1.75rem 0;
+            text-align: center;
+        }
+
+        .document-content figure img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 34rem;
+            margin: 0 auto;
+            padding: .6rem;
+
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: .7rem;
+        }
+
+        .document-content figcaption {
+            margin-top: .6rem;
+            color: var(--text-muted);
+            font-size: .9rem;
         }
 
         /* =========================================================
