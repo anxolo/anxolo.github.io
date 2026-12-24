@@ -11,6 +11,10 @@ defaults:
       layout: "apuntes"
       author: "Anxo López Rodríguez"
       university: "Universidade de Vigo"
+      degree:
+        gl: "Grao en Intelixencia Artificial"
+        es: "Grado en Inteligencia Artificial"
+        en: "Degree in Artificial Intelligence"
       use_math: true
 # Cartafoles ocultos que si se deben publicar
 include:

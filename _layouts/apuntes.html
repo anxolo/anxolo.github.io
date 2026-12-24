@@ -330,7 +330,7 @@
         <div class="document-subtitle">{{ page.subtitle }}</div>
         {% endif %}
         {% if page.subject %}
-        <div class="document-author">{{ page.subject }} - {{ page.university }}</div>
+        <div class="document-author">{% include apuntes-materia.html %}</div>
         {% endif %}
         {% if page.date %}
         <div class="document-date">{{ page.date | date: "%d/%m/%Y" }}</div>

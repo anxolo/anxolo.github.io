@@ -716,3 +716,33 @@ body {
         background: #6f7d95;
     }
 }
+
+
+/* Tarxetas de materias no índice de apuntamentos */
+.subject-card {
+    padding: 0 1rem 1rem;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: rgba(128, 128, 128, 0.1);
+    color: var(--text-color);
+    text-align: left;
+
+    h3 {
+        margin: 0 -1rem 0.75rem;
+        padding: 0.6rem 1rem;
+        background-color: var(--subject-color);
+        color: #ffffff;
+        font-size: 1.05rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+}
+
+.subject-terra { --subject-color: #a0624f; }
+.subject-purple { --subject-color: #75698f; }
+.subject-green { --subject-color: #5a7a54; }
+.subject-blue { --subject-color: #5b72a0; }
+.subject-teal { --subject-color: #4a7878; }
+.subject-ochre { --subject-color: #866b3a; }
+.subject-slate { --subject-color: #5f6d85; }
+.subject-rose { --subject-color: #9a5b74; }
