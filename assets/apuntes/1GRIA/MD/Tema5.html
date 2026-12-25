@@ -1,0 +1,32 @@
+---
+layout: new_apuntamentos
+title: "T5 - Principios básicos de combinatoria"
+subject: "Matemática Discreta"
+lang: gl
+use_math: true
+pdf: "pdf/T5-principios-basicos-de-combinatoria.pdf"
+---
+{% raw %}
+<h2 id="regra-do-produto">Regra do produto</h2>
+<p>Se hai dúas <strong>tarefas relacionadas</strong>, unha que se fai de $n_1$ formas e a segunda de $n_2$ formas, o total é <span style="white-space:nowrap">$n_1\cdot n_2$.</span></p>
+<p>Por exemplo, se $A$ se fai de 4 formas e $B$ de 2 formas, para cada unha das 2 formas de $B$ hai 4 de <span style="white-space:nowrap">$A$,</span> en total <span style="white-space:nowrap">$4+4=8$:</span></p>
+<figure>
+<img src="img/tema5-1.svg" alt="Árbore da regra do produto: catro opcións para cada unha das dúas formas de B" width="288" height="112" loading="lazy">
+</figure>
+
+<h2 id="regra-da-suma">Regra da suma</h2>
+<p>Se unha tarefa se realiza de $n_1$ formas, a segunda de $n_2$ formas e son <strong>incompatibles</strong>, hai $n_1+n_2$ formas de facelas.</p>
+
+<h2 id="principio-do-complementario">Principio do complementario</h2>
+<p>Se unha tarefa se pode realizar de $n_1$ formas e, <strong>esixindo unha condición</strong>, de $n_2$ formas (sendo <span style="white-space:nowrap">$n_1\geq n_2$),</span> o número de veces que se pode realizar a tarefa con dita propiedade é <span style="white-space:nowrap">$n_1-n_2$.</span></p>
+
+<h2 id="principio-de-inclusión-exclusión">Principio de inclusión-exclusión</h2>
+<p>Se unha tarefa se realiza de $n_1$ formas, outra de $n_2$ formas, e ambas simultaneamente de $n_{12}$ formas, hai $$n_1+n_2-n_{12}$$ formas de realizar unha das dúas tarefas. É o mesmo que <span style="white-space:nowrap">$A+B-A\cap B$:</span></p>
+<figure>
+<img src="img/tema5-2.svg" alt="Diagrama de Venn coa intersección de A e B sombreada" width="139" height="89" loading="lazy">
+</figure>
+
+<h2 id="principio-do-pombal">Principio do pombal</h2>
+<p>Se $k+1$ ou máis obxectos se colocan en $k$ caixas, existe polo menos unha caixa con dous ou máis obxectos.</p>
+<p>Se colocamos $n$ obxectos en $k$ caixas, polo menos unha caixa ten $\left\lceil\dfrac nk\right\rceil$ obxectos ou máis.</p>
+{% endraw %}

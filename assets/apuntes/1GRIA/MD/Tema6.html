@@ -1,0 +1,79 @@
+---
+layout: new_apuntamentos
+title: "T6 - Combinatoria"
+subject: "Matemática Discreta"
+lang: gl
+use_math: true
+pdf: "pdf/T6-combinatoria.pdf"
+---
+{% raw %}
+<h2 id="permutacións-ordenar-elementos">Permutacións: ordenar elementos</h2>
+
+<h3 id="permutacións">Permutacións</h3>
+<p>As <strong>permutacións</strong> son todas as ordenacións (sen repetición) ou posibilidades de ordenar os elementos dun conxunto. O seu número vén dado por $$P_n=n!$$</p>
+<p><strong>Exemplo.</strong> De cantas formas se poden ordenar 4 alumnos en 4 postos? <span style="white-space:nowrap">$P_4=4!=24$:</span> <span style="white-space:nowrap">$a_1a_2a_3a_4$,</span> $a_2a_1a_4a_3$… Do mesmo xeito, <span style="white-space:nowrap">$P_3=3!=6$.</span></p>
+
+<h3 id="permutacións-con-repetición">Permutacións con repetición</h3>
+<p>Son as disposicións ordenadas de $n$ elementos de modo que os obxectos dun determinado tipo son indistinguibles. Divídese o factorial total entre o factorial do número de repeticións de cada elemento: $$PR_n^{n_1,n_2,\dots,n_k}=\frac{n!}{n_1!\cdot n_2!\cdots n_k!}$$ onde $n$ é o número de letras e $n_1,\dots,n_k$ o número de repeticións de cada elemento.</p>
+<p><strong>Exemplo.</strong> Formas de ordenar PAPAYA, tendo en conta que as dúas P contan coma un elemento e as A coma 3: $$PR_6^{2,3,1}=\frac{6!}{2!\,3!\,1!}=60$$</p>
+<p><strong>Exemplo.</strong> Repartir estudantes en habitacións de 3, 2, 2 e 1: $$PR_8^{3,2,2,1}=\frac{8!}{3!\,2!\,2!\,1!}$$ Ollo: este caso é igual ca o das letras. Igual que PAPAYA non cambia ao trocar dúas A de sitio, tampouco cambia o reparto ao trocar os estudantes dunha mesma habitación: $$\underset{1\,2\,3\,4\,5\,6}{\text{PAPAYA}}=\underset{1\,4\,3\,2\,5\,6}{\text{PAPAYA}}\qquad\qquad1\,2\,3\mid4\,5\mid6\,7\mid8\;=\;1\,3\,2\mid5\,4\mid7\,6\mid8$$</p>
+
+<h2 id="variacións-agrupar-elementos">Variacións: agrupar elementos</h2>
+<p>Nas variacións, a orde importa: <span style="white-space:nowrap">$(1,2)\neq(2,1)$.</span></p>
+
+<h3 id="variacións-sen-repetición">Variacións sen repetición</h3>
+<p>As <strong>variacións de repetición</strong> de orde $r$ dun conxunto de $n$ elementos son todas as combinacións de tamaño $r$ posibles, sen repetición. Por exemplo, de orde 2 en <span style="white-space:nowrap">$\{1,2,3,4\}$:</span> $(1,2),(2,3),(1,4)\dots$ $$V_{n,r}=\frac{n!}{(n-r)!}\qquad\qquad V_{4,2}=\frac{4!}{2!}=12$$</p>
+<p><strong>Exemplo.</strong> Cantas bandeiras tricolores se poden facer coas 7 cores do arco da vella? $$V_{7,3}=\frac{7!}{(7-3)!}$$</p>
+
+<h3 id="variacións-con-repetición">Variacións con repetición</h3>
+<p>Unha <strong>variación con repetición</strong> de orde $r$ dun conxunto de $n$ elementos é unha sucesión de tamaño $r$ de elementos do conxunto, onde os elementos se poden repetir. Por exemplo, de orde 3 en <span style="white-space:nowrap">$\{N,O\}$:</span> <span style="white-space:nowrap">$NNN$,</span> $NNO$… $$VR_{n,r}=n^r\qquad\qquad VR_{2,3}=2^3=8$$ onde $n$ son os elementos e $r$ a lonxitude.</p>
+<p><strong>Exemplo.</strong> Cantos números binarios se poden formar con 6 díxitos? <span style="white-space:nowrap">$VR_{2,6}=2^6=64$.</span></p>
+<p><strong>Exemplo.</strong> Cantas cadeas de lonxitude 3 se poden facer con N, E, S? <span style="white-space:nowrap">$VR_{3,3}=3^3=27$.</span></p>
+
+<h2 id="combinacións-formar-grupos-ou-conxuntos">Combinacións: formar grupos ou conxuntos</h2>
+<p>Ollo: a diferenza das variacións, aquí non importa a orde: <span style="white-space:nowrap">$\{1,2\}=\{2,1\}$.</span></p>
+
+<h3 id="combinacións-sen-repetición">Combinacións sen repetición</h3>
+<p>Unha <strong>combinación</strong> de orde $r$ dun conxunto de $n$ elementos é un subconxunto de tamaño $r$ do conxunto. Por exemplo, de orde 2 en <span style="white-space:nowrap">$\{1,2,3\}$:</span> <span style="white-space:nowrap">$\{1,2\},\{1,3\},\{2,3\}$.</span> $$C_{n,r}=\binom nr=\frac{n!}{(n-r)!\cdot r!}\qquad\qquad C_{3,2}=\binom32=\frac{3!}{(3-2)!\cdot2!}=3$$ onde $n$ é o número de elementos e $r$ a orde.</p>
+<p><strong>Exemplo.</strong> Número de mans de póker (grupos de 5) que se poden facer cunha baralla de 52 naipes: $$C_{52,5}=\binom{52}5=\frac{52!}{(52-5)!\,5!}$$ E con 3 ases? Unha baralla ten 4 ases, dos que collo 3, e para as outras dúas cartas resto os ases á baralla: $$C_{4,3}\cdot C_{45,2}=\binom43\binom{45}2$$</p>
+
+<h3 id="combinacións-con-repetición">Combinacións con repetición</h3>
+<p>Unha <strong>combinación con repetición</strong> de orde $r$ dun conxunto de $n$ elementos é unha colección de tamaño $r$ dos elementos do conxunto, que poden repetirse: $$CR_{n,r}=\binom{n+r-1}{r}=\binom{n+r-1}{n-1}$$ onde $n$ son os elementos e $r$ as repeticións.</p>
+<p><strong>Exemplo.</strong> Combinacións de 3 figuras (□, ○, △) nun grupo de 2, é dicir, 3 elementos e 2 repeticións: $$CR_{3,2}=\binom{3+2-1}{2}=\binom42$$ Réstase unha (o comodín) xa que a primeira repetición se ten en conta no 3: xa se escolleu ao escribir o número de figuras. As combinacións son:</p>
+<p style="text-align:center">□□ &emsp; □○ &emsp; □△ &emsp; ○○ &emsp; ○△ &emsp; △△</p>
+<p>tendo en conta que △ ○ = ○ △ e △ □ = □ △.</p>
+<p><strong>Exemplo.</strong> Elixir 3 pezas de froita entre mazás e peras: $$CR_{2,3}=\binom{2+3-1}3=\binom43=4$$ Son conxuntos: (mazá 1, mazá 2) = (mazá 2, mazá 1).</p>
+
+<h2 id="comparación-entre-variacións-e-combinacións">Comparación entre variacións e combinacións</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><strong>Variacións</strong></th>
+<th style="text-align: left;"><strong>Combinacións</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Igualdade</td>
+<td style="text-align: left;">$(1,2)\neq(2,1)$</td>
+<td style="text-align: left;">$\{1,2\}=\{2,1\}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Orde</td>
+<td style="text-align: left;">Importa</td>
+<td style="text-align: left;">Non importa</td>
+</tr>
+<tr>
+<td style="text-align: left;">Como se mira</td>
+<td style="text-align: left;">Por conxunto</td>
+<td style="text-align: left;">Por elemento</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="teorema-do-binomio">Teorema do binomio</h2>
+<p>$$(x+y)^n=\sum_{j=0}^{n}\binom nj x^{n-j}y^j$$</p>
+{% endraw %}

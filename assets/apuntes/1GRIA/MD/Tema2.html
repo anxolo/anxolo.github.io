@@ -1,0 +1,152 @@
+---
+layout: new_apuntamentos
+title: "T2 - Introdución á teoría de conxuntos"
+subject: "Matemática Discreta"
+lang: gl
+use_math: true
+pdf: "pdf/T2-introducion-a-teoria-de-conxuntos.pdf"
+---
+{% raw %}
+<h2 id="conxuntos">Conxuntos</h2>
+<p>Un <strong>conxunto</strong> é unha colección desordenada de obxectos, chamados elementos do conxunto. Pódese describir de tres formas:</p>
+<ul>
+<li><p><strong>Enumeración dos elementos:</strong> dinse todos os números (1, 2, 3…).</p></li>
+<li><p><strong>Enumeración parcial:</strong> dise un patrón xeral (por exemplo: son pares, anterior $+1$…).</p></li>
+<li><p><strong>Comprensión:</strong> é posible describilos mediante unha propiedade común.</p></li>
+</ul>
+<p>Dous conxuntos son <strong>iguais</strong>, <span style="white-space:nowrap">$A=B$,</span> se teñen os mesmos elementos. Por exemplo: $$\{1,3,3,3,5,5,5\}=\{5,3,1\}\qquad\qquad\{\{1\}\}\neq\{1,\{1\}\}$$</p>
+<p>O <strong>conxunto baleiro</strong> é o que non ten elementos: $\varnothing$ ou <span style="white-space:nowrap">$\{\}$.</span></p>
+
+<h3 id="subconxuntos">Subconxuntos</h3>
+<p>Un <strong>subconxunto</strong> é un conxunto dentro doutro: $A$ é un subconxunto de $B$ se, e só se, todo elemento de $A$ é de <span style="white-space:nowrap">$B$.</span> Por exemplo, Alumnos MD1 $\subseteq$ Alumnos MD.</p>
+<p><strong>Subconxunto propio.</strong> Sexan $A$ e $B$ conxuntos e $A$ subconxunto de <span style="white-space:nowrap">$B$.</span> Denomínase subconxunto propio o que, a pesar de ser un subconxunto, non ten elementos do principal: $A\subsetneq B$ (subconxunto <span style="white-space:nowrap">$A$,</span> pero sen cousas do <span style="white-space:nowrap">$B$).</span></p>
+<p>Para demostrar que dous subconxuntos son iguais hai que probar que cada un é subconxunto do outro ($A\subseteq B$ e <span style="white-space:nowrap">$B\subseteq A$).</span></p>
+
+<h3 id="cardinal-e-conxunto-das-partes">Cardinal e conxunto das partes</h3>
+<p>Se hai $n$ elementos distintos en <span style="white-space:nowrap">$S$,</span> e $n$ é un número natural, $S$ é un conxunto finito e $n$ é o <strong>cardinal</strong> de <span style="white-space:nowrap">$S$,</span> que se denota $\#(S)$ ou <span style="white-space:nowrap">$|S|$.</span> En particular, <span style="white-space:nowrap">$\#(\varnothing)=0$.</span> Se $S$ non é finito, é infinito.</p>
+<p>O <strong>conxunto das partes</strong> de <span style="white-space:nowrap">$S$,</span> <span style="white-space:nowrap">$\mathcal P(S)$,</span> é o conxunto dos subconxuntos posibles de <span style="white-space:nowrap">$S$.</span></p>
+<p><strong>Teorema (partes dun conxunto).</strong> Se $S$ é un conxunto tal que <span style="white-space:nowrap">$\#(S)=n$,</span> entón <span style="white-space:nowrap">$\#(\mathcal P(S))=2^n$.</span></p>
+
+<h2 id="operacións-con-conxuntos">Operacións con conxuntos</h2>
+<ul>
+<li><p>A <strong>unión</strong> de $A$ e $B$ <span style="white-space:nowrap">($A\cup B$)</span> é o conxunto que contén os elementos que están en $A$ <strong>ou</strong> <span style="white-space:nowrap">$B$.</span> En xeral, $\bigcup_{i=1}^{n}A_i=A_1\cup A_2\cup\dots\cup A_n$.</p></li>
+<li><p>A <strong>intersección</strong> de $A$ e $B$ <span style="white-space:nowrap">($A\cap B$)</span> ten os elementos que están en $A$ <strong>e</strong> <span style="white-space:nowrap">$B$.</span> $A$ e $B$ son <strong>disxuntos</strong> se <span style="white-space:nowrap">$A\cap B=\varnothing$.</span></p></li>
+<li><p>A <strong>diferenza</strong> $A-B$ é o conxunto que contén aqueles elementos presentes en $A$ pero non en $B$ (subconxunto de <span style="white-space:nowrap">$A$).</span></p></li>
+<li><p>O <strong>complementario</strong> de $A$ <span style="white-space:nowrap">($\overline A$)</span> é <span style="white-space:nowrap">$U-A$,</span> sendo $U$ o conxunto universal.</p></li>
+<li><p>A <strong>diferenza simétrica</strong> de $A$ e $B$ <span style="white-space:nowrap">($A\oplus B$)</span> son os elementos que están en $B$ ou <span style="white-space:nowrap">$A$,</span> pero non en ambos.</p></li>
+</ul>
+
+<h3 id="propiedades-dos-conxuntos">Propiedades dos conxuntos</h3>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Leis</strong></th>
+<th colspan="2" style="text-align: left;"><strong>Igualdades</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Asociativas</td>
+<td style="text-align: left;">$A\cup(B\cup C)=(A\cup B)\cup C$</td>
+<td style="text-align: left;">$A\cap(B\cap C)=(A\cap B)\cap C$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Distributivas</td>
+<td style="text-align: left;">$A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$</td>
+<td style="text-align: left;">$A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">De Morgan</td>
+<td style="text-align: left;">$\overline{A\cup B}=\overline A\cap\overline B$</td>
+<td style="text-align: left;">$\overline{A\cap B}=\overline A\cup\overline B$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Do complemento</td>
+<td style="text-align: left;">$A\cup\overline A=U$</td>
+<td style="text-align: left;">$A\cap\overline A=\varnothing$</td>
+</tr>
+<tr>
+<td style="text-align: left;">De identidade</td>
+<td style="text-align: left;">$A\cup\varnothing=A$</td>
+<td style="text-align: left;">$A\cap U=A$</td>
+</tr>
+<tr>
+<td style="text-align: left;">De dominación</td>
+<td style="text-align: left;">$A\cup U=U$</td>
+<td style="text-align: left;">$A\cap\varnothing=\varnothing$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Idempotentes</td>
+<td style="text-align: left;">$A\cup A=A$</td>
+<td style="text-align: left;">$A\cap A=A$</td>
+</tr>
+<tr>
+<td style="text-align: left;">De complementación</td>
+<td style="text-align: left;">$\overline{(\overline A)}=A$</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">De absorción</td>
+<td style="text-align: left;">$A\cup(A\cap B)=A$</td>
+<td style="text-align: left;">$A\cap(A\cup B)=A$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Conmutativas</td>
+<td style="text-align: left;">$A\cup B=B\cup A$</td>
+<td style="text-align: left;">$A\cap B=B\cap A$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="produto-cartesiano">Produto cartesiano</h3>
+<p>O <strong>produto cartesiano</strong> $A\times B$ é o conxunto de todos os pares ordenados $(a,b)$ onde $a\in A$ e <span style="white-space:nowrap">$b\in B$,</span> é dicir, multiplicar todos por todos: $$A\times B=\{(a,b)\mid a\in A\wedge b\in B\}$$ O produto cartesiano dos conxuntos $A_1,A_2,\dots,A_n$ é $$A_1\times A_2\times\dots\times A_n=\{(a_1,a_2,\dots,a_n)\mid a_i\in A_i\text{ para }i=1,2,\dots,n\}$$</p>
+
+<h3 id="principio-de-inclusión-exclusión">Principio de inclusión-exclusión</h3>
+<p>Se $A$ e $B$ son dous conxuntos finitos: $$\#(A\cup B)=\#(A)+\#(B)-\#(A\cap B)$$ Para tres conxuntos: $$\#(A\cup B\cup C)=\#(A)+\#(B)+\#(C)-\#(A\cap B)-\#(A\cap C)-\#(B\cap C)+\#(A\cap B\cap C)$$ É dicir, ao sumatorio de todos os conxuntos réstaselle o sumatorio de todas as interseccións.</p>
+<figure>
+<img src="img/tema2-1.svg" alt="Diagrama de Venn de tres conxuntos A, B e C coas súas interseccións" width="244" height="222" loading="lazy">
+</figure>
+
+<h3 id="particións">Particións</h3>
+<p>Unha <strong>partición</strong> de $A$ é unha colección de subconxuntos disxuntos dous a dous e non baleiros de $A$ tales que a súa unión é <span style="white-space:nowrap">$A$.</span> Por exemplo, para <span style="white-space:nowrap">$A=\{1,2,3,4,5,6\}$:</span> $$A_1=\{1,2,3\}\qquad A_2=\{4,5\}\qquad A_3=\{6\}$$</p>
+
+<h2 id="aplicacións">Aplicacións</h2>
+<p>Unha <strong>aplicación</strong> $f$ de $A$ en $B$ é unha asignación dun elemento de $B$ a cada elemento de <span style="white-space:nowrap">$A$.</span> Escríbese $A\xrightarrow{f}B$ ou <span style="white-space:nowrap">$f:A\to B$,</span> onde $A$ é o <strong>dominio</strong> e $B$ o <strong>codominio</strong>. Por exemplo, se $A$ son alumnos e $B$ son cores, cada alumno ten unha cor.</p>
+<p>Pódese definir mediante asignacións (explicitamente), expresións ou programas de ordenador.</p>
+<p>A <strong>imaxe</strong> dunha aplicación $f:A\to B$ é ata onde chega (rango; por exemplo, $\mathbb{N}$ <span style="white-space:nowrap">$(1,\infty)$):</span> $$\mathop{\mathrm{Im}}(f)=f(A)=\{f(a)\mid a\in A\}\subseteq B$$ E se <span style="white-space:nowrap">$S\subseteq A$,</span> a imaxe de $S$ mediante $f$ é $f(S)=\{f(s)\mid s\in S\}\subseteq\mathop{\mathrm{Im}}(f)$.</p>
+<p><strong>Composición.</strong> Sexan $f:A\to B$ e $g:C\to D$ tales que <span style="white-space:nowrap">$f(A)\subset C$.</span> A composición de $f$ e $g$ é a aplicación $$(g\circ f)(x)=g(f(x)),\ \forall x\in A$$ Primeiro aplícase $f$ e despois <span style="white-space:nowrap">$g$.</span></p>
+
+<h3 id="aplicacións-inxectivas-sobrexectivas-e-bixectivas">Aplicacións inxectivas, sobrexectivas e bixectivas</h3>
+<ul>
+<li><p><strong>Inxectiva:</strong> un a un, cada elemento a un diferente. No codominio poden sobrar elementos.</p></li>
+<li><p><strong>Sobrexectiva:</strong> todos unidos, non quedan elementos libres no codominio. Poden estar varios ao mesmo.</p></li>
+<li><p><strong>Bixectiva:</strong> se é ambas á vez.</p></li>
+</ul>
+<figure>
+<img src="img/tema2-2.svg" alt="Aplicación inxectiva, na que sobra o elemento 5, e aplicación sobrexectiva, sen elementos libres" width="525" height="193" loading="lazy">
+</figure>
+<p><strong>Propiedades:</strong></p>
+<ul>
+<li><p>Se $f$ e $g$ son inxectivas, $f\circ g$ tamén.</p></li>
+<li><p>Se $f$ e $g$ son sobrexectivas, $f\circ g$ tamén.</p></li>
+<li><p>Se $f:A\to B$ e $g:B\to C$ son bixectivas, $f\circ f$ tamén.</p></li>
+<li><p>Se $\#(A)=\#(B)$ e son finitos, $f$ é inxectiva se, e só se, é sobrexectiva e se, e só se, é bixectiva.</p></li>
+</ul>
+
+<h3 id="aplicación-identidade-e-aplicación-inversa">Aplicación identidade e aplicación inversa</h3>
+<p>A <strong>aplicación identidade</strong> de $A$ é <span style="white-space:nowrap">$1_A:A\to A$,</span> definida por <span style="white-space:nowrap">$1_A(x)=x$.</span> Pódese verificar que $1_A$ é bixectiva.</p>
+<p>A <strong>aplicación inversa</strong> é a aplicación que asigna a cada elemento $b\in B$ o único elemento $a\in A$ tal que <span style="white-space:nowrap">$f(a)=b$,</span> é dicir, <span style="white-space:nowrap">$f^{-1}(b)=a$.</span> Só existe inversa se $f$ é bixectiva. No exemplo, Anxo é o Azul e o Azul é Anxo.</p>
+<figure>
+<img src="img/tema2-3.svg" alt="Aplicación inversa: cada elemento dun conxunto correspóndese cun único elemento do outro, nos dous sentidos" width="198" height="132" loading="lazy">
+</figure>
+
+<h3 id="aplicacións-en-informática">Aplicacións en informática</h3>
+<ul>
+<li><p><strong>Módulo:</strong> resto da división. Se <span style="white-space:nowrap">$n=5$,</span> <span style="white-space:nowrap">$0\equiv0\ \mathrm{mod}\ 5$.</span></p></li>
+<li><p><strong>Factorial:</strong> $n!=\left\{\begin{array}{ll}n\cdot(n-1)\cdots3\cdot2\cdot1&amp;\text{se }n\neq0\\1&amp;\text{se }n=0\end{array}\right.$</p></li>
+<li><p><strong>Parte enteira por exceso</strong> (<em>ceiling</em>): a dun número $x\in\mathbb{R}$ é o menor enteiro maior ou igual que <span style="white-space:nowrap">$x$,</span> $\lceil x\rceil$ (redondeo a arriba). Por exemplo, $\lceil0{,}6\rceil=1$ e <span style="white-space:nowrap">$\lceil5{,}2\rceil=6$.</span></p></li>
+<li><p><strong>Parte enteira por defecto</strong> (<em>floor</em>): a dun número $x\in\mathbb{R}$ é o maior enteiro menor ou igual que <span style="white-space:nowrap">$x$,</span> $\lfloor x\rfloor$ (redondeo a abaixo). Por exemplo, $\lfloor0{,}6\rfloor=0$ e <span style="white-space:nowrap">$\lfloor5{,}2\rfloor=5$.</span></p></li>
+</ul>
+{% endraw %}

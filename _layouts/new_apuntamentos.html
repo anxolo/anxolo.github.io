@@ -340,6 +340,7 @@
 
         .document-actions {
             display: flex;
+            flex-wrap: wrap;
             justify-content: flex-start;
 
             gap: .65rem;
@@ -364,6 +365,7 @@
             font-weight: 700;
 
             cursor: pointer;
+            text-decoration: none;
 
             box-shadow: var(--shadow);
 
@@ -1013,6 +1015,24 @@
 
             <div class="document-actions">
 
+                {% if page.pdf %}
+                <a
+                    class="document-action"
+                    href="{{ page.pdf }}"
+                    download>
+
+                    <i class="fa-solid fa-file-pdf"></i>
+
+                    <span>
+                        {% if page.lang == 'en' %}
+                            Download PDF
+                        {% else %}
+                            Descargar PDF
+                        {% endif %}
+                    </span>
+
+                </a>
+                {% else %}
                 <button
                     class="document-action"
                     onclick="window.print()"
@@ -1029,6 +1049,29 @@
                     </span>
 
                 </button>
+                {% endif %}
+
+                {% if page.chuleta %}
+                <a
+                    class="document-action"
+                    href="{{ page.chuleta }}"
+                    target="_blank"
+                    rel="noopener">
+
+                    <i class="fa-solid fa-pen-nib"></i>
+
+                    <span>
+                        {% if page.lang == 'en' %}
+                            View original handwritten summary
+                        {% elsif page.lang == 'es' %}
+                            Ver chuleta original
+                        {% else %}
+                            Ver chuleta orixinal
+                        {% endif %}
+                    </span>
+
+                </a>
+                {% endif %}
 
             </div>
 
@@ -1207,7 +1250,11 @@
                     event.key.toLowerCase() === 'p'
                 ) {
                     event.preventDefault();
+                    {% if page.pdf %}
+                    window.open('{{ page.pdf }}', '_blank');
+                    {% else %}
                     window.print();
+                    {% endif %}
                 }
 
             }

@@ -1,0 +1,34 @@
+---
+layout: new_apuntamentos
+title: "T3 - Algoritmos e números"
+subject: "Matemática Discreta"
+lang: gl
+use_math: true
+pdf: "pdf/T3-algoritmos-e-numeros.pdf"
+---
+{% raw %}
+<h2 id="división-e-congruencias">División e congruencias</h2>
+<p><strong>Algoritmo da división.</strong> Sexa $a$ un enteiro e $m$ un enteiro positivo. Existen enteiros $q$ (cociente) e $r$ (resto) únicos tales que $$a=mq+r,\qquad 0\leq r&lt;m$$</p>
+<p><strong>Congruencias módulo <span style="white-space:nowrap">$m$.</span></strong> Sexa <span style="white-space:nowrap">$m\in\mathbb{Z}$,</span> <span style="white-space:nowrap">$m&gt;1$.</span> A relación en $\mathbb{Z}$ $$\{(a,b)\mid a\equiv b\ \mathrm{mod}\ m\}$$ é de equivalencia e chámase <strong>relación de congruencia módulo $m$</strong>. O conxunto de congruencias é unha partición. O módulo é o número máximo de repeticións (en binario, módulo 2).</p>
+
+<h3 id="aritmética-modular">Aritmética modular</h3>
+<p>$a\equiv b\ \mathrm{mod}\ m$ se, e só se, $m$ divide a <span style="white-space:nowrap">$a-b$.</span> Entón, $a\equiv b\ \mathrm{mod}\ m$ se, e só se, existe $k\in\mathbb{Z}$ tal que <span style="white-space:nowrap">$a=b+km$,</span> onde $km$ son as repeticións: $$a\equiv b\ \mathrm{mod}\ m\qquad\left.\begin{array}{l}a=km+r\\a=k&#39;m+r\end{array}\right\}\Rightarrow a-b=(k-k&#39;)m$$</p>
+<p>Se $a\equiv b\ \mathrm{mod}\ m$ e <span style="white-space:nowrap">$c\equiv d\ \mathrm{mod}\ m$,</span> entón: $$a+c\equiv b+d\ \mathrm{mod}\ m\qquad\text{e}\qquad ac\equiv bd\ \mathrm{mod}\ m$$</p>
+
+<h2 id="sistemas-de-numeración">Sistemas de numeración</h2>
+<p>Sexa $b$ un número enteiro maior (2 binario, 10 decimal…) e $n$ un enteiro positivo. Entón $$n=a_k\cdot b^k+a_{k-1}\cdot b^{k-1}+\dots+a_1\cdot b^1+a_0$$ onde $k$ é un enteiro non negativo <span style="white-space:nowrap">$\leq b$.</span> O número $n$ en base $b$ denótase <span style="white-space:nowrap">$(n)_b$.</span></p>
+
+<h2 id="números-primos">Números primos</h2>
+<p>Un <strong>número primo</strong> é un enteiro positivo $&gt;1$ do cal o seu único divisor é o 1 e si mesmo. Os non primos son <strong>compostos</strong>.</p>
+<p>Todos os enteiros positivos $&gt;1$ pódense escribir como un primo ou como produto de números primos, onde se ordenan de xeito crecente. Hai infinitos números primos.</p>
+<p><strong>Busca de primos.</strong> Se $n$ é un número composto, ten un divisor primo <span style="white-space:nowrap">$\leq\sqrt n$.</span> Pódese empregar para demostrar que un número non é primo. Por exemplo, $\sqrt{101}\simeq10$ e <span style="white-space:nowrap">$10\cdot10\neq101$,</span> logo é primo.</p>
+<p><strong>A criba de Eratóstenes.</strong> Este algoritmo dinos que, unha vez atopamos un número primo, os seus múltiplos xa non o poden ser. Emprégase para atopar números primos <span style="white-space:nowrap">$&lt;N$:</span> escríbense nunha táboa os números de 2 a $N$ e táchanse os múltiplos dos primos que se van atopando.</p>
+<p><strong>Teorema.</strong> O cociente entre o número de primos que non exceden a $n$ e $\dfrac{n}{\ln(n)}$ aproxímase a 1 cando $n$ crece.</p>
+
+<h2 id="máximo-común-divisor-e-máximo-común-múltiplo">Máximo común divisor e máximo común múltiplo</h2>
+<p>O <strong>máximo común divisor</strong> de $a$ e $b$ é o maior número enteiro que divide a ambos. $a$ e $b$ son <strong>primos relativos</strong> se o seu mcd é 1.</p>
+<p>O <strong>máximo común múltiplo</strong> é o menor número enteiro que é múltiplo de $a$ e <span style="white-space:nowrap">$b$.</span> Cúmprese: $$ab=\mathop{\mathrm{mcm}}(a,b)\cdot\mathop{\mathrm{mcd}}(a,b)$$</p>
+<p><strong>O algoritmo de Euclides.</strong> Sexa <span style="white-space:nowrap">$a=bq+r$,</span> onde <span style="white-space:nowrap">$a$,</span> <span style="white-space:nowrap">$b$,</span> $q$ e $r$ son enteiros. Entón $$\mathop{\mathrm{mcd}}(a,b)=\mathop{\mathrm{mcd}}(b,r)$$ Como <span style="white-space:nowrap">$a-bq=r$,</span> se un número divide a <span style="white-space:nowrap">$r$,</span> divide tamén a <span style="white-space:nowrap">$a-bq$.</span> Repetindo o proceso: $$\mathop{\mathrm{mcd}}(r_0,r_1)=\mathop{\mathrm{mcd}}(r_1,r_2)=\dots=\mathop{\mathrm{mcd}}(r_{n-1},r_n)=\mathop{\mathrm{mcd}}(r_n,0)=r_n$$</p>
+<p><strong>Teorema de Bézout.</strong> Sexan $a$ e $b$ enteiros positivos. Existen $s$ e $t$ tales que <span style="white-space:nowrap">$\mathop{\mathrm{mcd}}(a,b)=sa+tb$.</span></p>
+<p><strong>Teorema chinés dos restos.</strong> Sexan $m_1,\dots,m_n$ enteiros positivos maiores que un e primos relativos dous a dous. Entón o sistema $$\left\{\begin{array}{c}x\equiv a_1\ \mathrm{mod}\ m_1\\\vdots\\x\equiv a_n\ \mathrm{mod}\ m_n\end{array}\right.$$ ten solución única módulo <span style="white-space:nowrap">$m=m_1\cdots m_n$.</span></p>
+{% endraw %}
