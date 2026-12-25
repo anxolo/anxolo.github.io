@@ -4,6 +4,7 @@ title: "T4 - Procesos"
 subject: "Introducción a los computadores"
 lang: es
 use_math: true
+chuleta: "chuletas/IC_T4_amano.pdf"
 ---
 
 ## Multiprogramación
