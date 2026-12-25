@@ -5,6 +5,7 @@ subject: "Aprendizaxe Automática I"
 erasmus: true
 lang: gl
 use_math: true
+pdf: "pdf/preparacion-datos.pdf"
 ---
 
 ## Preparación de datos

@@ -5,6 +5,7 @@ subject: "Sistemas baseados en axentes"
 erasmus: true
 lang: gl
 use_math: true
+pdf: "pdf/agentes-llms-inferencia.pdf"
 ---
 
 ## Axentes baseados en regras
