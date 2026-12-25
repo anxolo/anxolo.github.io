@@ -1,0 +1,91 @@
+---
+layout: new_apuntamentos
+title: "T4 - Conxuntos relevantes en matemática discreta"
+subject: "Matemática Discreta"
+lang: gl
+use_math: true
+pdf: "pdf/T4-conxuntos-relevantes-en-matematica-discreta.pdf"
+chuleta: "chuletas/MD_T4_amano.pdf"
+---
+{% raw %}
+<h2 id="relacións">Relacións</h2>
+<p>Unha <strong>relación</strong> dáse entre elementos de conxuntos. É máis sinxela que unha aplicación e dáse frecuentemente en informática. Por exemplo, se $A$ son os estudantes de IA e $B$ as asignaturas de IA: $$\{(\text{Manolito},\text{MD}),(\text{Manolito},\text{AL}),(\text{Manolito},\text{PRO}),\dots\}$$</p>
+
+<h3 id="relación-binaria">Relación binaria</h3>
+<p>Sexan $A$ e $B$ dous conxuntos. Unha <strong>relación binaria</strong> $R$ de $A$ en $B$ está formada por parellas: $$R\subset A\times B=\{(a,b)\mid a\in A,b\in B\}$$</p>
+<ul>
+<li><p>Se <span style="white-space:nowrap">$(a,b)\in R$,</span> dise que $a$ está relacionado con $b$ <span style="white-space:nowrap">($aRb$).</span></p></li>
+<li><p>Se $R$ é unha relación de $A$ en si mesmo <span style="white-space:nowrap">($R\subset A\times A$),</span> é unha relación en <span style="white-space:nowrap">$A$.</span></p></li>
+</ul>
+<p>Por exemplo, sexan $A$ os estudantes da ESEI, $B$ as materias do GRIA e $R=\{(a,b)\mid a\in A,\,b\in B,$ <span style="white-space:nowrap">$a\text{ está matriculado en }b\}$.</span> Se Juan e María están matriculados en MD, entón $(\text{Juan},\text{MD})\in R$ e <span style="white-space:nowrap">$(\text{María},\text{MD})\in R$.</span></p>
+
+<h3 id="propiedades-das-relacións">Propiedades das relacións</h3>
+<ul>
+<li><p><strong>Reflexiva:</strong> relacionado consigo mesmo (“teño a mesma cor de ollos ca min mesmo”).</p></li>
+<li><p><strong>Simétrica:</strong> $b$ relacionado con $a$ e $a$ relacionado con <span style="white-space:nowrap">$b$.</span></p></li>
+<li><p><strong>Antisimétrica:</strong> se $5&lt;a$ e <span style="white-space:nowrap">$a\leq5$,</span> entón <span style="white-space:nowrap">$a=5$.</span> Se 1 está relacionado con 2, 2 non está relacionado con 1 (“o teu xefe manda sobre ti, pero ti non mandas sobre o teu xefe”).</p></li>
+<li><p><strong>Transitiva:</strong> “cadea” de relacións. Se $a\to b$ e <span style="white-space:nowrap">$b\to c$,</span> entón <span style="white-space:nowrap">$a\to c$.</span></p></li>
+</ul>
+<p>Nas relacións, a antisimetría cúmprese se se cumpren as condicións para unha parella $x$ e <span style="white-space:nowrap">$y$.</span> Por exemplo, para <span style="white-space:nowrap">$x=y^2$:</span> $$\left.\begin{array}{l}x=y^2\text{ e }y=x^2\\x,y\in\mathbb{N}\end{array}\right\}\Rightarrow\begin{array}{l}x=y=0\\x=y=1\end{array}\Rightarrow x=y\quad\text{(cúmprese)}$$</p>
+
+<h2 id="grafos-dirixidos">Grafos dirixidos</h2>
+<p>Os <strong>grafos dirixidos</strong> son representacións con frechas. Un grafo dirixido consta dun conxunto $V$ de <strong>vértices</strong> (nodos) e un conxunto $E$ de pares ordenados de elementos de $V$ chamados <strong>arestas</strong> (arcos). O vértice $a$ é o vértice inicial da aresta $(a,b)$ e o vértice $b$ é o vértice final. Un <strong>bucle</strong> é un arco que conecta un vértice consigo mesmo.</p>
+<p>Por exemplo, o grafo $G=(\{a,b,c,d\},$ <span style="white-space:nowrap">$\{(a,b),(b,b),(b,d),(c,a),(c,b),(d,b)\})$:</span></p>
+<figure>
+<img src="img/tema4-1.svg" alt="Grafo dirixido de exemplo cos vértices a, b, c e d e un bucle en b" width="277" height="150" loading="lazy">
+</figure>
+
+<h3 id="grafo-dunha-relación">Grafo dunha relación</h3>
+<p>Sexa $A$ un conxunto finito. Unha relación $R$ en $A$ pódese representar mediante un grafo dirixido <span style="white-space:nowrap">$G=(A,R)$:</span> cada elemento do conxunto é un vértice e cada par ordenado $(a,b)\in R$ é unha aresta. $G$ é o <strong>grafo da relación</strong>. As propiedades vense así no grafo:</p>
+<ul>
+<li><p><strong>Reflexiva:</strong> hai un bucle en cada vértice do grafo.</p></li>
+<li><p><strong>Simétrica:</strong> cada aresta ten outra en sentido oposto <span style="white-space:nowrap">($\rightleftarrows$).</span></p></li>
+<li><p><strong>Antisimétrica:</strong> $A$ está conectado a <span style="white-space:nowrap">$B$,</span> pero non $B$ a <span style="white-space:nowrap">$A$.</span></p></li>
+<li><p><strong>Transitiva:</strong> se $A$ está conectado a $B$ e $B$ está conectado a <span style="white-space:nowrap">$A$,</span> entón $A$ está conectado a <span style="white-space:nowrap">$C$.</span></p></li>
+</ul>
+
+<h2 id="relacións-de-equivalencia">Relacións de equivalencia</h2>
+<p>Unha <strong>relación de equivalencia</strong> é unha relación reflexiva, simétrica e transitiva á vez. Por exemplo, se <span style="white-space:nowrap">$S\to1$,</span> <span style="white-space:nowrap">$B\to1$,</span> <span style="white-space:nowrap">$A\to2$,</span> $G\to2$ e <span style="white-space:nowrap">$D\to1$,</span> os elementos quedan repartidos en dous grupos: $$[S]=\{S,B,D\}\ \text{(grupo 1)}\qquad\qquad[A]=\{A,G\}\ \text{(grupo 2)}$$ onde $S$ e $A$ son os <strong>representantes</strong>.</p>
+<p><strong>Propiedades</strong> (co exemplo dos subgrupos da materia MD, <span style="white-space:nowrap">$(MD,\sim)$,</span> con <span style="white-space:nowrap">$MD_1=[B]$,</span> $MD_2=[An]$ e <span style="white-space:nowrap">$MD_3=[A]=[S]$):</span></p>
+<ol>
+<li><p>Calquera pode ser representante ($A$ ou <span style="white-space:nowrap">$S$).</span></p></li>
+<li><p>Se $x$ pertence a <span style="white-space:nowrap">$[a]_r$,</span> entón <span style="white-space:nowrap">$[a]_r=[x]_r$,</span> sendo $x$ un representante da clase <span style="white-space:nowrap">$[a]_r$.</span></p></li>
+<li><p>$MD=MD_1\cup MD_2\cup MD_3$ <span style="white-space:nowrap">$=[B]\cup[An]\cup[S]$.</span></p></li>
+<li><p><span style="white-space:nowrap">$[An]\cap[S]=\varnothing$,</span> xa que non están no mesmo subgrupo.</p></li>
+</ol>
+
+<h2 id="relacións-de-orde">Relacións de orde</h2>
+<p>Unha relación $R$ en $A$ é <strong>de orde (parcial)</strong> se é reflexiva, antisimétrica e transitiva. Dota a $A$ dunha estrutura de <strong>conxunto parcialmente ordenado</strong>, denotado <span style="white-space:nowrap">$(A,R)$.</span></p>
+<ul>
+<li><p><strong>Reflexividade:</strong> cada elemento está relacionado consigo mesmo: <span style="white-space:nowrap">$a\in A$,</span> <span style="white-space:nowrap">$aRa$.</span></p></li>
+<li><p><strong>Antisimetría:</strong> se $a$ está relacionado con $b$ e viceversa, son iguais: $aRb$ e <span style="white-space:nowrap">$bRa\Rightarrow a=b$.</span></p></li>
+<li><p><strong>Transitividade:</strong> $aRb$ e <span style="white-space:nowrap">$bRc\Rightarrow aRc$.</span></p></li>
+</ul>
+<p><strong>Notación.</strong> Escríbese $\preceq$ para os elementos comparables, e $a\prec b$ significa $a\preceq b$ e <span style="white-space:nowrap">$a\neq b$.</span></p>
+<p><strong>Exemplos:</strong></p>
+<ul>
+<li><p>$(\mathbb{Z},\leq)$ e <span style="white-space:nowrap">$(\mathbb{N},\leq)$:</span> enteiros e naturais coa relación de menor ou igual.</p></li>
+<li><p><span style="white-space:nowrap">$(\mathbb{N},|)$:</span> divisibilidade entre números naturais.</p></li>
+<li><p><span style="white-space:nowrap">$(\mathcal P(A),\subseteq)$:</span> conxunto das partes dun conxunto <span style="white-space:nowrap">$A$.</span></p></li>
+</ul>
+
+<h3 id="tipos-de-orde">Tipos de orde</h3>
+<p><strong>Orde total.</strong> A orde é total se, para <span style="white-space:nowrap">$a,b\in A$,</span> $a\preceq b$ ou <span style="white-space:nowrap">$b\preceq a$,</span> é dicir, se dous elementos calquera son comparables. O conxunto, denotado <span style="white-space:nowrap">$(A,\preceq)$,</span> chámase totalmente ordenado ou <strong>cadea</strong>. Son exemplos $(\mathbb{Z},\leq)$ e <span style="white-space:nowrap">$(\mathbb{N},\leq)$.</span></p>
+<p><strong>Orde parcial produto.</strong> Compáranse pares de conxuntos. Sexan $(A_1,\leq_1)$ e $(A_2,\leq_2)$ conxuntos ordenados: $$(a_1,a_2)\preceq(b_1,b_2)\Longleftrightarrow a_1\leq_1b_1\ \text{e}\ a_2\leq_2b_2$$ Por exemplo, para $(3,7)$ e <span style="white-space:nowrap">$(4,5)$:</span> $3\leq4$ pero <span style="white-space:nowrap">$7\not\leq5$,</span> polo que non se cumpre.</p>
+<p><strong>Orde lexicográfica.</strong> Compáranse os primeiros elementos e, se son iguais, os segundos: $$(a_1,a_2)\preceq(b_1,b_2)\Longleftrightarrow\left\{\begin{array}{ll}a_1=b_1\ \text{e}\ a_2\leq_2b_2&amp;\text{(se son iguais)}\\a_1&lt;_1b_2&amp;\text{(se son distintos)}\end{array}\right.$$ Por exemplo, para $(3,7)$ e <span style="white-space:nowrap">$(3,5)$,</span> o primeiro elemento é igual e <span style="white-space:nowrap">$5\leq7$,</span> polo que <span style="white-space:nowrap">$(3,5)\preceq(5,7)$.</span></p>
+
+<h3 id="diagramas-de-hasse">Diagramas de Hasse</h3>
+<p>Os <strong>diagramas de Hasse</strong> serven para pintar relacións coma grafos. No grafo da relación dun conxunto ordenado <span style="white-space:nowrap">$(A,\preceq)$:</span></p>
+<ul>
+<li><p><strong>Reflexiva:</strong> en todos os vértices hai un bucle, polo que os suprimimos.</p></li>
+<li><p><strong>Transitiva:</strong> non fai falta mostrar as arestas que teñen que estar presentes debido á transitividade.</p></li>
+<li><p><strong>Antisimétrica:</strong> non existen arestas con sentidos opostos unindo o mesmo par. Supoñemos que todas as arestas apuntan cara ao vértice final e eliminamos a frecha.</p></li>
+</ul>
+
+<h2 id="grafos-simples-e-redes-de-orde-superior">Grafos simples e redes de orde superior</h2>
+<p>Un <strong>grafo simple</strong> consta dun conxunto $V$ de vértices xunto cun conxunto $E$ de pares ordenados de elementos de $V$ (arestas ou arcos). Dous vértices son <strong>adxacentes</strong> (veciños) se unha aresta os une.</p>
+<figure>
+<img src="img/tema4-2.svg" alt="Grafo simple con tres vértices e tres arcos" width="85" height="100" loading="lazy">
+</figure>
+<p><strong>Redes de orde superior.</strong> Do mesmo xeito que nos grafos, podemos representar redes con interaccións por pares. Empréganse en neurociencia, política, química…</p>
+{% endraw %}

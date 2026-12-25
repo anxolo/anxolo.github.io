@@ -1,0 +1,84 @@
+---
+layout: new_apuntamentos
+title: "T8 - Teoría de grafos"
+subject: "Matemática Discreta"
+lang: gl
+use_math: true
+pdf: "pdf/T8-teoria-de-grafos.pdf"
+chuleta: "chuletas/MD_T8_amano.pdf"
+---
+{% raw %}
+<h2 id="conceptos-básicos">Conceptos básicos</h2>
+<p>Un <strong>grafo</strong> $G=(V,E)$ consta dun conxunto $V\neq\varnothing$ de vértices e dun conxunto $E$ de arestas. As arestas son segmentos e os vértices, puntos.</p>
+<ul>
+<li><p>Se as arestas corresponden a pares non ordenados, o grafo é <strong>non dirixido</strong> e denótase $e=\{u,v\}$ (non seguen unha orde ou dirección).</p></li>
+<li><p>Se as arestas corresponden a pares ordenados, é <strong>dirixido</strong> e exprésase <span style="white-space:nowrap">$e=(u,v)$.</span></p></li>
+<li><p>Se non contén arestas paralelas, bucles nin lazos, é <strong>simple</strong>.</p></li>
+</ul>
+<p><strong>Vértices adxacentes.</strong> Dous vértices son adxacentes se están unidos cunha aresta <span style="white-space:nowrap">$e$.</span> Ademais, na unión</p>
+<figure>
+<img src="img/tema8-1.svg" alt="Vértices u e v unidos pola aresta e" width="132" height="39" loading="lazy">
+</figure>
+<p>$e$ <strong>incide</strong> en $u$ e <span style="white-space:nowrap">$v$,</span> e $u$ e $v$ son <strong>extremos</strong> de <span style="white-space:nowrap">$e$.</span></p>
+<p><strong>Grao.</strong> O grao dun vértice, <span style="white-space:nowrap">$\partial(v)$,</span> é o número de arestas incidentes en <span style="white-space:nowrap">$v$.</span> Un lazo conta 2 veces. No exemplo indícase o grao de dous dos vértices:</p>
+<figure>
+<img src="img/tema8-2.svg" alt="Grafo cun vértice de grao 3 e outro de grao 4, que ten un lazo" width="239" height="105" loading="lazy">
+</figure>
+<p><strong>Lema do apretón de mans.</strong> A suma dos graos dos vértices dun grafo é o dobre do número de arestas: $$\sum_{v\in V}\partial(v)=2|E|$$ Ollo: o número de vértices de grao impar é par.</p>
+
+<h2 id="camiños-ciclos-e-conexión">Camiños, ciclos e conexión</h2>
+<ul>
+<li><p><strong>Camiño:</strong> secuencia de arestas. O vértice $u$ é o inicial e o $v$ o final do camiño. O número de arestas é a <strong>lonxitude</strong> do camiño.</p></li>
+<li><p><strong>Ciclo:</strong> camiño de lonxitude $\geq1$ onde $u=v$ (cíclico).</p></li>
+<li><p><strong>Camiño simple:</strong> camiño con arestas distintas.</p></li>
+</ul>
+<figure>
+<img src="img/tema8-3.svg" alt="Exemplos de ciclo e de camiño simple" width="308" height="87" loading="lazy">
+</figure>
+<p>Un grafo é <strong>conexo</strong> cando todos os vértices están conectados entre si (conectado: ten un camiño que os une ou <span style="white-space:nowrap">$u=v$).</span></p>
+<figure>
+<img src="img/tema8-4.svg" alt="Exemplos de grafo conexo e de grafo non conexo" width="298" height="88" loading="lazy">
+</figure>
+<p><strong>Teorema.</strong> Sexa $G$ un grafo simple, non dirixido e conexo. Hai un camiño entre cada par de vértices.</p>
+<p><strong>Aresta de separación.</strong> Aresta que, ao ser eliminada, divide o grafo en dúas compoñentes conexas.</p>
+<figure>
+<img src="img/tema8-5.svg" alt="Aresta de separación: ao eliminala quedan dúas compoñentes conexas" width="320" height="43" loading="lazy">
+</figure>
+<p><strong>Vértice de corte.</strong> Vértice que, ao ser eliminado, divide o grafo en máis compoñentes conexas das que había.</p>
+<figure>
+<img src="img/tema8-6.svg" alt="Vértice de corte: ao eliminalo quedan máis compoñentes conexas" width="338" height="43" loading="lazy">
+</figure>
+
+<h2 id="grafos-bipartitos">Grafos bipartitos</h2>
+<p>Un grafo é <strong>bipartito</strong> se o conxunto de vértices $V$ se pode dividir en dous conxuntos $V_1$ e $V_2$ tales que cada aresta conecta un vértice de $V_1$ con outro de <span style="white-space:nowrap">$V_2$.</span> No exemplo, cada vértice do extremo $A$ está conectado cos do <span style="white-space:nowrap">$B$,</span> sen conectarse entre eles:</p>
+<figure>
+<img src="img/tema8-7.svg" alt="Grafo bipartito co extremo A conectado co extremo B" width="253" height="87" loading="lazy">
+</figure>
+<p><strong>Teorema.</strong> Un grafo é bipartito só se os ciclos teñen lonxitude par.</p>
+
+<h2 id="grafos-eulerianos-e-semieulerianos">Grafos eulerianos e semieulerianos</h2>
+<p>Un camiño é <strong>euleriano</strong> se é un camiño simple que ten todas as arestas de <span style="white-space:nowrap">$G$.</span> Empézase e acábase noutro sitio. Un grafo é <strong>semieuleriano</strong> se ten un camiño euleriano.</p>
+<p>Un circuíto dise <strong>euleriano</strong> se é un circuíto que contén todas as arestas de <span style="white-space:nowrap">$G$.</span> Empézase e acábase no mesmo sitio. Un grafo é <strong>euleriano</strong> se ten un circuíto euleriano.</p>
+<p><strong>Teorema.</strong> Un grafo simple conexo é euleriano se é conexo e os vértices teñen grao par.</p>
+<p><strong>Teorema.</strong> Un grafo simple conexo é semieuleriano se é conexo e todos os vértices menos dous (o de inicio e o de remate) teñen grao par.</p>
+<p><strong>Algoritmo de Fleury</strong> (para resolver euleriano/semieuleriano):</p>
+<ol>
+<li><p>Elixe un vértice (nos camiños, un de grao impar).</p></li>
+<li><p>Elixe unha aresta, evitando as de separación ata o final.</p></li>
+<li><p>Marca a aresta e non volvas por ela.</p></li>
+<li><p>Repite ata finalizar.</p></li>
+</ol>
+
+<h2 id="grafos-ponderados">Grafos ponderados</h2>
+<p>Un grafo é <strong>ponderado</strong> cando lle asignamos a cada aresta un valor (peso).</p>
+<p><strong>Algoritmo de Dijkstra.</strong> Determina a lonxitude do camiño máis curto entre dous vértices dun grafo ponderado, simple, conexo e non dirixido. O algoritmo realiza $O(n^2)$ operacións para un grafo con $n$ vértices.</p>
+
+<h2 id="grafos-planos">Grafos planos</h2>
+<p>Un <strong>grafo plano</strong> é un grafo que é posible debuxar no plano de xeito que ningún par de arestas se corten. Ese debuxo denomínase <strong>representación plana</strong> do grafo.</p>
+<p><strong>Teorema.</strong> Un grafo é plano se, e só se, non contén ningún subgrafo (isomorfo) a $K_{3,3}$ ou <span style="white-space:nowrap">$K_5$.</span></p>
+
+<h2 id="coloración-de-grafos">Coloración de grafos</h2>
+<p>Unha <strong>coloración</strong> dun grafo simple é a asignación dunha cor a cada vértice, de maneira que dous vértices adxacentes teñan cores distintas.</p>
+<p><strong>Teorema.</strong> O número cromático dun grafo plano é <span style="white-space:nowrap">$\leq4$.</span></p>
+<p>Un algoritmo sinxelo para a coloración consiste en ordenar os vértices e as cores (de calquera forma) e asignarlles aos vértices cores de forma ordenada, dando a cada vértice a primeira cor posible da lista.</p>
+{% endraw %}

@@ -1,0 +1,306 @@
+---
+layout: new_apuntamentos
+title: "T1 - Razoamento matemático e indución"
+subject: "Matemática Discreta"
+lang: gl
+use_math: true
+pdf: "pdf/T1-razoamento-matematico-e-inducion.pdf"
+chuleta: "chuletas/MD_T1_amano.pdf"
+---
+{% raw %}
+<h2 id="proposicións-e-operadores-lóxicos">Proposicións e operadores lóxicos</h2>
+<p>Unha <strong>proposición</strong> é unha oración declarativa verdadeira (V) ou falsa (F), pero non ambas. V e F son os seus <strong>valores da verdade</strong>.</p>
+<p>Un <strong>operador lóxico</strong> é un elemento verbal ou escrito que permite formar unha proposición composta a partir doutras atómicas.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Operador lóxico</strong></th>
+<th style="text-align: center;"><strong>Notación</strong></th>
+<th style="text-align: left;"><strong>Lectura</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Ou inclusivo</td>
+<td style="text-align: center;">$\vee$</td>
+<td style="text-align: left;">ou</td>
+</tr>
+<tr>
+<td style="text-align: left;">Conxunción</td>
+<td style="text-align: center;">$\wedge$</td>
+<td style="text-align: left;">e</td>
+</tr>
+<tr>
+<td style="text-align: left;">Negación</td>
+<td style="text-align: center;">$\neg$</td>
+<td style="text-align: left;">non</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ou exclusivo</td>
+<td style="text-align: center;">$\oplus$</td>
+<td style="text-align: left;">ou … ou …</td>
+</tr>
+<tr>
+<td style="text-align: left;">Implicación</td>
+<td style="text-align: center;">$\rightarrow$</td>
+<td style="text-align: left;">se …, entón …</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bicondicional</td>
+<td style="text-align: center;">$\leftrightarrow$</td>
+<td style="text-align: left;">… se, e só se, …</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="táboa-de-verdade">Táboa de verdade</h3>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">$p$</th>
+<th style="text-align: center;">$q$</th>
+<th style="text-align: center;">$\neg p$</th>
+<th style="text-align: center;">$\neg q$</th>
+<th style="text-align: center;">$p\vee q$</th>
+<th style="text-align: center;">$p\wedge q$</th>
+<th style="text-align: center;">$p\oplus q$</th>
+<th style="text-align: center;">$p\rightarrow q$</th>
+<th style="text-align: center;">$p\leftrightarrow q$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+</tr>
+<tr>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><p>$p\vee q$ (unha <strong>ou</strong> outra): se hai unha V, é V.</p></li>
+<li><p>$p\wedge q$ (unha <strong>e</strong> outra): as dúas V para que sexa V.</p></li>
+<li><p><span style="white-space:nowrap">$p\oplus q$:</span> dous iguais dan falso.</p></li>
+<li><p><span style="white-space:nowrap">$p\rightarrow q$:</span> se a primeira é V, entón manda a segunda. Se a primeira é F, é V, xa que non se pode comprobar. Equivale a <span style="white-space:nowrap">$\neg p\vee q$.</span></p></li>
+<li><p><span style="white-space:nowrap">$p\leftrightarrow q$:</span> só é V se os dous son iguais.</p></li>
+</ul>
+
+<h3 id="tautoloxías-contradicións-e-continxencias">Tautoloxías, contradicións e continxencias</h3>
+<p>Unha <strong>tautoloxía</strong> é sempre certa, como $p\vee\neg p$ (“un plato é un plato e un vaso é un vaso”). O contrario, a <strong>contradición</strong>, é sempre falsa. Unha <strong>continxencia</strong> pode ser falsa e verdadeira: non é nin tautoloxía nin contradición (por exemplo, as da táboa de verdade).</p>
+
+<h2 id="equivalencias-lóxicas">Equivalencias lóxicas</h2>
+<p>$p$ e $q$ son <strong>lóxicamente equivalentes</strong> se $p\leftrightarrow q$ é unha tautoloxía. Denótase por <span style="white-space:nowrap">$p\equiv q$.</span> Dúas equivalencias importantes son: $$p\rightarrow q\equiv\neg p\vee q\qquad\qquad p\rightarrow q\equiv\neg q\rightarrow\neg p\ \text{ (contra-recíproca)}$$</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Lei</strong></th>
+<th colspan="2" style="text-align: left;"><strong>Equivalencias</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Identidade</td>
+<td style="text-align: left;">$p\wedge V\equiv p$</td>
+<td style="text-align: left;">$p\vee F\equiv p$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dominación</td>
+<td style="text-align: left;">$p\vee V\equiv V$</td>
+<td style="text-align: left;">$p\wedge F\equiv F$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Idempotentes</td>
+<td style="text-align: left;">$p\wedge p\equiv p$</td>
+<td style="text-align: left;">$p\vee p\equiv p$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dobre negación</td>
+<td style="text-align: left;">$\neg(\neg p)\equiv p$</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Conmutativas</td>
+<td style="text-align: left;">$p\vee q\equiv q\vee p$</td>
+<td style="text-align: left;">$p\wedge q\equiv q\wedge p$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Absorción</td>
+<td style="text-align: left;">$p\vee(p\wedge q)\equiv p$</td>
+<td style="text-align: left;">$p\wedge(p\vee q)\equiv p$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Asociativas</td>
+<td style="text-align: left;">$(p\vee q)\vee r\equiv p\vee(q\vee r)$</td>
+<td style="text-align: left;">$(p\wedge q)\wedge r\equiv p\wedge(q\wedge r)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Distributivas</td>
+<td style="text-align: left;">$p\vee(q\wedge r)\equiv(p\vee q)\wedge(p\vee r)$</td>
+<td style="text-align: left;">$p\wedge(q\vee r)\equiv(p\wedge q)\vee(p\wedge r)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Morgan</td>
+<td style="text-align: left;">$\neg(p\vee q)\equiv\neg p\wedge\neg q$</td>
+<td style="text-align: left;">$\neg(p\wedge q)\equiv\neg p\vee\neg q$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="predicados-e-cuantificadores">Predicados e cuantificadores</h2>
+<p>Un <strong>predicado</strong> é unha sentenza $P$ que alude a unha ou varias variables.</p>
+<p><strong>Cuantificación universal.</strong> É a proposición “$P(x)$ é verdadeira para todos os valores de $x$ no dominio $U$”: $$\forall x\in U,\ P(x)\ \left\{\begin{array}{l}\text{é V se o é para todo }x\text{ en }U\\\text{é F se atopamos un valor }x\text{ no que sexa falso (contraexemplo)}\end{array}\right.$$</p>
+<p><strong>Cuantificación existencial.</strong> É a proposición “existe un elemento $x$ en $U$ tal que $P(x)$ é verdadeira”: $$\exists x\in U,\ P(x)$$</p>
+<p><strong>Unicidade da cuantificación existencial.</strong> É a proposición “existe un único elemento $x$ no dominio tal que $P(x)$ é verdadeira”: $$\exists^{\bullet}x,\ P(x)$$</p>
+<p><strong>Cuantificadores aniñados.</strong> Sexa $P(x,y)$ un predicado:</p>
+<div class="table-scroll">
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;">$\forall x,\forall y,\ P(x,y)$</td>
+<td style="text-align: left;">Para todo par <span style="white-space:nowrap">$x,y$,</span> $P(x,y)$ é V.</td>
+</tr>
+<tr>
+<td style="text-align: left;">$\exists x,\exists y,\ P(x,y)$</td>
+<td style="text-align: left;">Existe un par $x,y$ para o cal $P(x,y)$ é V.</td>
+</tr>
+<tr>
+<td style="text-align: left;">$\forall x,\exists y,\ P(x,y)$</td>
+<td style="text-align: left;">Para cada $x$ hai un $y$ para o cal $P(x,y)$ é V.</td>
+</tr>
+<tr>
+<td style="text-align: left;">$\exists x,\forall y,\ P(x,y)$</td>
+<td style="text-align: left;">Existe un $x$ para o cal $P(x,y)$ é V en todo <span style="white-space:nowrap">$y$.</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="álxebra-de-predicados">Álxebra de predicados</h3>
+<p>$$\begin{aligned}
+\text{Negación: }&amp;\left\{\begin{array}{l}\neg(\forall x,P(x))\equiv\exists x,\neg P(x)\\\neg(\exists x,P(x))\equiv\forall x,\neg P(x)\end{array}\right.\\[4pt]
+\text{Conxunción: }&amp;\left\{\begin{array}{l}\forall x,P(x)\wedge Q(x)\equiv(\forall x,P(x))\wedge(\forall x,Q(x))\\\forall x,P(x)\wedge Q(x)\not\equiv(\exists x,P(x))\wedge(\exists x,Q(x))\end{array}\right.\\[4pt]
+\text{Disxunción: }&amp;\left\{\begin{array}{l}\forall x,P(x)\vee Q(x)\not\equiv(\forall x,P(x))\vee(\forall x,Q(x))\\\exists x,P(x)\vee Q(x)\equiv(\exists x,P(x))\vee(\exists x,Q(x))\end{array}\right.
+\end{aligned}$$</p>
+
+<h2 id="regras-de-inferencia">Regras de inferencia</h2>
+<p>As <strong>regras de inferencia</strong> son argumentos baseados en tautoloxías, métodos de razoamento universalmente correctos.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Regra</strong></th>
+<th style="text-align: left;"><strong>Tautoloxía</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Adición</td>
+<td style="text-align: left;">$p\rightarrow(p\vee q)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Simplificación</td>
+<td style="text-align: left;">$(p\wedge q)\rightarrow p$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Conxunción</td>
+<td style="text-align: left;">$((p)\wedge(q))\rightarrow p\wedge q$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Modus ponens</td>
+<td style="text-align: left;">$(p\wedge(p\rightarrow q))\rightarrow q$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Modus tollens</td>
+<td style="text-align: left;">$(\neg q\wedge(p\rightarrow q))\rightarrow\neg p$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Siloxismo hipotético</td>
+<td style="text-align: left;">$((p\rightarrow q)\wedge(q\rightarrow r))\rightarrow(p\rightarrow r)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Siloxismo disxuntivo</td>
+<td style="text-align: left;">$((p\vee q)\wedge(\neg p))\rightarrow q$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lei de resolución (importante)</td>
+<td style="text-align: left;">$((p\vee q)\wedge(\neg p\vee s))\rightarrow(q\vee s)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">$(p\leftrightarrow q)\rightarrow((p\rightarrow q)\wedge(q\rightarrow p))$</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">$((p\rightarrow q)\wedge(q\rightarrow p))\rightarrow(p\leftrightarrow q)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">$(p\rightarrow q)\rightarrow(\neg q\rightarrow\neg p)$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="falacias">Falacias</h3>
+<p>As <strong>falacias</strong> son formas de razoamento incorrecto baseadas en continxencias. As máis frecuentes son:</p>
+<ul>
+<li><p><strong>Falacia de afirmar a conclusión:</strong> $[(p\rightarrow q)\wedge q]\rightarrow p$</p></li>
+<li><p><strong>Falacia de negar a hipótese:</strong> $[(p\rightarrow q)\wedge\neg p]\rightarrow\neg q$</p></li>
+</ul>
+
+<h2 id="métodos-de-demostración">Métodos de demostración</h2>
+<p>Supóñense verdadeiros uns <strong>axiomas</strong> e, a partir deles, dedúcense <strong>teoremas</strong> empregando razoamento dedutivo partindo de hipóteses. Os teoremas son sentenzas que se poden verificar que son verdadeiras <span style="white-space:nowrap">($p\rightarrow q$,</span> $p\leftrightarrow q$…).</p>
+<p>Unha <strong>demostración</strong> é un argumento formado por sentenzas mediante as cales se proba que o teorema é verdadeiro. Se cremos que unha sentenza é falsa, ou non atopamos demostración, recórrese ao <strong>contraexemplo</strong>.</p>
+
+<h3 id="método-de-indución">Método de indución</h3>
+<p>$$\big[P(n_0)\wedge(\forall k,\ P(k)\rightarrow P(k+1))\big]\rightarrow\forall n\,P(n)$$</p>
+<ol>
+<li><p>Compróbase a primeira hipótese, $P(n_0)$ (base).</p></li>
+<li><p>Compróbase que se cumpre o resto: <span style="white-space:nowrap">$\forall k$,</span> <span style="white-space:nowrap">$P(k)\rightarrow P(k+1)$.</span></p></li>
+<li><p>Entón cúmprese o teorema.</p></li>
+</ol>
+{% endraw %}
