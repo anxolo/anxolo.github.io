@@ -5,6 +5,7 @@ subject: "Aprendizaxe Automática I"
 erasmus: true
 lang: gl
 use_math: true
+pdf: "pdf/busca.pdf"
 ---
 
 ## Espazos de busca

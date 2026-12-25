@@ -5,6 +5,7 @@ subject: "Almacenamento de Datos en Ambientes Descentralizados (Bases de Datos N
 erasmus: true
 lang: gl
 use_math: true
+pdf: "pdf/backend-replicacion-sharding.pdf"
 ---
 
 ## API e HTTP

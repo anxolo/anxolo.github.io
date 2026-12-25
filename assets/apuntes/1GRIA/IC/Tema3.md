@@ -4,6 +4,7 @@ title: "T3 - Hardware"
 subject: "Introducción a los computadores"
 lang: es
 use_math: true
+chuleta: "chuletas/IC_T3_amano.pdf"
 ---
 
 ## Placa base / Motherboard

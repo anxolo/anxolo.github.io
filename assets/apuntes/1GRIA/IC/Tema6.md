@@ -4,6 +4,7 @@ title: "T6 - Trabajar con procesos"
 subject: "Introducción a los computadores"
 lang: es
 use_math: true
+chuleta: "chuletas/IC_T6_amano.pdf"
 ---
 
 # Procesos en linux

@@ -5,6 +5,7 @@ subject: "Experiencia de usuario e visualización da información"
 erasmus: true
 lang: gl
 use_math: true
+pdf: "pdf/introducion-visualizacion.pdf"
 ---
 
 ## Que é a visualización de datos?

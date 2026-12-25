@@ -4,6 +4,7 @@ title: "T1 - Introducción a las computadoras"
 subject: "Introducción a los computadores"
 lang: es
 use_math: true
+chuleta: "chuletas/IC_T1_amano.pdf"
 ---
 
 ### Sistema informático

@@ -5,6 +5,7 @@ subject: "Aprendizaxe Automática I"
 erasmus: true
 lang: gl
 use_math: true
+pdf: "pdf/aprendizaxe-non-supervisada.pdf"
 ---
 
 ## Un mundo de datos

@@ -5,6 +5,7 @@ subject: "Introdución aos computadores"
 lang: gl
 use_math: false
 pdf: "pdf/T8-virtualizacion.pdf"
+chuleta: "chuletas/IC_T8_amano.pdf"
 ---
 
 ## O hipervisor

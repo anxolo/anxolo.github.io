@@ -4,6 +4,7 @@ title: "T2 - Sistemas de numeración"
 subject: "Introducción a los computadores"
 lang: es
 use_math: true
+chuleta: "chuletas/IC_T2_amano.pdf"
 ---
 
 Os números son cruciais na informática, xa que son a forma que temos de almacenar datos nun ordenador (Por ex. codificación en Binario).

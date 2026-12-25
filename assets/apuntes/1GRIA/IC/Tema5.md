@@ -5,6 +5,7 @@ subject: "Introducción a los computadores"
 lang: es
 use_math: false
 pdf: "pdf/T5-procesos-en-linux.pdf"
+chuleta: "chuletas/IC_T5_amano.pdf"
 ---
 
 ¡Ojo! En este tema se parte de la explicación de software del [Tema 1 (Introducción a las computadoras)](Tema1). Es necesario leerlo previamente.
