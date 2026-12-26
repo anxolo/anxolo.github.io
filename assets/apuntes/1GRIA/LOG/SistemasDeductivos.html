@@ -1,0 +1,82 @@
+---
+layout: new_apuntamentos
+title: "Lógica de proposiciones - Sistemas deductivos"
+subject: "Lógica"
+lang: es
+use_math: true
+pdf: "pdf/logica-de-proposiciones-sistemas-deductivos.pdf"
+chuleta: "chuletas/LOG_SistemasDeductivos_amano.pdf"
+---
+{% raw %}
+<h2 id="introducción">Introducción</h2>
+<p>Los sistemas deductivos son el tercer elemento de la lógica, junto con la sintaxis y la semántica. Se trata de procedimientos sintácticos que, a partir de un conjunto de fórmulas <span style="white-space:nowrap">$S$,</span> permiten deducir si otra fórmula $F$ es consecuencia lógica de <span style="white-space:nowrap">$S$.</span> Esto es, si el argumento con premisas $S$ y conclusión $F$ es válido.</p>
+
+<h3 id="objetivo">Objetivo</h3>
+<p>Obtener, de forma sintáctica, los mismos resultados que de forma semántica: $$S\vdash F\iff S\models F$$</p>
+<ul>
+<li><p><strong>Corrección:</strong> las deducciones obtenidas por el sistema son argumentos válidos, <span style="white-space:nowrap">$S\vdash F\Rightarrow S\models F$.</span></p></li>
+<li><p><strong>Completitud:</strong> todos los argumentos válidos en lógica de proposiciones pueden demostrarse por el método deductivo, <span style="white-space:nowrap">$S\vdash F\Leftarrow S\models F$.</span></p></li>
+</ul>
+
+<h3 id="utilidad">Utilidad</h3>
+<p>Obtener todas las interpretaciones puede ser complejo:</p>
+<ul>
+<li><p>En lógica de proposiciones hay $2^n$ interpretaciones para $n$ átomos.</p></li>
+<li><p>En lógica de predicados es imposible.</p></li>
+</ul>
+
+<h2 id="sistema-deductivo">Sistema deductivo</h2>
+<p><strong>Un sistema deductivo está formado por un conjunto de fórmulas llamadas axiomas, que son consideradas ciertas, y por reglas de inferencia</strong> (argumentos válidos para usar en deducciones). Las reglas de inferencia están en el <a href="AnexoReglas">Anexo de reglas</a>.</p>
+<ul>
+<li><p><strong>Demostración en $T$</strong> (siendo $T$ un sistema deductivo): sucesión de fórmulas $F_1,\dots,F_m$ que son axiomas de $T$ o deducidas mediante fórmulas anteriores de la secuencia, formando una regla de inferencia.</p></li>
+<li><p><strong>Teorema en un sistema:</strong> una fórmula $F$ es teorema del sistema deductivo $T$ si existe una demostración en <span style="white-space:nowrap">$T$,</span> <span style="white-space:nowrap">$F_1,\dots,F_m$,</span> tal que <span style="white-space:nowrap">$F_m=F$.</span> Se denota <span style="white-space:nowrap">$T\vdash F$,</span> $\vdash_T F$ o simplemente <span style="white-space:nowrap">$\vdash F$.</span></p></li>
+</ul>
+
+<h3 id="demostración-bajo-premisas">Demostración bajo premisas</h3>
+<p>Dado un sistema deductivo $T$ y un conjunto de fórmulas <span style="white-space:nowrap">$S$,</span> una demostración bajo las premisas de $S$ en $T$ es una sucesión de fórmulas $F_1,\dots,F_m$ que son:</p>
+<ul>
+<li><p>axiomas de <span style="white-space:nowrap">$T$,</span></p></li>
+<li><p>fórmulas de <span style="white-space:nowrap">$S$,</span> o</p></li>
+<li><p>deducidas mediante fórmulas anteriores de la secuencia usando una regla de inferencia.</p></li>
+</ul>
+<p>Si <span style="white-space:nowrap">$F_m=F$,</span> se denota $S\vdash_T F$ o <span style="white-space:nowrap">$S\vdash F$.</span></p>
+<p><strong>¡Ojo!</strong> Dado que queremos <span style="white-space:nowrap">$S\vdash F\iff S\models F$,</span> sin premisas tenemos que <span style="white-space:nowrap">$\vdash F\iff\models F$,</span> y los teoremas que se obtengan serán tautologías desde el punto de vista semántico.</p>
+
+<h2 id="teorema-de-la-deducción">Teorema de la deducción</h2>
+<p>Sea un sistema deductivo <span style="white-space:nowrap">$T$,</span> un conjunto de fórmulas $S$ y una fórmula <span style="white-space:nowrap">$F$:</span> $$S\cup\{F\}\vdash G\;\Rightarrow\;S\vdash F\to G$$ Esto es:</p>
+<ul>
+<li><p>Si podemos deducir $G$ mediante un conjunto de premisas <span style="white-space:nowrap">$S\cup\{F\}$,</span> también podemos deducir $F\to G$ a partir de <span style="white-space:nowrap">$S$.</span></p></li>
+<li><p>Cuando $S=\emptyset$ tenemos que <span style="white-space:nowrap">$\{F\}\vdash G\Rightarrow\;\vdash F\to G$,</span> es decir, si deducimos $G$ a partir de <span style="white-space:nowrap">$\{F\}$,</span> entonces $F\to G$ es un teorema.</p></li>
+<li><p>Este (meta)teorema de la deducción simplifica la generación de demostraciones y permite introducir deducciones previas.</p></li>
+<li><p>En algunos sistemas deductivos este teorema se deriva en las reglas de inferencia y en otros puede demostrarse.</p></li>
+</ul>
+
+<h2 id="consistencia">Consistencia</h2>
+<p>Un sistema deductivo es <strong>consistente</strong> si $\vdash F$ y $\vdash\neg F$ no ocurren simultáneamente (solo hay $F$ o <span style="white-space:nowrap">$\neg F$,</span> no los dos), es decir, no hay contradicciones internas.</p>
+
+<h2 id="deducción-natural">Deducción natural</h2>
+<p>Es un sistema deductivo sin axiomas y con múltiples reglas. Se consideran dos reglas para cada conectiva: una para <strong>introducirla</strong> y otra para <strong>eliminarla</strong>. La siguiente notación equivale a $F\vdash G$ ($G$ se deduce a partir de <span style="white-space:nowrap">$F$):</span> $$\left|\begin{array}{l}F\\\hline G\end{array}\right.$$ <strong>¡Ojo!</strong> El (meta)teorema de la deducción aparece en forma de la regla de introducción de la implicación. Puedo abrir una demostración dentro de una demostración.</p>
+
+<h3 id="a-tener-en-cuenta">A tener en cuenta</h3>
+<ul>
+<li><p>Las fórmulas en un nivel externo pueden copiarse mediante <strong>reiteración</strong> en demostraciones de niveles más internos, tanto de forma implícita como explícita.</p></li>
+<li><p>Las fórmulas no se pueden copiar de un nivel interno a otro externo, salvo si una regla de inferencia como $I_\to$ lo permite explícitamente.</p></li>
+<li><p>Para completar las reglas básicas de la deducción natural añadimos las reglas para $\neg$ y <span style="white-space:nowrap">$\leftrightarrow$,</span> la del tercio excluso y la eliminación de $\bot$ y de la doble negación.</p></li>
+<li><p>En el caso de $I_\neg$ se suele obtener una contradicción deduciendo una fórmula y su negación ($G$ y <span style="white-space:nowrap">$\neg G$).</span></p></li>
+<li><p>Para acelerar demostraciones en deducción natural podemos utilizar demostraciones anteriores como reglas de deducción, u obtener <strong>reglas derivadas</strong> con demostraciones sobre abstracciones de fórmulas representadas con metavariables <span style="white-space:nowrap">$F$,</span> $G$… Las reglas derivadas están en el <a href="AnexoReglas">Anexo de reglas</a>.</p></li>
+</ul>
+
+<h3 id="teorema-de-sustitución">Teorema de sustitución</h3>
+<p>Sea $F$ una fórmula y $G$ una subfórmula de <span style="white-space:nowrap">$F$.</span> Si $\vdash_{DN}F$ y <span style="white-space:nowrap">$\vdash_{DN}G\leftrightarrow H$,</span> entonces <span style="white-space:nowrap">$\vdash_{DN}F&#39;$,</span> siendo $F&#39;$ la fórmula resultante de sustituir todas las ocurrencias de $G$ en $F$ por <span style="white-space:nowrap">$H$.</span></p>
+
+<h2 id="pasos-de-una-demostración">Pasos de una demostración</h2>
+<ol>
+<li><p>Escribimos las premisas (si hay) en el principio y la conclusión al final.</p></li>
+<li><p>Escribimos la demostración aplicando reglas deductivas de acuerdo a las siguientes heurísticas:</p>
+<ol>
+<li><p>Si es posible obtener la conclusión aplicando la regla de eliminación $E_*$ de una conectiva $*$ en alguna premisa, hacerlo (no es muy común).</p></li>
+<li><p>Si la conectiva principal de una conclusión es <span style="white-space:nowrap">$*$,</span> ensayamos <span style="white-space:nowrap">$I_*$.</span> Si introducimos <span style="white-space:nowrap">$\to$,</span> <span style="white-space:nowrap">$\neg$,</span> $\vee$ o $\leftrightarrow$ supondrá una o más demostraciones internas, pero si introducimos $\to$ y $\neg$ se simplifica lo que se quiere demostrar.</p></li>
+<li><p>Si lo anterior falla, probamos con contradicción o eliminación de la doble negación.</p></li>
+</ol></li>
+</ol>
+{% endraw %}

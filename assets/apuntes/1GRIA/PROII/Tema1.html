@@ -1,0 +1,55 @@
+---
+layout: new_apuntamentos
+title: "T1 - Algoritmos e estruturas de datos"
+subject: "Programación II"
+lang: gl
+use_math: true
+pdf: "pdf/T1-algoritmos-e-estruturas-de-datos.pdf"
+chuleta: "chuletas/PROII_T1_amano.pdf"
+---
+{% raw %}
+<h2 id="abstracción">Abstracción</h2>
+<p>A <strong>abstracción</strong> é un método de resolución de problemas no que destacamos os detalles máis «importantes». Hai tres tipos:</p>
+<ul>
+<li><p><strong>Abstracción funcional:</strong> invocamos unha función e non precisamos saber como se codifica; os detalles están ocultos cara ao programador e só importa o resultado (por exemplo, <code>pow</code>). Ten datos de entrada ou parámetros e de saída ou retorno. Esta abstracción permite o concepto de <strong>modularidade</strong>: deseño de sistemas divididos en compoñentes reutilizables e cohesionados, onde cada un realiza unha tarefa sen necesidade de coñecer a implementación interna.</p></li>
+<li><p><strong>Abstracción de datos.</strong></p></li>
+<li><p><strong>Abstracción iterativa.</strong></p></li>
+</ul>
+
+<h2 id="creación-de-algoritmos">Creación de algoritmos</h2>
+
+<h3 id="tipos-de-programación">Tipos de programación</h3>
+<ul>
+<li><p><strong>Imperativa:</strong> descríbese o fluxo de execución mediante sentenzas de secuencia, decisión e repetición.</p></li>
+<li><p><strong>Estruturada:</strong> o código anterior organízase en funcións, módulos… que van formando estruturas con diferentes niveis de abstracción.</p></li>
+</ul>
+
+<h3 id="metodoloxía-de-creación-de-programas">Metodoloxía de creación de programas</h3>
+<ol>
+<li><p><strong>Especificación:</strong> coñecer os requisitos do programa, as funcionalidades e as entradas e saídas esperadas.</p></li>
+<li><p><strong>Deseño:</strong> pódese facer con deseño descendente (<em>top-down</em>) ou divide e vencerás (subproblemas). Vai do xeral ao específico, o que facilita a lectura.</p></li>
+<li><p><strong>Codificación e proba:</strong> pasar do pseudocódigo ou diagrama de fluxo a unha linguaxe de alto nivel.</p></li>
+<li><p><strong>Documentación.</strong></p></li>
+</ol>
+
+<h2 id="estruturas-de-datos">Estruturas de datos</h2>
+
+<h3 id="tipos-abstractos-de-datos">Tipos abstractos de datos</h3>
+<p>Son coleccións que permiten gardar outro tipo de datos e ofrecen operacións básicas sobre elas.</p>
+
+<h3 id="referencias-a-obxectos">Referencias a obxectos</h3>
+<p>Cando a un obxecto lle asignamos un valor, realmente estamos asignando unha referencia a memoria. Pode ser compartida (<em>shared reference</em>): dúas variables apuntan ao mesmo obxecto.</p>
+<figure>
+<img src="img/tema1-1.svg" alt="As variables a e b apuntan ao mesmo obxecto, 1" width="136" height="80" loading="lazy">
+</figure>
+<p>Se aumentamos o valor (por exemplo, <code>a += 1</code>), referénciase un novo obxecto «2», e o anterior é posteriormente recolectado polo <em>garbage collector</em>. Se facemos o exemplo:</p>
+<figure>
+<img src="img/tema1-2.svg" alt="Despois de aumentar a, a variable a apunta ao obxecto 2 e b segue apuntando ao obxecto 1" width="136" height="84" loading="lazy">
+</figure>
+
+<h3 id="tipos-de-datos">Tipos de datos</h3>
+<ul>
+<li><p><strong>Inmutables:</strong> non podemos cambiar o seu valor en memoria, hai que crear outro. Son os números, as cadeas e as tuplas.</p></li>
+<li><p><strong>Mutables:</strong> podemos modificar o valor en memoria.</p></li>
+</ul>
+{% endraw %}

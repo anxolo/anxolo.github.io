@@ -1,0 +1,297 @@
+---
+layout: new_apuntamentos
+title: "Anexo de reglas (T1 y T2)"
+subject: "Lógica"
+lang: es
+use_math: true
+pdf: "pdf/anexo-de-reglas.pdf"
+chuleta: "chuletas/LOG_AnexoReglas_amano.pdf"
+---
+{% raw %}
+<h2 id="equivalencias-básicas">Equivalencias básicas</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Nombre</strong></th>
+<th style="text-align: left;"><strong>Equivalencia</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Doble negación</td>
+<td style="text-align: left;">$\neg\neg F\equiv F$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Identidad</td>
+<td style="text-align: left;">$F\wedge\top\equiv F\qquad F\vee\bot\equiv F$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dominación</td>
+<td style="text-align: left;">$F\vee\top\equiv\top\qquad F\wedge\bot\equiv\bot$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Idempotencia</td>
+<td style="text-align: left;">$F\wedge F\equiv F\qquad F\vee F\equiv F$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Contradicción</td>
+<td style="text-align: left;">$F\wedge\neg F\equiv\bot$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tercio excluso</td>
+<td style="text-align: left;">$F\vee\neg F\equiv\top$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Absorción</td>
+<td style="text-align: left;">$F\vee(F\wedge G)\equiv F\qquad F\wedge(F\vee G)\equiv F$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Conmutatividad</td>
+<td style="text-align: left;"><span style="white-space:nowrap">$F*G\equiv G*F$,</span> con $*\in\{\wedge,\vee,\leftrightarrow\}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Asociatividad</td>
+<td style="text-align: left;"><span style="white-space:nowrap">$F*(G*H)\equiv(F*G)*H$,</span> con $*\in\{\wedge,\vee,\leftrightarrow\}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Distributividad</td>
+<td style="text-align: left;">$F\wedge(G\vee H)\equiv(F\wedge G)\vee(F\wedge H)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">$F\vee(G\wedge H)\equiv(F\vee G)\wedge(F\vee H)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">De Morgan</td>
+<td style="text-align: left;">$F\wedge G\equiv\neg(\neg F\vee\neg G)\qquad F\vee G\equiv\neg(\neg F\wedge\neg G)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Implicación</td>
+<td style="text-align: left;">$F\to G\equiv\neg F\vee G\equiv\neg G\to\neg F$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Equivalencia</td>
+<td style="text-align: left;">$F\leftrightarrow G\equiv(F\to G)\wedge(G\to F)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">$\phantom{F\leftrightarrow G}\equiv(F\wedge G)\vee(\neg F\wedge\neg G)\equiv\neg F\leftrightarrow\neg G$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="reglas-de-inferencia">Reglas de inferencia</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Regla</strong></th>
+<th style="text-align: center;"><strong>Esquema</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Adición</td>
+<td style="text-align: center;">$\dfrac{F}{F\vee G}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Simplificación</td>
+<td style="text-align: center;">$\dfrac{F\wedge G}{F}\qquad\dfrac{F\wedge G}{G}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Conjunción</td>
+<td style="text-align: center;">$\dfrac{F\quad G}{F\wedge G}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Equivalencia</td>
+<td style="text-align: center;">$\dfrac{F\to G\quad G\to F}{F\leftrightarrow G}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Silogismo disyuntivo</td>
+<td style="text-align: center;">$\dfrac{F\vee G\quad\neg F}{G}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Modus ponens</em></td>
+<td style="text-align: center;">$\dfrac{F\to G\quad F}{G}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Modus tollens</em></td>
+<td style="text-align: center;">$\dfrac{F\to G\quad\neg G}{\neg F}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Silogismo hipotético</td>
+<td style="text-align: center;">$\dfrac{F\to G\quad G\to H}{F\to H}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dilema constructivo</td>
+<td style="text-align: center;">$\dfrac{F\to G\quad H\to K}{F\vee H\to G\vee K}$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="otras-reglas-derivadas">Otras reglas derivadas</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Regla</strong></th>
+<th style="text-align: center;"><strong>Notación</strong></th>
+<th style="text-align: center;"><strong>Esquema</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Implicación</td>
+<td style="text-align: center;">$\mathrm{Def}_\to$</td>
+<td style="text-align: center;">$\dfrac{F\to G}{\neg F\vee G}\qquad\dfrac{\neg F\vee G}{F\to G}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Transitividad</td>
+<td style="text-align: center;">$\mathrm{SH}$</td>
+<td style="text-align: center;">$\dfrac{F\to G\quad G\to H}{F\to H}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">$\mathrm{Tr}$</td>
+<td style="text-align: center;">$\dfrac{F\leftrightarrow G\quad G\leftrightarrow H}{F\leftrightarrow H}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dilema constructivo</td>
+<td style="text-align: center;">$\mathrm{DC}$</td>
+<td style="text-align: center;">$\dfrac{F\to G\quad H\to K}{F\vee H\to G\vee K}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Propiedad conmutativa</td>
+<td style="text-align: center;">$\mathrm{PC}_\wedge$</td>
+<td style="text-align: center;">$\dfrac{F\wedge G}{G\wedge F}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">$\mathrm{PC}_\vee$</td>
+<td style="text-align: center;">$\dfrac{F\vee G}{G\vee F}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Propiedad asociativa</td>
+<td style="text-align: center;">$\mathrm{PA}_\wedge$</td>
+<td style="text-align: center;">$\dfrac{(F\wedge G)\wedge H}{F\wedge(G\wedge H)}$</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">$\mathrm{PA}_\vee$</td>
+<td style="text-align: center;">$\dfrac{(F\wedge G)\vee H}{F\vee(G\vee H)}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Corte (silogismo disyuntivo)</td>
+<td style="text-align: center;">$\mathrm{C}$</td>
+<td style="text-align: center;">$\dfrac{F\vee G\quad\neg F}{G}\qquad\dfrac{F\vee G\quad\neg G}{F}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Corte (regla de resolución)</td>
+<td style="text-align: center;">$\mathrm{C}$</td>
+<td style="text-align: center;">$\dfrac{F\vee G\quad\neg F\vee H}{G\vee H}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">De Morgan</td>
+<td style="text-align: center;">$\mathrm{DM}$</td>
+<td style="text-align: center;">$\dfrac{\neg(F\wedge G)}{\neg F\vee\neg G}\qquad\dfrac{\neg(F\vee G)}{\neg F\wedge\neg G}$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="tableros-semánticos-procedimiento-de-decisión">Tableros semánticos (procedimiento de decisión)</h2>
+
+<h3 id="reglas-alfa">Reglas alfa</h3>
+<figure>
+<img src="img/anexoreglas-1.svg" alt="Reglas alfa de F y G, no (F o G), no (F implica G) y doble negación, cada una con una sola rama" width="463" height="109" loading="lazy">
+</figure>
+
+<h3 id="reglas-beta">Reglas beta</h3>
+<figure>
+<img src="img/anexoreglas-2.svg" alt="Reglas beta de F o G, no (F y G), F implica G, F equivale a G y su negación, cada una con dos ramas" width="576" height="109" loading="lazy">
+</figure>
+
+<h2 id="sistemas-deductivos-deducción-natural">Sistemas deductivos: deducción natural</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Conectiva</strong></th>
+<th style="text-align: center;"><strong>Introducción</strong></th>
+<th style="text-align: center;"><strong>Eliminación</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">$\wedge$</td>
+<td style="text-align: center;">$I_\wedge\;\dfrac{F\quad G}{F\wedge G}$</td>
+<td style="text-align: center;">$E_\wedge\;\dfrac{F\wedge G}{F}\quad\dfrac{F\wedge G}{G}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">$\vee$</td>
+<td style="text-align: center;">$I_\vee\;\dfrac{F}{F\vee G}\quad\dfrac{G}{F\vee G}$</td>
+<td style="text-align: center;">$E_\vee\;\dfrac{F\vee G\quad\left|\begin{array}{l}F\\\hline H\end{array}\right.\quad\left|\begin{array}{l}G\\\hline H\end{array}\right.}{H}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">$\to$</td>
+<td style="text-align: center;">$I_\to\;\dfrac{\left|\begin{array}{l}F\\\hline G\end{array}\right.}{F\to G}$</td>
+<td style="text-align: center;">$E_\to\;\dfrac{F\to G\quad F}{G}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">$\leftrightarrow$</td>
+<td style="text-align: center;">$I_\leftrightarrow\;\dfrac{\left|\begin{array}{l}F\\\hline G\end{array}\right.\quad\left|\begin{array}{l}G\\\hline F\end{array}\right.}{F\leftrightarrow G}$</td>
+<td style="text-align: center;">$E_\leftrightarrow\;\dfrac{F\leftrightarrow G\quad F}{G}\quad\dfrac{F\leftrightarrow G\quad G}{F}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">$\neg$</td>
+<td style="text-align: center;">$I_\neg\;\dfrac{\left|\begin{array}{l}F\\\hline\bot\end{array}\right.}{\neg F}\quad\dfrac{\left|\begin{array}{l}F\\\hline G\\\neg G\end{array}\right.}{\neg F}$</td>
+<td style="text-align: center;">$E_\neg\;\dfrac{G\quad\neg G}{\bot}$</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>$I_\to$ es el teorema de la deducción y $E_\to$ es el <em>modus ponens</em>. Además, están las reglas del tercio excluso, de la eliminación de $\bot$ y de la doble negación: $$\mathrm{TE}\;\dfrac{}{F\vee\neg F}\qquad E_\bot\;\dfrac{\bot}{F}\qquad E_{\neg\neg}\;\dfrac{\neg\neg F}{F}$$</p>
+
+<h2 id="reglas-de-skolem">Reglas de Skolem</h2>
+
+<h3 id="reglas-delta">Reglas delta</h3>
+<p>$a$ es una constante de la rama.</p>
+<figure>
+<img src="img/anexoreglas-3.svg" alt="Reglas delta: existe x F(x) da F con x sustituida por a; no para todo x F(x) da no F con x sustituida por a" width="270" height="76" loading="lazy">
+</figure>
+
+<h3 id="reglas-gamma">Reglas gamma</h3>
+<p>$t$ es un término cualquiera.</p>
+<figure>
+<img src="img/anexoreglas-4.svg" alt="Reglas gamma: para todo x F(x) da F con x sustituida por t; no existe x F(x) da no F con x sustituida por t" width="267" height="76" loading="lazy">
+</figure>
+
+<h2 id="deducción-natural-con-cuantificadores">Deducción natural con cuantificadores</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Cuantificador</strong></th>
+<th style="text-align: center;"><strong>Introducción</strong></th>
+<th style="text-align: center;"><strong>Eliminación</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">$\exists$</td>
+<td style="text-align: center;">$I_\exists\;\dfrac{F[x\leftarrow t]}{\exists x\,F(x)}$</td>
+<td style="text-align: center;">$E_\exists\;\dfrac{\exists x\,F(x)\quad\left|\begin{array}{l}t\quad F[x\leftarrow t]\\\hline G\end{array}\right.}{G}$</td>
+</tr>
+<tr>
+<td style="text-align: left;">$\forall$</td>
+<td style="text-align: center;">$I_\forall\;\dfrac{\left|\begin{array}{l}t\\\hline F[x\leftarrow t]\end{array}\right.}{\forall x\,F(x)}$</td>
+<td style="text-align: center;">$E_\forall\;\dfrac{\forall x\,F(x)}{F[x\leftarrow t]}$</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>En <span style="white-space:nowrap">$I_\exists$,</span> <span style="white-space:nowrap">$x\in VL(F)$.</span> En <span style="white-space:nowrap">$E_\exists$,</span> $t$ no aparece ni en la prueba ni en <span style="white-space:nowrap">$G$.</span></p>
+{% endraw %}

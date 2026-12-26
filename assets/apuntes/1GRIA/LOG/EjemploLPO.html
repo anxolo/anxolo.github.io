@@ -1,0 +1,31 @@
+---
+layout: new_apuntamentos
+title: "Ejemplo de LPO"
+subject: "Lógica"
+lang: es
+use_math: true
+pdf: "pdf/ejemplo-de-lpo.pdf"
+chuleta: "chuletas/LOG_EjemploLPO_amano.pdf"
+---
+{% raw %}
+<h2 id="formalización">Formalización</h2>
+
+<h3 id="ejemplo-1">Ejemplo 1</h3>
+<blockquote>
+<p>No hay nada hecho de oro que sea caro. Ningún arma está hecha de plata. No todas las armas son caras. Por lo tanto, no todo está hecho de plata u oro.</p>
+</blockquote>
+<p>Definimos los predicados:</p>
+<ul>
+<li><p>$O(x)$ = «$x$ está hecho de oro»</p></li>
+<li><p>$C(x)$ = «$x$ es caro»</p></li>
+<li><p>$A(x)$ = «$x$ es un arma»</p></li>
+<li><p>$P(x)$ = «$x$ está hecho de plata»</p></li>
+</ul>
+<p>La formalización queda así: $$\{\forall x\,(O(x)\to C(x)),$$ $$\forall x\,(A(x)\to\neg P(x)),$$ $$\exists x\,(A(x)\wedge\neg C(x))\}\vdash\exists x\,\neg(P(x)\vee O(x))$$ Cada premisa se lee de la siguiente forma:</p>
+<ul>
+<li><p><span style="white-space:nowrap">$\forall x\,(O(x)\to C(x))$:</span> «para todo <span style="white-space:nowrap">$x$,</span> si $x$ está hecho de oro implica que $x$ es caro».</p></li>
+<li><p><span style="white-space:nowrap">$\forall x\,(A(x)\to\neg P(x))$:</span> «para todo <span style="white-space:nowrap">$x$,</span> si $x$ es un arma implica que no está hecha de plata».</p></li>
+<li><p><span style="white-space:nowrap">$\exists x\,(A(x)\wedge\neg C(x))$:</span> «existe al menos un $x$ para el que $x$ es un arma y $x$ no es caro».</p></li>
+</ul>
+<p><strong>¡Ojo!</strong> En la segunda también se puede poner <span style="white-space:nowrap">$\neg(A(x)\wedge P(x))$,</span> «para todo <span style="white-space:nowrap">$x$,</span> $x$ no puede ser un arma y estar hecha de plata», ya que: $$\neg(A(x)\wedge P(x))\models\neg A(x)\vee\neg P(x)\models A(x)\to\neg P(x)$$</p>
+{% endraw %}

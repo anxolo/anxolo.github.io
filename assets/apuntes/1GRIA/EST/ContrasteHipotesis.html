@@ -1,0 +1,202 @@
+---
+layout: new_apuntamentos
+title: "Contraste de hipótesis"
+subject: "Estadística"
+lang: es
+use_math: true
+pdf: "pdf/contraste-de-hipotesis.pdf"
+chuleta: "chuletas/EST_ContrasteHipotesis_amano.pdf"
+---
+{% raw %}
+<h2 id="conceptos">Conceptos</h2>
+<p>La <strong>hipótesis estadística</strong> es cualquier conjetura sobre una o varias características de interés de un modelo de probabilidad. Las llamamos $H_0$ (<strong>hipótesis nula</strong>) o $H_1$ (<strong>hipótesis alternativa</strong>, la que contrastamos).</p>
+<ul>
+<li><p><strong>Hipótesis paramétrica simple:</strong> hipótesis con un único valor para cada parámetro poblacional desconocido. Por ejemplo, en una población con <span style="white-space:nowrap">$\sigma^2=150$,</span> <span style="white-space:nowrap">$\mu_x=\mu_y$.</span></p></li>
+<li><p><strong>Hipótesis paramétrica compuesta:</strong> hipótesis que asigna un conjunto de valores a parámetros poblacionales desconocidos. Por ejemplo, en una población con <span style="white-space:nowrap">$\sigma^2=150$,</span> <span style="white-space:nowrap">$2&lt;\mu&lt;5$.</span></p></li>
+<li><p><strong>Estadístico de contraste:</strong> criterio para decidir si los datos están de acuerdo o no con la hipótesis nula.</p></li>
+</ul>
+
+<h2 id="metodología">Metodología</h2>
+
+<h3 id="fórmula-del-estadístico-de-contraste">Fórmula del estadístico de contraste</h3>
+<p>Es la discrepancia entre el parámetro y la estimación: $$d(\{x_1,\dots,x_n\};H_0)=\left|\frac{\bar x-\mu}{\sigma/\sqrt n}\right|$$ El estadístico de contraste para la media con varianza conocida es: $$z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}$$</p>
+
+<h3 id="tipos-de-errores">Tipos de errores</h3>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><strong>No rechazar</strong> $H_0$</th>
+<th style="text-align: center;"><strong>Rechazar</strong> $H_0$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">$H_0$ <strong>cierta</strong></td>
+<td style="text-align: center;">Correcto</td>
+<td style="text-align: center;">Error tipo I</td>
+</tr>
+<tr>
+<td style="text-align: left;">$H_0$ <strong>falsa</strong></td>
+<td style="text-align: center;">Error tipo II</td>
+<td style="text-align: center;">Correcto</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Sus probabilidades se miden así:</p>
+<ul>
+<li><p><strong>Tipo I:</strong> $\alpha=P(\text{rechazar }H_0\mid H_0\text{ cierta})$</p></li>
+<li><p><strong>Tipo II:</strong> $\beta=P(\text{aceptar }H_0\mid H_0\text{ falsa})$</p></li>
+</ul>
+
+<h3 id="p-valor">P-valor</h3>
+<p>Es la probabilidad de obtener un valor del estadístico tan extremo como el observado, asumiendo que $H_0$ es cierta.</p>
+<ul>
+<li><p><strong>Bilateral</strong> (simétrica): p-valor $=2\cdot P(D\ge|\hat d|)$</p></li>
+<li><p><strong>Unilateral</strong> (colas derecha/izquierda): p-valor $=P(D\ge\hat d)$</p></li>
+</ul>
+<p>Si el p-valor <span style="white-space:nowrap">$&lt;\alpha$,</span> se rechaza <span style="white-space:nowrap">$H_0$.</span> Si el p-valor <span style="white-space:nowrap">$\ge\alpha$,</span> se acepta <span style="white-space:nowrap">$H_0$.</span></p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>P-valor</strong></th>
+<th style="text-align: left;"><strong>Interpretación</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Menor que 0,01</td>
+<td style="text-align: left;">Evidencia muy fuerte contra $H_0$</td>
+</tr>
+<tr>
+<td style="text-align: left;">0,01 - 0,05</td>
+<td style="text-align: left;">Evidencia fuerte contra $H_0$</td>
+</tr>
+<tr>
+<td style="text-align: left;">0,05 - 0,10</td>
+<td style="text-align: left;">Evidencia débil contra $H_0$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mayor que 0,10</td>
+<td style="text-align: left;">Evidencia nula o poca contra $H_0$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="regiones-de-aceptación-y-rechazo">Regiones de aceptación y rechazo</h3>
+<ul>
+<li><p><strong>Región de rechazo:</strong> región de probabilidad $\alpha$ bajo <span style="white-space:nowrap">$H_0$.</span></p></li>
+<li><p><strong>Región de aceptación:</strong> región de probabilidad $1-\alpha$ bajo <span style="white-space:nowrap">$H_0$.</span></p></li>
+</ul>
+<p>Se construyen según la forma de <span style="white-space:nowrap">$H_1$:</span></p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Contraste</strong></th>
+<th style="text-align: left;">$H_1$</th>
+<th style="text-align: left;"><strong>Rechazo</strong></th>
+<th style="text-align: left;"><strong>P-valor</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Bilateral</td>
+<td style="text-align: left;">$\theta\neq\theta_0$</td>
+<td style="text-align: left;">En ambas colas</td>
+<td style="text-align: left;">$2\cdot P(D\ge|\hat d|)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Unilateral derecho</td>
+<td style="text-align: left;">$\theta&gt;\theta_0$</td>
+<td style="text-align: left;">Cola derecha</td>
+<td style="text-align: left;">$P(D\ge\hat d)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Unilateral izquierdo</td>
+<td style="text-align: left;">$\theta&lt;\theta_0$</td>
+<td style="text-align: left;">Cola izquierda</td>
+<td style="text-align: left;">$P(D\le\hat d)$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="potencia-de-un-contraste">Potencia de un contraste</h3>
+<ul>
+<li><p><strong>Función de potencia:</strong> $\pi(\theta)=P(\text{rechazar }H_0\mid\theta)$</p></li>
+<li><p><strong>Relación con el error tipo II:</strong> $\pi(\theta)=1-\beta(\theta)$</p></li>
+<li><p><strong>Propiedades:</strong></p>
+<ul>
+<li><p>Para <span style="white-space:nowrap">$\theta\in H_0$,</span> <span style="white-space:nowrap">$\pi(\theta)&lt;\alpha$.</span></p></li>
+<li><p>Para <span style="white-space:nowrap">$\theta=\theta_0$,</span> <span style="white-space:nowrap">$\pi(\theta_0)=\alpha$.</span></p></li>
+<li><p>Es más potente si la función de potencia es mayor para todos los <span style="white-space:nowrap">$\theta\in H_1$.</span></p></li>
+</ul></li>
+</ul>
+
+<h3 id="cómo-realizo-un-contraste-de-hipótesis">¿Cómo realizo un contraste de hipótesis?</h3>
+<ol>
+<li><p>Formulo $H_0$ y $H_1$ (contraste bilateral o unilateral).</p></li>
+<li><p>Fijo los errores tipo I <span style="white-space:nowrap">($\alpha$)</span> y tipo II <span style="white-space:nowrap">($\beta$).</span></p></li>
+<li><p>Determino el tamaño muestral.</p></li>
+<li><p>Elijo el estadístico de contraste.</p></li>
+<li><p>Determino la región de aceptación. Si el valor del estadístico cae en esa región, se acepta <span style="white-space:nowrap">$H_0$;</span> si no, rechazamos <span style="white-space:nowrap">$H_0$.</span></p></li>
+</ol>
+
+<h2 id="contrastes-paramétricos-de-una-población-normal">Contrastes paramétricos de una población normal</h2>
+
+<h3 id="media-con-varianza-conocida">Media con varianza conocida</h3>
+<p>$$z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}\sim N(0,1)$$ Tipos: bilateral <span style="white-space:nowrap">($\mu\neq\mu_0$),</span> unilateral derecho <span style="white-space:nowrap">($\mu&gt;\mu_0$)</span> o izquierdo <span style="white-space:nowrap">($\mu&lt;\mu_0$).</span></p>
+
+<h3 id="media-con-varianza-desconocida">Media con varianza desconocida</h3>
+<p>$$t=\frac{\bar x-\mu_0}{S/\sqrt n}\sim t_{n-1}$$ Los tipos son los anteriores, usando la t de Student.</p>
+
+<h3 id="varianza-con-media-desconocida">Varianza con media desconocida</h3>
+<p>$$\chi^2=\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}$$ Tipos: bilateral <span style="white-space:nowrap">($\sigma^2\neq\sigma_0^2$),</span> unilateral izquierdo <span style="white-space:nowrap">($\sigma^2&lt;\sigma_0^2$)</span> o derecho <span style="white-space:nowrap">($\sigma^2&gt;\sigma_0^2$).</span></p>
+
+<h3 id="varianza-con-media-conocida">Varianza con media conocida</h3>
+<p>$$\chi^2=\frac{\sum(x_i-\mu)^2}{\sigma_0^2}\sim\chi^2_n$$</p>
+
+<h2 id="contrastes-paramétricos-de-dos-poblaciones-normales">Contrastes paramétricos de dos poblaciones normales</h2>
+
+<h3 id="diferencia-de-medias-con-muestras-independientes">Diferencia de medias con muestras independientes</h3>
+<p><strong>Varianzas conocidas:</strong> $$z=\frac{(\bar X-\bar Y)-d_0}{\sqrt{\frac{\sigma_x^2}{n}+\frac{\sigma_y^2}{m}}}\sim N(0,1)$$ <strong>Varianzas desconocidas pero iguales.</strong> Se estima la varianza común y se usa el estadístico: $$\hat S^2=\frac{(n-1)S_x^2+(m-1)S_y^2}{n+m-2}$$ $$T=\frac{(\bar X-\bar Y)-d_0}{\hat S\cdot\sqrt{\frac1n+\frac1m}}\sim t_{n+m-2}$$ <strong>Varianzas desconocidas pero distintas.</strong> Si <span style="white-space:nowrap">$n,m\ge30$,</span> se aproxima por la normal. Si <span style="white-space:nowrap">$n,m&lt;30$,</span> se usa el <strong>test de Welch</strong>, donde $g$ son los grados de libertad aproximados: $$T=\frac{\bar X-\bar Y-d_0}{\sqrt{\frac{S_x^2}{n}+\frac{S_y^2}{m}}}\sim t_g$$ $$g=\frac{\left(\frac{S_x^2}{n}+\frac{S_y^2}{m}\right)^2}{\frac{(S_x^2/n)^2}{n-1}+\frac{(S_y^2/m)^2}{m-1}}$$</p>
+
+<h3 id="datos-apareados">Datos apareados</h3>
+<p>Son datos emparejados, por ejemplo, antes y después de un tratamiento en individuos… Se trabaja con <span style="white-space:nowrap">$D_i=X_i-Y_i$:</span> $$T=\frac{\bar D-d_0}{S_D/\sqrt n}\sim t_{n-1}$$</p>
+
+<h3 id="cociente-de-varianzas-con-muestras-independientes">Cociente de varianzas con muestras independientes</h3>
+<p>Contrastamos $H_0:\sigma_x^2=\sigma_y^2$ con el estadístico: $$F=\frac{S_x^2}{S_y^2}\sim F_{n-1,m-1}$$ Se rechaza $H_0$ según el tipo:</p>
+<ul>
+<li><p><strong>Bilateral:</strong> $F$ fuera del intervalo <span style="white-space:nowrap">$(F_{\alpha/2},F_{1-\alpha/2})$.</span></p></li>
+<li><p><strong>Unilateral izquierdo:</strong> <span style="white-space:nowrap">$F&lt;F_\alpha$.</span></p></li>
+<li><p><strong>Unilateral derecho:</strong> <span style="white-space:nowrap">$F&gt;F_{1-\alpha}$.</span></p></li>
+</ul>
+
+<h2 id="contrastes-para-muestras-no-normales-y-grandes">Contrastes para muestras no normales y grandes</h2>
+
+<h3 id="una-media">Una media</h3>
+<p>$$z=\frac{\sqrt n\,(\bar x-\mu_0)}{S}\sim N(0,1)$$ Tipos: bilateral <span style="white-space:nowrap">($\mu\neq\mu_0$),</span> unilateral izquierdo <span style="white-space:nowrap">($\mu&lt;\mu_0$)</span> o derecho <span style="white-space:nowrap">($\mu&gt;\mu_0$).</span></p>
+
+<h3 id="una-proporción">Una proporción</h3>
+<p>Contrasta <span style="white-space:nowrap">$H_0:p=p_0$:</span> $$z=\frac{\hat p-p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}\sim N(0,1)$$ Tipos: bilateral <span style="white-space:nowrap">($p\neq p_0$),</span> unilateral izquierdo <span style="white-space:nowrap">($p&lt;p_0$)</span> o derecho <span style="white-space:nowrap">($p&gt;p_0$).</span></p>
+
+<h3 id="diferencia-de-dos-proporciones">Diferencia de dos proporciones</h3>
+<p>Contrasta <span style="white-space:nowrap">$H_0:p_x-p_y=0$:</span> $$z=\frac{\hat p_x-\hat p_y}{\sqrt{\left(\frac1n+\frac1m\right)\hat p_0(1-\hat p_0)}}\sim N(0,1)$$ $$\hat p_0=\frac{n\hat p_x+m\hat p_y}{n+m}$$ Tipos: bilateral <span style="white-space:nowrap">($p_x\neq p_y$),</span> unilateral izquierdo <span style="white-space:nowrap">($p_x&lt;p_y$)</span> o derecho <span style="white-space:nowrap">($p_x&gt;p_y$).</span></p>
+
+<h2 id="contrastes-con-muestras-grandes">Contrastes con muestras grandes</h2>
+<p>La hipótesis nula es $H_0:\theta=\theta_0$ y la alternativa <span style="white-space:nowrap">$H_1:\theta\neq\theta_0$.</span> El estadístico de contraste es: $$z=\frac{\hat\theta_{MV}-\theta_0}{\sigma_{H_0}(\hat\theta_{MV})}\sim N(0,1)$$ donde $\hat\theta_{MV}$ es el estimador de máxima verosimilitud y $\sigma_{H_0}(\hat\theta_{MV})$ la desviación típica del estimador bajo <span style="white-space:nowrap">$H_0$.</span></p>
+<p>Se rechaza $H_0$ si:</p>
+<ul>
+<li><p><strong>Bilateral:</strong> $|z|&gt;z_{1-\alpha/2}$</p></li>
+<li><p><strong>Unilateral derecho:</strong> $z&gt;z_{1-\alpha}$</p></li>
+<li><p><strong>Unilateral izquierdo:</strong> $z&lt;-z_{1-\alpha}$</p></li>
+</ul>
+
+<h2 id="error-estándar">Error estándar</h2>
+<p>$$\text{Error estándar}=\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}$$</p>
+{% endraw %}

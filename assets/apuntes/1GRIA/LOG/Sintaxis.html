@@ -1,0 +1,146 @@
+---
+layout: new_apuntamentos
+title: "Lógica de proposiciones - Sintaxis"
+subject: "Lógica"
+lang: es
+use_math: true
+pdf: "pdf/logica-de-proposiciones-sintaxis.pdf"
+chuleta: "chuletas/LOG_Sintaxis_amano.pdf"
+---
+{% raw %}
+<h2 id="conceptos-previos">Conceptos previos</h2>
+<ul>
+<li><p><strong>Alfabeto</strong> <span style="white-space:nowrap">($\Sigma$):</span> conjunto finito de símbolos (letras, números o símbolos como <span style="white-space:nowrap">$\wedge$,</span> <span style="white-space:nowrap">$\vee$,</span> $\to$…).</p></li>
+<li><p><strong>Cadena:</strong> es una secuencia finita de símbolos consecutivos. $\Sigma^*$ es el conjunto de todas las cadenas con símbolos de <span style="white-space:nowrap">$\Sigma$.</span></p></li>
+<li><p><strong>Lenguaje</strong> <span style="white-space:nowrap">($L\subseteq\Sigma^*$):</span> conjunto de cadenas sobre símbolos de <span style="white-space:nowrap">$\Sigma$.</span></p></li>
+</ul>
+<p>El símbolo $\models$ representa la <strong>consecuencia lógica</strong> y el símbolo $\vdash$ la <strong>deducción</strong>.</p>
+
+<h2 id="alfabeto-de-la-lógica-de-proposiciones">Alfabeto de la lógica de proposiciones</h2>
+<ol>
+<li><p><strong>Proposiciones o átomos:</strong> letras de $p$ en adelante, con o sin subíndices.</p></li>
+<li><p><strong>Consecuencias lógicas:</strong> las de la siguiente tabla.</p></li>
+<li><p><strong>Paréntesis</strong> <span style="white-space:nowrap">$(\,)$.</span></p></li>
+</ol>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Nombre</strong></th>
+<th style="text-align: center;"><strong>Notación</strong></th>
+<th style="text-align: left;"><strong>Lectura</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Negación</td>
+<td style="text-align: center;">$\neg p$</td>
+<td style="text-align: left;">«no $p$»</td>
+</tr>
+<tr>
+<td style="text-align: left;">Conjunción</td>
+<td style="text-align: center;">$p\wedge q$</td>
+<td style="text-align: left;">«$p$ y $q$»; «<span style="white-space:nowrap">$p$,</span> sin embargo $q$»; «<span style="white-space:nowrap">$p$,</span> pero $q$»…</td>
+</tr>
+<tr>
+<td style="text-align: left;">Disyunción</td>
+<td style="text-align: center;">$p\vee q$</td>
+<td style="text-align: left;">«$p$ o $q$ o ambas»; «al menos $p$ o $q$»; «$p$ a no ser que $q$»…</td>
+</tr>
+<tr>
+<td style="text-align: left;">Implicación</td>
+<td style="text-align: center;">$p\to q$</td>
+<td style="text-align: left;">«$p$ (solo) si $q$»; «para $p$ es necesario/suficiente $q$»; «no $p$ a menos que $q$»…</td>
+</tr>
+<tr>
+<td style="text-align: left;">Equivalencia</td>
+<td style="text-align: center;">$p\leftrightarrow q$</td>
+<td style="text-align: left;">«$p$ es necesario y suficiente para $q$»; «$p$ si y solo si $q$»</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>¡Ojo!</strong> Orden de precedencia (de más a menos): $\leftrightarrow\;&gt;\;\to\;&gt;\;\vee\;&gt;\;\wedge\;&gt;\;\neg$.</p>
+<p>Los paréntesis pueden usarse para agrupar fórmulas y seleccionar las que se evalúan antes. Si hay varias ocurrencias de la misma conectiva, se puede eliminar la ambigüedad con paréntesis o dar a las conectivas asociatividad derecha.</p>
+
+<h2 id="fórmulas-bien-formadas-fbf">Fórmulas bien formadas (fbf)</h2>
+<p>Son las fórmulas que se obtienen aplicando un número finito de veces las siguientes reglas:</p>
+<ol>
+<li><p>Todo átomo $p,q,\dots,p_1,p_2,\dots,\top,\bot$ es una fbf.</p></li>
+<li><p>Si $F$ es fbf, entonces $\neg F$ y $(F)$ también.</p></li>
+<li><p>Si $F$ y $G$ son fbf, entonces $F*G$ es una fbf, con <span style="white-space:nowrap">$*\in\{\wedge,\vee,\to,\leftrightarrow\}$.</span></p></li>
+</ol>
+<p>Se pueden expresar en forma de <strong>árbol</strong> (grafo con nodo distinguido y ramificaciones):</p>
+<ul>
+<li><p>Los nodos internos son conectivas.</p></li>
+<li><p>Los nodos hoja son átomos.</p></li>
+<li><p>Las conectivas más precedentes están más cerca de las hojas.</p></li>
+<li><p>La raíz es la conectiva con menor precedencia.</p></li>
+<li><p>Los paréntesis pueden forzar a una mayor precedencia a la conectiva de una expresión.</p></li>
+</ul>
+<p>Por ejemplo, $((\neg p)\wedge q)\to(p\wedge(q\vee(\neg r)))$:</p>
+<figure>
+<img src="img/sintaxis-1.svg" alt="Árbol de la fórmula: la raíz es la implicación, con una conjunción a cada lado; cada subfórmula está recuadrada" width="452" height="206" loading="lazy">
+</figure>
+<p>Cada subárbol, marcado con un recuadro, es una <strong>subfórmula</strong>.</p>
+<p><strong>Nota:</strong> podríamos generar una fórmula mediante un recorrido <strong>inorden</strong> del árbol (hijo 1, padre, hijo 2…), agregando paréntesis donde sea necesario.</p>
+
+<h3 id="notación">Notación</h3>
+<p>Dado que vamos a usar las metavariables <span style="white-space:nowrap">$F$,</span> $G$ o $H$ para representar fbfs, se puede formar un <strong>metalenguaje</strong> para abreviar o extraer fbfs. Por ejemplo, $F\to G$ es una fbf con $\to$ como conectiva principal si $F$ y $G$ son fbfs.</p>
+<p>La definición de fbf es inductiva en el sentido de que resulta de aplicar conectivas sobre átomos; por lo tanto, <strong>podemos demostrar propiedades de fbfs de manera inductiva</strong>.</p>
+
+<h2 id="principio-de-inducción-estructural">Principio de inducción estructural</h2>
+<p>Para demostrar que toda fbf cumple la propiedad $P$ basta demostrar que:</p>
+<ol>
+<li><p><strong>Caso base:</strong> todo átomo cumple <span style="white-space:nowrap">$P$.</span></p></li>
+<li><p><strong>Pasos inductivos:</strong></p>
+<ul>
+<li><p>Si $F$ cumple <span style="white-space:nowrap">$P$,</span> entonces $\neg F$ cumple <span style="white-space:nowrap">$P$.</span></p></li>
+<li><p>Si $F$ y $G$ cumplen <span style="white-space:nowrap">$P$,</span> entonces $F*G$ cumple <span style="white-space:nowrap">$P$,</span> con <span style="white-space:nowrap">$*\in\{\wedge,\vee,\to,\leftrightarrow\}$.</span></p></li>
+</ul></li>
+</ol>
+
+<h2 id="cómo-formalizar-una-sentencia-declarativa-en-una-fbf">Cómo formalizar una sentencia declarativa en una fbf</h2>
+
+<h3 id="negación-con-conjunción-y-disyunción">Negación con conjunción y disyunción</h3>
+<p>Combinamos la negación con la conjunción y la disyunción. Por ejemplo, si $p$ = «llover» y $q$ = «nevar»:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Fórmula</strong></th>
+<th style="text-align: left;"><strong>Lectura</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">$p\vee q$</td>
+<td style="text-align: left;">Llueve o nieva</td>
+</tr>
+<tr>
+<td style="text-align: center;">$\neg p\vee q$</td>
+<td style="text-align: left;">O bien no está lloviendo o bien está nevando</td>
+</tr>
+<tr>
+<td style="text-align: center;">$\neg(p\wedge\neg q)$</td>
+<td style="text-align: left;">No es cierto que llueva pero no nieve</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="implicaciones-en-ambos-sentidos">Implicaciones en ambos sentidos</h3>
+<p>Las implicaciones se pueden escribir en ambos sentidos: «si llueve, el pavimento estará mojado» es lo mismo que «el pavimento estará mojado si llueve», es decir, <span style="white-space:nowrap">$p\to q$.</span></p>
+
+<h3 id="condiciones-necesarias-y-suficientes">Condiciones necesarias y suficientes</h3>
+<p>Asumiendo $p$ = «Elena estudia» y $q$ = «Elena aprueba»:</p>
+<ul>
+<li><p><strong>Condición suficiente</strong> <span style="white-space:nowrap">($p\to q$):</span> «Elena aprobará si estudia», «para que Elena apruebe es suficiente que estudie».</p></li>
+<li><p><strong>Condición necesaria</strong> <span style="white-space:nowrap">($q\to p$):</span> «Elena aprobará <strong>solo</strong> si estudia» (siempre y cuando, solo, no aprobará a menos que…, es necesario…).</p></li>
+</ul>
+<p><strong>¡Ojo!</strong> En el segundo caso excluimos que Elena apruebe sin estudiar. Por lo tanto, si Elena aprueba sin estudiar, el enunciado sería falso (único caso). Además, Elena puede suspender aun estudiando.</p>
+
+<h3 id="otros-casos">Otros casos</h3>
+<p>A veces es necesario parafrasear y/o la implicación no es evidente.</p>
+<p>A veces «y» no es una conjunción. Si $p$ = «pensar mal» y $q$ = «acertar», «piensa mal y acertarás» no es <span style="white-space:nowrap">$p\wedge q$,</span> sino que sería $p\to q$ (piensa mal, entonces acertarás).</p>
+{% endraw %}

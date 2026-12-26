@@ -1,0 +1,240 @@
+---
+layout: new_apuntamentos
+title: "Eficiencia de algoritmos - Esquemas"
+subject: "Programación II"
+lang: gl
+use_math: true
+pdf: "pdf/esquemas-eficiencia-de-algoritmos.pdf"
+chuleta: "chuletas/PROII_EsquemasEficiencia_amano.pdf"
+---
+{% raw %}
+<h2 id="notación-asintótica">Notación asintótica</h2>
+<p>É representada cunha O maiúscula (<em>big-Oh</em>) e representa o límite superior dunha función (o peor dos casos). As súas propiedades son:</p>
+<ul>
+<li><p>$O(f(x))+k=O(f(x))$</p></li>
+<li><p>$O(k\cdot f(x))=O(f(x))$</p></li>
+<li><p>$O(f(x))\cdot O(g(x))=O(f(x)\cdot g(x))$</p></li>
+<li><p>$O(f(x))+O(g(x))=\max(O(f(x)),O(g(x)))$</p></li>
+</ul>
+<p>A orde é a potencia de maior grao. Por exemplo, $f(n)=5n^3+6n^2+9n+1$ é <span style="white-space:nowrap">$O(n^3)$.</span></p>
+<p>Os tipos de notacións O son:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Función</strong></th>
+<th style="text-align: left;"><strong>Notación O</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Constante</td>
+<td style="text-align: left;">$O(1)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Logarítmica</td>
+<td style="text-align: left;">$O(\log n)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lineal</td>
+<td style="text-align: left;">$O(n)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Logarítmica x lineal</td>
+<td style="text-align: left;">$O(n\log n)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cadrática</td>
+<td style="text-align: left;">$O(n^2)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cúbica</td>
+<td style="text-align: left;">$O(n^3)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Exponencial</td>
+<td style="text-align: left;">$O(a^n)$</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Os máis habituais son:</p>
+<ul>
+<li><p><span style="white-space:nowrap">$O(1)$:</span> operacións básicas, como asignar unha variable a un obxecto, unha operación aritmética, a comparación de 2 números ou acceder a un elemento.</p></li>
+<li><p><span style="white-space:nowrap">$O(n^2)$:</span> é unha asíntota superior que garante un límite para o peor caso. Nunca será superado (agás por unha constante multiplicativa).</p></li>
+</ul>
+
+<h3 id="exemplo">Exemplo</h3>
+<pre><code>list1 = [0, 1, 2]
+list2 = [10, 11, 12]                              # O(1)
+list3 = []                                        # O(1)
+for i in range(0, len(list1)):                    # O(n)
+    for j in range(0, len(list2)):                # O(n)
+        list3.append(list1[i] + list2[j])         # O(1)
+        print(&quot;Added:&quot;, list3[len(list3)-1])      # O(1)</code></pre>
+<ul>
+<li><p><strong>Bucle interior:</strong> $O(n)\cdot(O(1)+O(1))=O(n)$</p></li>
+<li><p><strong>Bucle exterior:</strong> $O(n)\cdot O(n)=O(n^2)$</p></li>
+<li><p><strong>Complexidade total:</strong> $O(1)+O(1)+O(n^2)=O(n^2)$</p></li>
+</ul>
+
+<h2 id="elección-do-algoritmo-máis-óptimo">Elección do algoritmo máis óptimo</h2>
+<p>Ás veces podemos ter varios algoritmos da mesma complexidade para resolver un problema. Non obstante, cómpre observar factores como o caso medio ou as constantes:</p>
+<ul>
+<li><p>Por exemplo, se temos $f(n)=10^{100}n$ ou <span style="white-space:nowrap">$3n$,</span> cómpre empregar o 2º por ter a constante menor.</p></li>
+<li><p>Se temos $f(n)=10^{100}n$ e <span style="white-space:nowrap">$10n\log n$,</span> a pesar de ser $O(n)$ e $O(n\log n)$ respectivamente, é máis eficiente a 2ª debido ao alto coeficiente da 1ª.</p></li>
+</ul>
+<p>Normalmente $O(n\log n)$ ou $O(n^2)$ (nalgúns casos) é eficiente e $O(2^n)$ non.</p>
+
+<h2 id="eficiencias-en-estruturas-de-datos-de-python">Eficiencias en estruturas de datos de Python</h2>
+<p>Sobre listas (o * indica un tempo medio):</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Operación</strong></th>
+<th style="text-align: left;"><strong>Tempo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>len(data)</code></td>
+<td style="text-align: left;">$O(1)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data[j]</code></td>
+<td style="text-align: left;">$O(1)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data.count(value)</code></td>
+<td style="text-align: left;">$O(n)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data.index(value)</code></td>
+<td style="text-align: left;">$O(k+1)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>value in data</code></td>
+<td style="text-align: left;">$O(k+1)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data1 == data2</code> (ou <code>!=</code>, <code>&lt;</code>…)</td>
+<td style="text-align: left;">$O(k+1)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data[j:k]</code></td>
+<td style="text-align: left;">$O(k-j+1)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data1 + data2</code></td>
+<td style="text-align: left;">$O(n_1+n_2)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>c * data</code></td>
+<td style="text-align: left;">$O(cn)$</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Operación</strong></th>
+<th style="text-align: left;"><strong>Tempo/complexidade</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>data[j] = val</code></td>
+<td style="text-align: left;">$O(1)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data.append(value)</code></td>
+<td style="text-align: left;">$O(1)^*$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data.insert(k, value)</code></td>
+<td style="text-align: left;">$O(n-k+1)^*$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data.pop()</code></td>
+<td style="text-align: left;">$O(1)^*$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data.pop(k)</code> ou <code>del data[k]</code></td>
+<td style="text-align: left;">$O(n-k)^*$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data.remove(value)</code></td>
+<td style="text-align: left;">$O(n)^*$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data1.extend(data2)</code> ou <code>data1 += data2</code></td>
+<td style="text-align: left;">$O(n_2)^*$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data.reverse()</code></td>
+<td style="text-align: left;">$O(n)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>data.sort()</code></td>
+<td style="text-align: left;">$O(n\log n)$</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="deque-vs.-listas">Deque vs. listas</h2>
+<p>En Python podemos considerar a estrutura <code>collections.deque</code> como optimizada para insercións ou eliminacións eficientes ao principio ou final da lista. Unha comparativa sería:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Operación</strong></th>
+<th style="text-align: left;"><strong>Método</strong></th>
+<th style="text-align: center;"><strong>Lista</strong></th>
+<th style="text-align: center;"><strong>Deque</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Acceso por índice</td>
+<td style="text-align: left;"><code>data[j]</code></td>
+<td style="text-align: center;">$O(1)$</td>
+<td style="text-align: center;">$O(n)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Engadir ao final</td>
+<td style="text-align: left;"><code>append</code></td>
+<td style="text-align: center;">$O(1)^*$</td>
+<td style="text-align: center;">$O(1)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Engadir ao inicio</td>
+<td style="text-align: left;"><code>insert</code> / <code>appendleft</code></td>
+<td style="text-align: center;">$O(n)$</td>
+<td style="text-align: center;">$O(1)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Eliminar ao final</td>
+<td style="text-align: left;"><code>pop</code></td>
+<td style="text-align: center;">$O(1)^*$</td>
+<td style="text-align: center;">$O(1)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Eliminar ao inicio</td>
+<td style="text-align: left;"><code>pop(0)</code> / <code>popleft</code></td>
+<td style="text-align: center;">$O(n)$</td>
+<td style="text-align: center;">$O(1)$</td>
+</tr>
+<tr>
+<td style="text-align: left;">Engadir ou eliminar no medio</td>
+<td style="text-align: left;"><code>insert</code> / <code>del</code></td>
+<td style="text-align: center;">$O(n)$</td>
+<td style="text-align: center;">$O(n)$</td>
+</tr>
+</tbody>
+</table>
+</div>
+{% endraw %}

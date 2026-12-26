@@ -1,0 +1,125 @@
+---
+layout: new_apuntamentos
+title: "Intervalos de confianza"
+subject: "Estadística"
+lang: es
+use_math: true
+pdf: "pdf/intervalos-de-confianza.pdf"
+chuleta: "chuletas/EST_IntervalosConfianza_amano.pdf"
+---
+{% raw %}
+<h2 id="intervalo-de-confianza">Intervalo de confianza</h2>
+<p>Dada una muestra aleatoria, es un <strong>intervalo de confianza</strong> para el parámetro $\theta$ con nivel $1-\alpha$ un intervalo aleatorio $(\hat\Theta_1,\hat\Theta_2)$ de manera que: $$P\left(\hat\Theta_1(X_1,\dots,X_n)&lt;\theta&lt;\hat\Theta_2(X_1,\dots,X_n)\right)=1-\alpha$$ para cada <span style="white-space:nowrap">$\theta\in\Theta$.</span></p>
+
+<h2 id="método-pivotal">Método pivotal</h2>
+<p>Es el procedimiento para construir intervalos de confianza para $\theta$ (desconocido) en base a un estadístico pivotal. Fijamos un nivel de confianza $1-\alpha$ <span style="white-space:nowrap">($0&lt;\alpha&lt;1$)</span> para construir un intervalo de confianza a nivel <span style="white-space:nowrap">$1-\alpha$:</span></p>
+<ol>
+<li><p><strong>Elegimos un estadístico pivotal</strong> (función de la muestra y del parámetro <span style="white-space:nowrap">$\theta$).</span></p></li>
+<li><p><strong>Planteamos el enunciado probabilístico.</strong> Queremos encontrar el intervalo que capture $\theta$ con <span style="white-space:nowrap">$p=1-\alpha$:</span> $$P(a&lt;T(X_1,\dots,X_n,\theta)&lt;b)=1-\alpha$$ Por ejemplo, si <span style="white-space:nowrap">$T\sim N(0,1)$,</span> $P(-z_{1-\alpha/2}&lt;T&lt;z_{1-\alpha/2})$.</p></li>
+<li><p><strong>Despejamos</strong> $\theta$ para que quede en el centro (es el intervalo de confianza teórico), reemplazamos valores y obtenemos el resultado.</p></li>
+</ol>
+
+<h3 id="notas">Notas</h3>
+<ul>
+<li><p>En casos grandes usamos el estimador por máxima verosimilitud. $\hat\theta_{MV}$ es asintóticamente <span style="white-space:nowrap">$N(\theta,\sigma(\hat\theta))$,</span> de modo que $T$ es asintóticamente <span style="white-space:nowrap">$N(0,1)$:</span> $$T=\frac{\hat\theta_{MV}-\theta}{\sigma(\hat\theta_{MV})}$$</p></li>
+<li><p>Para determinar las constantes $a$ y $b$ la distribución tiene que ser conocida:</p>
+<ul>
+<li><p><strong>Unimodal y simétrica:</strong> intervalo centrado, dejando $\alpha/2$ en cada lado.</p></li>
+<li><p><strong>Asimétrica:</strong> es más complejo.</p></li>
+</ul></li>
+<li><p>Hay que elegir $\alpha$ según el nivel de confianza $1-\alpha$ deseado (a menor <span style="white-space:nowrap">$\alpha$,</span> más largo es el intervalo).</p></li>
+</ul>
+
+<h2 id="una-muestra-de-una-población-normal">Una muestra de una población normal</h2>
+
+<h3 id="media-con-varianza-conocida">Media con varianza conocida</h3>
+<ol>
+<li><p>Elegimos el estadístico pivote. Si conocemos <span style="white-space:nowrap">$\sigma$:</span> $$\sqrt n\,\frac{\bar X-\mu}\sigma\sim N(0,1)\quad\text{con}\quad\bar X=\frac{X_1+\dots+X_n}n$$</p></li>
+<li><p>Planteamos el enunciado probabilístico: <span style="white-space:nowrap">$P(-x&lt;Z&lt;x)=1-\alpha$,</span> siendo $Z$ la tipificación.</p></li>
+<li><p>Transformamos el enunciado:</p>
+<ul>
+<li><p>Quitamos la fracción de la tipificación.</p></li>
+<li><p>Pasamos $\bar X$ restando a ambos lados.</p></li>
+<li><p>Multiplicamos o dividimos de ambos lados para dejar <span style="white-space:nowrap">$\mu$.</span></p></li>
+</ul></li>
+</ol>
+
+<h3 id="media-con-varianza-desconocida">Media con varianza desconocida</h3>
+<ol>
+<li><p>Usamos como estadístico pivotal, donde $\bar X$ es la media muestral y $S$ la cuasidesviación: $$T=\frac{\sqrt n\,(\bar X-\mu)}S\sim t_{n-1}$$</p></li>
+<li><p>Planteamos el intervalo $|x|$ con <span style="white-space:nowrap">$p=1-\alpha$.</span></p></li>
+<li><p>Despejamos <span style="white-space:nowrap">$\mu$.</span></p></li>
+</ol>
+
+<h3 id="varianza-de-una-población-normal">Varianza de una población normal</h3>
+<ol>
+<li><p>Usamos el pivote de la distribución.</p></li>
+<li><p>Planteamos el intervalo $|x|$ con <span style="white-space:nowrap">$p=1-\alpha$.</span></p></li>
+<li><p>Despejamos el parámetro.</p></li>
+</ol>
+
+<h2 id="diferencia-de-medias">Diferencia de medias</h2>
+<p>Es el intervalo de confianza para la diferencia <span style="white-space:nowrap">$\mu_x-\mu_y$.</span> Los datos pueden ser independientes (con varianzas conocidas, desconocidas pero iguales, o desconocidas y distintas) o pareados.</p>
+
+<h3 id="independientes-con-varianzas-conocidas">Independientes con varianzas conocidas</h3>
+<ol>
+<li><p>Introducimos el pivote: $$T=\frac{(\bar X-\bar Y)-(\mu_x-\mu_y)}{\sqrt{\frac{\sigma_x^2}n+\frac{\sigma_y^2}m}}\sim N(0,1)$$</p></li>
+<li><p>Tenemos $P(-x&lt;T&lt;x)$ y despejamos todo hasta que quede <span style="white-space:nowrap">$\mu_x-\mu_y$.</span></p></li>
+</ol>
+
+<h3 id="independientes-con-varianzas-desconocidas-pero-iguales">Independientes con varianzas desconocidas pero iguales</h3>
+<ol>
+<li><p>Teniendo una varianza combinada, usamos el estadístico pivotal: $$S_p^2=\frac{(n-1)S_x^2+(m-1)S_y^2}{n+m-2}$$ $$T=\frac{(\bar X-\bar Y)-(\mu_x-\mu_y)}{S_p\sqrt{\frac1n+\frac1m}}\sim t_{n+m-2}$$</p></li>
+<li><p>Lo mismo que con las conocidas.</p></li>
+</ol>
+
+<h3 id="independientes-con-varianzas-desconocidas-y-distintas">Independientes con varianzas desconocidas y distintas</h3>
+<ol>
+<li><p>Empleamos el pivote: $$T=\frac{(\bar X-\bar Y)-(\mu_x-\mu_y)}{\sqrt{\frac{\sigma_x^2}n+\frac{\sigma_y^2}m}}$$</p></li>
+<li><p>Mismo sistema: igualamos a $1-\alpha$ y obtenemos $(\bar X-\bar Y)\pm t\dots$</p></li>
+</ol>
+<p>Para $g$ es igual, con $\hat S^2_{x\text{ o }y}$ en vez de <span style="white-space:nowrap">$\sigma$.</span></p>
+
+<h3 id="datos-pareados">Datos pareados</h3>
+<p>Cada dato de $x$ se relaciona con uno de <span style="white-space:nowrap">$y$.</span></p>
+<ol>
+<li><p>Usamos el pivote, donde $\bar D$ es la media muestral de <span style="white-space:nowrap">$D_i=X_i-Y_i$:</span> $$T=\frac{\bar D-\mu_D}{S_D/\sqrt n}\sim t_{n-1}$$</p></li>
+<li><p>Formamos la probabilidad, con la mitad de $1-\alpha$ en cada lado: $$P(-t_{n-1,1-\alpha/2}&lt;T&lt;t_{n-1,1-\alpha/2})=1-\alpha$$</p></li>
+<li><p>Despejamos hasta dejar en medio $\mu_D$ y obtenemos el intervalo de confianza.</p></li>
+</ol>
+
+<h2 id="cociente-de-varianzas">Cociente de varianzas</h2>
+<ol>
+<li><p>Tenemos $\theta=\dfrac{\sigma_x^2}{\sigma_y^2}$ y el estadístico pivotal: $$F=\frac{S_x^2/\sigma_x^2}{S_y^2/\sigma_y^2}=\frac{S_x^2}{S_y^2}\cdot\frac{\sigma_y^2}{\sigma_x^2}=\frac{S_x^2}{S_y^2}\cdot\frac1\theta\sim F_{n-1,m-1}$$</p></li>
+<li><p>Formamos la probabilidad: $$P\left(F_{n-1,m-1,\alpha/2}&lt;\frac{S_x^2/\sigma_x^2}{S_y^2/\sigma_y^2}&lt;F_{n-1,m-1,1-\alpha/2}\right)=1-\alpha$$</p></li>
+<li><p>Despejamos hasta que quede en medio <span style="white-space:nowrap">$\dfrac{\sigma_x^2}{\sigma_y^2}$.</span> Ese es el intervalo de confianza $100(1-\alpha)\,\%$ para el cociente.</p></li>
+</ol>
+
+<h2 id="muestras-no-normales-y-grandes">Muestras no normales y grandes</h2>
+
+<h3 id="una-proporción">Una proporción</h3>
+<p>La distribución es $\hat p\sim N\left(p,\dfrac{p(1-p)}n\right)$.</p>
+<ol>
+<li><p>Usamos el pivotal. En el denominador usamos <span style="white-space:nowrap">$\hat p$,</span> ya que no conocemos <span style="white-space:nowrap">$p$:</span> $$T=\frac{\hat p-p}{\sqrt{\hat p(1-\hat p)/n}}\sim N(0,1)$$</p></li>
+<li><p>Despejamos hasta tener $p$ e igualamos a <span style="white-space:nowrap">$1-\alpha$,</span> con <span style="white-space:nowrap">$|T|&lt;z$.</span></p></li>
+<li><p>Sustituimos $p$ por $\hat p$ (aproximación) y obtenemos el intervalo de confianza final.</p></li>
+</ol>
+
+<h3 id="dos-proporciones">Dos proporciones</h3>
+<p>La distribución de $p_x-p_y$ es normal. Es válido solo si las muestras son grandes: $n\hat p_x\ge10$ y <span style="white-space:nowrap">$n(1-\hat p_x)\ge10$,</span> y con $y$ igual.</p>
+<ol>
+<li><p>Tenemos dos muestras con $\hat p_x=\dfrac1n\sum X_i$ y <span style="white-space:nowrap">$\hat p_y=\dfrac1m\sum Y_i$.</span></p></li>
+<li><p>Obtenemos la esperanza, <span style="white-space:nowrap">$E(\hat p_x)=p_x$,</span> y la varianza, $\mathrm{Var}(\hat p_x)=\dfrac{p_x(1-p_x)}n$. Por lo tanto: $$\mathrm{Var}(\hat p_x-\hat p_y)=\frac{p_x(1-p_x)}n+\frac{p_y(1-p_y)}m$$</p></li>
+<li><p>Aplicamos el teorema central del límite: $$T=\frac{(\hat p_x-\hat p_y)-(p_x-p_y)}{\sqrt{\frac{p_x(1-p_x)}n+\frac{p_y(1-p_y)}m}}\sim N(0,1)$$</p></li>
+<li><p>$P(T&lt;|z|)=1-\alpha$ y despejamos <span style="white-space:nowrap">$p_x-p_y$.</span></p></li>
+<li><p>Obtenemos $(\hat p_x-\hat p_y)\pm\dots$</p></li>
+</ol>
+
+<h2 id="determinar-el-tamaño-muestral">Determinar el tamaño muestral</h2>
+
+<h3 id="para-la-media">Para la media</h3>
+<p>Es cuántas observaciones necesitas para que el intervalo tenga una longitud máxima deseada <span style="white-space:nowrap">$L$:</span> $$n=\left(\frac{2\cdot z_{1-\alpha/2}\cdot\sigma}L\right)^2$$ Con la varianza: $$\frac L2=z_{1-\alpha/2}\cdot\frac\sigma{\sqrt n}$$</p>
+
+<h3 id="para-una-proporción">Para una proporción</h3>
+<p>Es el número de muestras para que el intervalo tenga un margen de error máximo: $$n=\frac{4\cdot z_{1-\alpha/2}^2\cdot\hat p(1-\hat p)}{L^2}$$ Si desconozco <span style="white-space:nowrap">$\hat p$,</span> uso un valor conservador: $$n=\frac{4\cdot z_{1-\alpha/2}^2\cdot0{,}25}{L^2}$$</p>
+{% endraw %}

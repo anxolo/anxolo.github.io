@@ -1,0 +1,88 @@
+---
+layout: new_apuntamentos
+title: "Tema 2 - Probabilidad"
+subject: "Estadística"
+lang: es
+use_math: true
+pdf: "pdf/tema-2-probabilidad.pdf"
+chuleta: "chuletas/EST_T2_amano.pdf"
+---
+{% raw %}
+<h2 id="tipos-de-experimento">Tipos de experimento</h2>
+<ul>
+<li><p><strong>Determinista:</strong> repetido en idénticas condiciones da el mismo resultado. Por ejemplo, las leyes físicas.</p></li>
+<li><p><strong>Aleatorio</strong> (teoría de la probabilidad): repetido varias veces en las mismas condiciones da diferentes resultados. Por ejemplo, un dado.</p></li>
+</ul>
+
+<h2 id="definiciones">Definiciones</h2>
+<ul>
+<li><p><strong>Suceso elemental o simple:</strong> cada uno de los posibles resultados, <span style="white-space:nowrap">$\omega$.</span></p></li>
+<li><p><strong>Espacio muestral:</strong> conjunto de todos los posibles resultados, <span style="white-space:nowrap">$\Omega$.</span></p></li>
+<li><p><strong>Suceso:</strong> subconjunto del espacio muestral. Son sucesos de interés:</p>
+<ul>
+<li><p><strong>Suceso seguro:</strong> siempre se verifica, <span style="white-space:nowrap">$\Omega$.</span></p></li>
+<li><p><strong>Suceso imposible:</strong> nunca se verifica, suceso vacío, <span style="white-space:nowrap">$\emptyset$.</span></p></li>
+<li><p><strong>Suceso complementario:</strong> suceso que se verifica cuando no se verifica <span style="white-space:nowrap">$A$.</span></p></li>
+</ul></li>
+<li><p><strong>Espacio de probabilidad:</strong> <span style="white-space:nowrap">$(\Omega,\sigma,P)$,</span> donde $\sigma$ son las combinaciones <span style="white-space:nowrap">($2^\Omega$)</span> y $P$ es <span style="white-space:nowrap">$\dfrac{1}{|\Omega|}$.</span></p></li>
+<li><p><strong>Sucesos incompatibles:</strong> $A\cap B=\emptyset$</p></li>
+</ul>
+
+<h3 id="diferencia">Diferencia</h3>
+<p>$$A\setminus B=A-B=A\cap\overline B$$</p>
+
+<h3 id="diferencia-simétrica">Diferencia simétrica</h3>
+<p>$$A\,\triangle\,B=(A\setminus B)\cup(B\setminus A)$$ $$|A\,\triangle\,B|=|A|+|B|-2|A\cap B|$$</p>
+
+<h2 id="álgebra-de-sucesos">Álgebra de sucesos</h2>
+<p>$\mathcal A$ es un álgebra si verifica:</p>
+<ul>
+<li><p>Si un suceso <span style="white-space:nowrap">$B\in\mathcal A$,</span> entonces <span style="white-space:nowrap">$B^c\in\mathcal A$.</span></p></li>
+<li><p>Si dos sucesos <span style="white-space:nowrap">$B,C\in\mathcal A$,</span> entonces <span style="white-space:nowrap">$B\cup C\in\mathcal A$.</span></p></li>
+<li><p>$\emptyset\in\mathcal A$</p></li>
+</ul>
+<p>Además, implica que $\Omega\in\mathcal A$ y que, si dos sucesos <span style="white-space:nowrap">$B,C\in\mathcal A$,</span> entonces <span style="white-space:nowrap">$B\cap C\in\mathcal A$.</span></p>
+
+<h3 id="sigma-álgebra-de-sucesos">Sigma-álgebra de sucesos</h3>
+<p>Una colección $\mathcal A$ de subconjuntos de $\Omega$ es una $\sigma$-álgebra si:</p>
+<ul>
+<li><p>Si un suceso <span style="white-space:nowrap">$B\in\mathcal A$,</span> entonces <span style="white-space:nowrap">$B^c\in\mathcal A$.</span></p></li>
+<li><p>Si una colección de sucesos <span style="white-space:nowrap">$\{B_i\}_{i=1}^\infty\subset\mathcal A$,</span> entonces $\displaystyle\bigcup_{i=1}^\infty B_i\in\mathcal A$. Si todos los sucesos pertenecen a <span style="white-space:nowrap">$\mathcal A$,</span> su intersección pertenece a <span style="white-space:nowrap">$\mathcal A$.</span></p></li>
+<li><p>$\emptyset\in\mathcal A$</p></li>
+</ul>
+<p>Casos:</p>
+<ul>
+<li><p>La más común es <span style="white-space:nowrap">$\mathcal P(\Omega)$,</span> con $n$ el cardinal de <span style="white-space:nowrap">$\Omega$:</span> $$\#\mathcal P(\Omega)=\sum_{i=0}^n\binom ni=2^n$$</p></li>
+<li><p>Si el espacio es continuo y <span style="white-space:nowrap">$\Omega=\mathbb R$,</span> $\mathcal A$ es la $\sigma$-álgebra generada por los intervalos abiertos por la izquierda y cerrados por la derecha.</p></li>
+<li><p>Si el espacio es continuo y <span style="white-space:nowrap">$\Omega\subset\mathbb R$,</span> <span style="white-space:nowrap">$\mathcal A=\mathcal B\cap\Omega$,</span> la $\sigma$-álgebra dada por la intersección de la $\sigma$-álgebra de Borel con <span style="white-space:nowrap">$\Omega$.</span></p></li>
+</ul>
+
+<h2 id="probabilidad">Probabilidad</h2>
+
+<h3 id="ley-de-laplace">Ley de Laplace</h3>
+<p>$$P(A)=\frac{\#\{\text{casos favorables}\}}{\#\{\text{casos posibles}\}}$$</p>
+
+<h3 id="probabilidad-geométrica">Probabilidad geométrica</h3>
+<p>Se usa cuando $\Omega$ no es numerable y se escoge un punto al azar: $$P(A)=\frac{m(A)}{m(\Omega)}$$ donde $m$ define la medida geométrica.</p>
+
+<h3 id="independencia">Independencia</h3>
+<p>La ocurrencia o no de uno no influye en la ocurrencia o no del otro: $$P(B\mid C)=P(B)\quad\text{o}\quad P(B\cap C)=P(B)\cdot P(C)$$ Si $B$ y $C$ son disjuntos <span style="white-space:nowrap">($B\cap C=\emptyset$),</span> $P(B)&gt;0$ y <span style="white-space:nowrap">$P(C)&gt;0$,</span> entonces $B$ y $C$ no son independientes.</p>
+
+<h3 id="regla-del-producto">Regla del producto</h3>
+<p>Si tenemos:</p>
+<ul>
+<li><p>$P(B_1)=x$</p></li>
+<li><p>$P(B_2\mid B_1)=y$</p></li>
+<li><p>$P(B_3\mid B_1\cap B_2)=z$</p></li>
+<li><p>$P(B_n\mid B_1\cap B_2\cap\dots\cap B_{n-1})=t$</p></li>
+</ul>
+<p>Entonces: $$P(B_1\cap B_2\cap B_3\cap\dots\cap B_n)=x\cdot y\cdot z\cdot t$$</p>
+
+<h2 id="teoremas-fundamentales-del-cálculo-de-probabilidades">Teoremas fundamentales del cálculo de probabilidades</h2>
+
+<h3 id="teorema-de-las-probabilidades-totales">Teorema de las probabilidades totales</h3>
+<p>$$P(C)=\sum_{i=1}^n P(C\mid B_i)\cdot P(B_i)$$</p>
+
+<h3 id="teorema-de-bayes">Teorema de Bayes</h3>
+<p>$$P(B_j\mid C)=\frac{P(C\mid B_j)\cdot P(B_j)}{\displaystyle\sum_{i=1}^n P(C\mid B_i)\cdot P(B_i)}$$ De forma simplificada: $$P(F\mid C)=\frac{P(C\mid F)\,P(F)}{P(C)}$$</p>
+{% endraw %}

@@ -1,0 +1,163 @@
+---
+layout: new_apuntamentos
+title: "Distribuciones discretas y continuas"
+subject: "Estadística"
+lang: es
+use_math: true
+pdf: "pdf/distribuciones-discretas-y-continuas.pdf"
+chuleta: "chuletas/EST_Distribuciones_amano.pdf"
+---
+{% raw %}
+<h2 id="distribuciones-discretas">Distribuciones discretas</h2>
+
+<h3 id="uniforme-en-n-puntos">Uniforme en n puntos</h3>
+<p>Se denota <span style="white-space:nowrap">$U\{x_1,\dots,x_n\}$.</span> Es el comportamiento de una variable aleatoria que tiene $n$ valores distintos pero con la misma probabilidad, como lanzar un dado. $X(\Omega)=\{x_1,\dots,x_n\}$ con <span style="white-space:nowrap">$x_1&lt;x_2&lt;\dots&lt;x_n$.</span></p>
+<ul>
+<li><p><strong>Masa de probabilidad:</strong> $P(X=x_i)=\dfrac1n$</p></li>
+<li><p><strong>Función de distribución:</strong> $$F(x)=\begin{cases}0&amp;\text{si }x&lt;x_1\\\frac kn&amp;\text{si }x_k\le x&lt;x_{k+1}\\1&amp;\text{si }x\ge x_n\end{cases}$$</p></li>
+<li><p><strong>Características:</strong> $$E(X)=\frac1n\sum_{i=1}^n x_i$$ $$\mathrm{Var}(X)=\frac1n\sum_{i=1}^n x_i^2-\left(\frac1n\sum_{i=1}^n x_i\right)^2=E(X^2)-E(X)^2$$</p></li>
+</ul>
+
+<h3 id="bernoulli">Bernoulli</h3>
+<p>Se denota <span style="white-space:nowrap">$Be(p)$.</span> Representa éxito o fracaso. El éxito se define con <span style="white-space:nowrap">$E$.</span> Por ejemplo, al lanzar un dado, obtener 6 ($E$ = «obtener 6»).</p>
+<ul>
+<li><p><strong>Masa de probabilidad:</strong> $P(X=1)=P(E)=p$ y $P(X=0)=P(F)=q$</p></li>
+<li><p><strong>Función de distribución:</strong> $$F(x)=\begin{cases}0&amp;\text{si }x&lt;0\\q&amp;\text{si }0\le x&lt;1\\1&amp;\text{si }x\ge1\end{cases}$$</p></li>
+<li><p><strong>Características:</strong> $E(X)=p$ y $\mathrm{Var}(X)=pq$</p></li>
+</ul>
+
+<h3 id="binomial">Binomial</h3>
+<p>Se denota <span style="white-space:nowrap">$B(n,p)$.</span> Es la cantidad de éxitos en $n$ realizaciones de un proceso independiente: $X$ = «número de éxitos en $n$ realizaciones».</p>
+<ul>
+<li><p><strong>Masa de probabilidad:</strong> $P(X=k)=\dbinom nk p^kq^{n-k}$ con $k=0,1,\dots,n$</p></li>
+<li><p><strong>Características:</strong> $E(X)=np$ y $\mathrm{Var}(X)=npq$</p></li>
+<li><p><strong>Aproximación normal:</strong> $N(np,\sqrt{npq})$</p></li>
+</ul>
+
+<h3 id="geométrica">Geométrica</h3>
+<p>Se denota <span style="white-space:nowrap">$Geom(p)$.</span> $X$ = «número de fracasos hasta el primer éxito <span style="white-space:nowrap">($p$)</span>».</p>
+<ul>
+<li><p><strong>Masa de probabilidad:</strong> $P(X=k)=q^kp$ con $k=0,1,2,\dots$</p></li>
+<li><p><strong>Características:</strong> $E(X)=\dfrac qp$ y $\mathrm{Var}(X)=\dfrac q{p^2}$</p></li>
+</ul>
+
+<h3 id="binomial-negativa">Binomial negativa</h3>
+<p>Se denota <span style="white-space:nowrap">$BN(r,p)$.</span> $X$ = «número de fracasos hasta $r$ éxitos».</p>
+<ul>
+<li><p><strong>Masa de probabilidad:</strong> $P(X=k)=\dbinom{r+k-1}k q^kp^r$ con $k=0,1,2,\dots$</p></li>
+<li><p><strong>Características:</strong> $E(X)=r\cdot\dfrac qp$ y $\mathrm{Var}(X)=r\cdot\dfrac q{p^2}$</p></li>
+</ul>
+
+<h3 id="poisson">Poisson</h3>
+<p>Se denota <span style="white-space:nowrap">$Pois(\lambda)$.</span> $X$ = «número de sucesos en un intervalo de longitud $t$», donde $t$ es estable y los sucesos independientes (<em>call center</em>, colas…).</p>
+<ul>
+<li><p><strong>Masa de probabilidad:</strong> $P(X_t=k)=e^{-\lambda t}\dfrac{(\lambda t)^k}{k!}$ con $k=0,1,2,\dots$</p></li>
+<li><p><strong>Características:</strong> $E(X_t)=\lambda t$ y $\mathrm{Var}(X_t)=\lambda t$</p></li>
+<li><p>En la distribución exponencial es <span style="white-space:nowrap">$\dfrac1\lambda$.</span></p></li>
+</ul>
+
+<h3 id="aproximación-de-la-binomial-por-poisson">Aproximación de la binomial por Poisson</h3>
+<ul>
+<li><p>Si $X\sim B(n,p)$ con $p&lt;0{,}01$ y <span style="white-space:nowrap">$n\ge30$,</span> $X$ se puede aproximar por <span style="white-space:nowrap">$Pois(np)$.</span></p></li>
+<li><p>Si $X\sim B(n,p)$ con $p&gt;0{,}99$ y <span style="white-space:nowrap">$n\ge30$,</span> entonces $Y=n-X\sim B(n,1-p)$ e $Y$ se puede aproximar por una <span style="white-space:nowrap">$Pois(n(1-p))$.</span></p></li>
+</ul>
+
+<h2 id="distribuciones-continuas">Distribuciones continuas</h2>
+
+<h3 id="uniforme-continua">Uniforme continua</h3>
+<p>Se da cuando la función de densidad es constante en el intervalo y se anula fuera de él.</p>
+<ul>
+<li><p><strong>Función de densidad:</strong> $$f(x)=\begin{cases}\frac1{b-a}&amp;a&lt;x&lt;b\\0&amp;\text{en otro caso}\end{cases}$$</p></li>
+<li><p><strong>Función de distribución:</strong> $$F(x)=\begin{cases}0&amp;x\le a\\\frac{x-a}{b-a}&amp;a&lt;x&lt;b\\1&amp;x\ge b\end{cases}$$</p></li>
+<li><p><strong>Características:</strong> $$E(X)=\int_a^b xf(x)\,dx=\frac{b+a}2$$ $$\mathrm{Var}(X)=\int_a^b(x-\mu)^2f(x)\,dx=\frac{(b-a)^2}{12}$$</p></li>
+</ul>
+
+<h3 id="normal">Normal</h3>
+<p>Se denota <span style="white-space:nowrap">$N(\mu,\sigma)$.</span> Es la distribución de parámetros $\mu$ y $\sigma$ con $\mu\in\mathbb{R}$ y <span style="white-space:nowrap">$\sigma&gt;0$.</span></p>
+<ul>
+<li><p><strong>Función de distribución:</strong> $$F(x)=\int_{-\infty}^x\frac1{\sqrt{2\pi\sigma^2}}\exp\left\{-\frac12\frac{(t-\mu)^2}{\sigma^2}\right\}dt$$</p></li>
+<li><p><strong>Características:</strong> $E(X)=\mu$ y $\mathrm{Var}(X)=\sigma^2$</p></li>
+</ul>
+<p><strong>Teorema central del límite.</strong> Si $X_1,\dots,X_n$ son $n$ variables aleatorias independientes e idénticamente distribuidas con media $\mu$ y desviación típica <span style="white-space:nowrap">$\sigma$,</span> entonces:</p>
+<ul>
+<li><p>$\displaystyle\sum_{i=1}^n X_i$ se aproxima por $N(n\mu,\sigma\sqrt n)$</p></li>
+<li><p>$\displaystyle\sum_{i=1}^n\frac{X_i}n$ se aproxima por $N\left(\mu,\dfrac\sigma{\sqrt n}\right)$</p></li>
+</ul>
+
+<h3 id="exponencial">Exponencial</h3>
+<p>Se denota <span style="white-space:nowrap">$Exp(\lambda)$.</span> Si llamamos $X$ a la unidad de Poisson, esta variable sigue una distribución exponencial.</p>
+<ul>
+<li><p><strong>Función de densidad:</strong> $$f(x)=\begin{cases}\lambda e^{-\lambda x}&amp;x&gt;0\\0&amp;x\le0\end{cases}$$</p></li>
+<li><p><strong>Función de distribución:</strong> $$F(x)=\begin{cases}0&amp;x\le0\\\int_0^x\lambda e^{-\lambda t}\,dt=1-e^{-\lambda x}&amp;x&gt;0\end{cases}$$</p></li>
+<li><p><strong>Características:</strong> $E(X)=\dfrac1\lambda$ y $\mathrm{Var}(X)=\dfrac1{\lambda^2}$</p></li>
+</ul>
+
+<h3 id="gamma">Gamma</h3>
+<ul>
+<li><p><strong>Función de densidad:</strong> $$f(x)=\begin{cases}\frac{\lambda^r}{\Gamma(r)}x^{r-1}e^{-\lambda x}&amp;x\ge0\\0&amp;x&lt;0\end{cases}$$</p></li>
+<li><p><strong>Función gamma:</strong> $$\Gamma(r)=\int_0^\infty x^{r-1}e^{-x}\,dx$$</p></li>
+</ul>
+<p><strong>¡Ojo!</strong> $\Gamma(1)=0!=1$ y $\Gamma(r)=(r-1)!$ si <span style="white-space:nowrap">$r\in\mathbb{N}$.</span></p>
+
+<h3 id="funciones-de-fiabilidad-y-riesgo">Funciones de fiabilidad y riesgo</h3>
+<ul>
+<li><p><strong>Fiabilidad:</strong> $R(t)=P(T&gt;t)=1-F(t)$ con $t&gt;0$</p></li>
+<li><p><strong>Riesgo:</strong> $h(t)=\dfrac{f(t)}{1-F(t)}=\dfrac{f(t)}{R(t)}$ con $t&gt;0$ y $F(t)&lt;1$</p></li>
+</ul>
+
+<h3 id="weibull">Weibull</h3>
+<p>Se denota <span style="white-space:nowrap">$Weibull(\alpha,\beta)$.</span> Es la distribución con parámetros $\alpha&gt;0$ y <span style="white-space:nowrap">$\beta&gt;0$.</span></p>
+<ul>
+<li><p><strong>Función de densidad:</strong> $$f(x)=\begin{cases}\alpha\beta^{-\alpha}x^{\alpha-1}e^{-(x/\beta)^\alpha}&amp;x\ge0\\0&amp;x&lt;0\end{cases}$$</p></li>
+<li><p><strong>Características:</strong> $$E(X)=\beta\,\Gamma(1+\alpha^{-1})$$ $$\mathrm{Var}(X)=\beta^2\left(\Gamma(1+2\alpha^{-1})-\Gamma(1+\alpha^{-1})^2\right)$$</p></li>
+<li><p><strong>Riesgo:</strong> $h(x)=\alpha\beta^{-\alpha}x^{\alpha-1}$ con $x\ge0$</p></li>
+</ul>
+
+<h3 id="beta">Beta</h3>
+<p>Se denota <span style="white-space:nowrap">$Beta(\alpha,\beta)$,</span> con $\alpha$ y <span style="white-space:nowrap">$\beta&gt;0$.</span></p>
+<ul>
+<li><p><strong>Función de densidad:</strong> $$f(x)=\begin{cases}\frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}x^{\alpha-1}(1-x)^{\beta-1}&amp;0&lt;x&lt;1\\0&amp;\text{resto de casos}\end{cases}$$</p></li>
+<li><p><strong>Propiedades:</strong> $$E(X)=\frac\alpha{\alpha+\beta}$$ $$\mathrm{Var}(X)=\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}$$</p></li>
+</ul>
+
+<h3 id="aproximación-por-la-normal">Aproximación por la normal</h3>
+<ul>
+<li><p>Dada una variable $X\sim B(n,p)$ con $n&gt;30$ y <span style="white-space:nowrap">$npq&gt;5$,</span> podemos hacer una normal <span style="white-space:nowrap">$N(np,\sqrt{npq})$.</span> Se denomina «corrección de continuidad».</p></li>
+<li><p><strong>Poisson</strong> con <span style="white-space:nowrap">$\lambda&gt;5$:</span> $N(\lambda,\sqrt\lambda)$</p></li>
+<li><p><strong>Gamma</strong> con <span style="white-space:nowrap">$r\ge30$:</span> $N\left(\dfrac r\lambda,\dfrac{\sqrt r}\lambda\right)$</p></li>
+</ul>
+<p>Con la corrección de continuidad:</p>
+<ul>
+<li><p>$P(X\ge k)=P(X\ge k-0{,}5)$</p></li>
+<li><p>$P(X&gt;k)=P(X&gt;k+0{,}5)$</p></li>
+<li><p>$P(X\le k)=P(X\le k+0{,}5)$</p></li>
+<li><p>$P(X&lt;k)=P(X&lt;k-0{,}5)$</p></li>
+</ul>
+
+<h2 id="desigualdades">Desigualdades</h2>
+
+<h3 id="desigualdad-de-markov">Desigualdad de Markov</h3>
+<p>Si tenemos una variable aleatoria $X$ que solo toma valores positivos, entonces: $$P(X\ge k)\le\frac{E(X)}k$$ Es útil cuando no sabemos la función de distribución para ciertas probabilidades.</p>
+
+<h3 id="desigualdad-de-tchebychev">Desigualdad de Tchebychev</h3>
+<p>Si conocemos la media y la desviación estándar o típica: $$P(|X-\mu|\ge k\sigma)\le\frac1{k^2}$$ $$P(|X-\mu|&lt;k\sigma)\ge1-\frac1{k^2}$$</p>
+
+<h2 id="características-de-una-variable-aleatoria">Características de una variable aleatoria</h2>
+<ul>
+<li><p><strong>Esperanza:</strong> valor esperado. Sumatorio de todos los valores por la probabilidad de aparición.</p></li>
+<li><p><strong>Media:</strong> valor medio.</p></li>
+<li><p><strong>Mediana:</strong> deja a la izquierda la misma probabilidad que a su derecha. $$\int_{-\infty}^m f(x)\,dx=0{,}5$$</p></li>
+<li><p><strong>Moda:</strong> valor de la variable con más frecuencia de aparición. La moda de una variable aleatoria continua es el valor que hace máxima la función de densidad.</p></li>
+<li><p><strong>Cuantiles:</strong> medidas de posición no centrales. Punto en una variable aleatoria en el que se deja una probabilidad $p$ a su izquierda y $(1-p)$ a su derecha. Verifican $P(X\le x_p)\ge p$ y <span style="white-space:nowrap">$P(X\ge x_p)\ge1-p$.</span></p></li>
+<li><p><strong>Función de densidad</strong> (variables continuas): derivada de la función de distribución.</p></li>
+<li><p><strong>Medidas de dispersión:</strong> desviación de los valores de la variable respecto a ciertas medidas.</p>
+<ul>
+<li><p><strong>Varianza:</strong> $\mathrm{Var}(X)=\sigma^2=E[(X-\mu)^2]$ o $E(X^2)-\mu^2$</p></li>
+<li><p><strong>Recorrido relativo:</strong> $R_r=\dfrac{R_e}{E(X)}$</p></li>
+<li><p><strong>Coeficiente de variación de Pearson:</strong> $CV=\dfrac\sigma{E(X)}$</p></li>
+</ul></li>
+</ul>
+
+<h3 id="distribución-de-una-variable-transformada">Distribución de una variable transformada</h3>
+<p>$$g(y)=f(h^{-1}(y))\cdot\left|\frac{dh^{-1}(y)}{dy}\right|$$ o bien: $$f_X(g^{-1}(y))\cdot\left|\frac d{dy}g^{-1}(y)\right|$$</p>
+{% endraw %}

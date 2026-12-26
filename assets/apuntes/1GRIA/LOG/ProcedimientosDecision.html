@@ -1,0 +1,188 @@
+---
+layout: new_apuntamentos
+title: "Lógica de proposiciones - Procedimientos de decisión"
+subject: "Lógica"
+lang: es
+use_math: true
+pdf: "pdf/logica-de-proposiciones-procedimientos-de-decision.pdf"
+chuleta: "chuletas/LOG_ProcedimientosDecision_amano.pdf"
+---
+{% raw %}
+<h2 id="procedimiento-de-decisión">Procedimiento de decisión</h2>
+<p>Dado un conjunto de fórmulas <span style="white-space:nowrap">$S$,</span> es un algoritmo que, para cualquier fórmula <span style="white-space:nowrap">$F$,</span> termina y responde a la pregunta de si $F\in S$ o no. Los casos de $S$ más usuales y estudiados son:</p>
+<ul>
+<li><p>$\mathrm{SAT}=\{F\text{ fbf}\mid F\text{ es satisfactible}\}$</p></li>
+<li><p>$\mathrm{TAUT}=\{F\text{ fbf}\mid\;\models F\}$</p></li>
+<li><p>$\mathcal T(S)=\{F\text{ fbf}\mid S\models F\}$. Dado un conjunto de fbfs <span style="white-space:nowrap">$S$,</span> $\mathcal T(S)$ es la <strong>teoría</strong> de <span style="white-space:nowrap">$S$.</span></p></li>
+</ul>
+<p><strong>¡Ojo!</strong> Un procedimiento de decisión para $\mathcal T(S)$ nos permite determinar la validez de los argumentos basados en <span style="white-space:nowrap">$S$.</span></p>
+<p><strong>Teorema.</strong> La validez (y satisfactibilidad, insatisfactibilidad y consecuencia lógica) es <strong>decidible</strong> en lógica de proposiciones: existen procedimientos de decisión para ellas.</p>
+
+<h2 id="tableros-semánticos">Tableros semánticos</h2>
+<p>Son un procedimiento de satisfactibilidad de una o varias fórmulas, también conocidos como tablas semánticas, árboles semánticos o <em>tableaux</em>. Trabajan directamente sobre fórmulas, sin reescritura de las mismas. El procedimiento se representa gráficamente como la construcción de un árbol binario.</p>
+
+<h3 id="literales">Literales</h3>
+<p>Un <strong>literal</strong> es un átomo o su negación: literal positivo si es un átomo y literal negativo si es un átomo negado.</p>
+<p><strong>¡Ojo!</strong> Una fórmula $F$ y su negación $\neg F$ son <strong>complementarias</strong>.</p>
+<p>Un conjunto de literales es:</p>
+<ul>
+<li><p><strong>Satisfactible</strong> si y solo si no contiene un par de literales complementarios.</p></li>
+<li><p><strong>Insatisfactible</strong> si y solo si contiene un par de literales complementarios.</p></li>
+</ul>
+
+<h3 id="algoritmo">Algoritmo</h3>
+<ol>
+<li><p>En caso de tener una fórmula <span style="white-space:nowrap">$F$,</span> construimos el árbol con dicha fórmula como raíz. Si tenemos un conjunto <span style="white-space:nowrap">$S=\{F_1,\dots,F_n\}$,</span> hacemos una única rama con un nodo para cada <span style="white-space:nowrap">$F_i$.</span></p></li>
+<li><p>Seleccionamos un nodo hoja sin marcar:</p>
+<ul>
+<li><p>Si en la rama que termina en ese nodo tenemos dos literales complementarios, la cerramos y volvemos a 2.</p></li>
+<li><p>Si no, buscamos un nodo en la misma rama cuya fórmula no sea un literal y que no haya sido usado previamente para nuevos nodos:</p>
+<ul>
+<li><p>Si existe, se aplica la regla, generando hijos en el nodo hoja. Se marca como usado y volvemos a 2.</p></li>
+<li><p>En caso contrario, se marca el nodo hoja como abierto y volvemos a 2.</p></li>
+</ul></li>
+</ul></li>
+<li><p>Repetimos hasta que no quede nodo hoja alguno sin marcar, obteniendo el <strong>tablero completo</strong>.</p></li>
+</ol>
+<p><strong>¡Ojo!</strong> Un tablero está <strong>cerrado</strong> si todas sus ramas (nodos hoja) están cerradas, y <strong>abierto</strong> si alguna rama está abierta.</p>
+
+<h3 id="reglas-de-nuevos-nodos">Reglas de nuevos nodos</h3>
+<p><strong>Reglas alfa o conjuntivas.</strong> Para demostrar la veracidad de la raíz demostramos la veracidad de sus descendientes.</p>
+<figure>
+<img src="img/procedimientosdecision-1.svg" alt="Reglas alfa de F y G, no (F o G), no (F implica G) y doble negación, cada una con una sola rama" width="463" height="109" loading="lazy">
+</figure>
+<p><strong>Reglas beta o disyuntivas.</strong> Para demostrar la veracidad de la raíz basta con demostrar la de alguno(s) de sus descendientes.</p>
+<figure>
+<img src="img/procedimientosdecision-2.svg" alt="Reglas beta de F o G, no (F y G), F implica G, F equivale a G y su negación, cada una con dos ramas" width="576" height="109" loading="lazy">
+</figure>
+<p><strong>¡Ojo!</strong> Se aplican las reglas alfa antes de las beta para generar menos nodos.</p>
+
+<h3 id="teorema-de-corrección-y-completitud">Teorema de corrección y completitud</h3>
+<p>Sea una fórmula <span style="white-space:nowrap">$F$,</span> el tablero completo de <span style="white-space:nowrap">$F$,</span> <span style="white-space:nowrap">$Tb(F)$,</span> está cerrado si y solo si $F$ es insatisfactible (corrección $\Rightarrow$ y completitud <span style="white-space:nowrap">$\Leftarrow$).</span></p>
+<p><strong>Corolario.</strong> Sea una fórmula $F$ y un conjunto <span style="white-space:nowrap">$S=\{F_1,\dots,F_n\}$:</span></p>
+<ul>
+<li><p>$Tb(F)$ abierto $\Leftrightarrow$ $F$ satisfactible</p></li>
+<li><p>$Tb(\neg F)$ cerrado $\Leftrightarrow$ $\models F$ (tautología)</p></li>
+<li><p>$Tb(S\cup\{\neg F\})$ cerrado, o $Tb(F_1\wedge\dots\wedge F_n\wedge\neg F)$ cerrado $\Leftrightarrow$ $S\models F$</p></li>
+</ul>
+<p><strong>Truco:</strong> si la tabla es abierta, podemos encontrar las interpretaciones que hacen cierta la fórmula $F$ o el conjunto de fórmulas $S$ mediante los literales en las ramas abiertas.</p>
+
+<h2 id="formas-normales">Formas normales</h2>
+
+<h3 id="forma-normal-conjuntiva-fnc">Forma normal conjuntiva (FNC)</h3>
+<p>Una FNC es una conjunción de disyunciones de literales <span style="white-space:nowrap">$F_1\wedge\dots\wedge F_n$,</span> con $F_i=L_{i,1}\vee\dots\vee L_{i,m_i}$ y $L_{i,j}\in\{p,q,\dots\}\cup\{\neg p,\neg q,\dots\}$.</p>
+<p><strong>Teorema.</strong> Cualquier fórmula en lógica de proposiciones puede transformarse en otra fórmula equivalente en FNC.</p>
+<p>El <strong>algoritmo de reescritura a FNC</strong> (demostración) es:</p>
+<ol>
+<li><p>Eliminamos $\leftrightarrow$ y $\to$ mediante las siguientes equivalencias:</p>
+<ul>
+<li><p>$F\leftrightarrow G\equiv(F\to G)\wedge(G\to F)$</p></li>
+<li><p>$F\to G\equiv\neg F\vee G$</p></li>
+</ul></li>
+<li><p><strong>Forma normal negativa:</strong> se eliminan las negaciones que afectan a más de un átomo.</p>
+<ul>
+<li><p>$\neg\neg F\equiv F$</p></li>
+<li><p>$\neg(F\wedge G)\equiv\neg F\vee\neg G$</p></li>
+<li><p>$\neg(F\vee G)\equiv\neg F\wedge\neg G$</p></li>
+</ul></li>
+<li><p><strong>Forma normal conjuntiva:</strong> se usa la distributividad para reescribir la fórmula como una conjunción de disyunciones.</p>
+<ul>
+<li><p>$F\vee(G\wedge H)\equiv(F\vee G)\wedge(F\vee H)$</p></li>
+<li><p>$(G\wedge H)\vee F\equiv(G\vee F)\wedge(H\vee F)$</p></li>
+</ul></li>
+<li><p>(Muy recomendable) Eliminación de paréntesis o átomos repetidos en la misma disyunción.</p></li>
+</ol>
+
+<h3 id="forma-normal-disyuntiva-fnd">Forma normal disyuntiva (FND)</h3>
+<p>Una FND es una disyunción de conjunciones de literales <span style="white-space:nowrap">$F_1\vee\dots\vee F_n$,</span> con $F_i=L_{i,1}\wedge\dots\wedge L_{i,m_i}$ y $L_{i,j}\in\{p,q,\dots\}\cup\{\neg p,\neg q,\dots\}$.</p>
+<p>Cualquier fórmula en lógica de proposiciones puede ser transformada en una fórmula equivalente en FND. El algoritmo de reescritura es igual al de FNC, cambiando la propiedad distributiva del paso 3 por:</p>
+<ul>
+<li><p>$F\wedge(G\vee H)\equiv(F\wedge G)\vee(F\wedge H)$</p></li>
+<li><p>$(G\vee H)\wedge F\equiv(G\wedge F)\vee(H\wedge F)$</p></li>
+</ul>
+
+<h3 id="obtención-mediante-tabla-de-verdad">Obtención mediante tabla de verdad</h3>
+<ul>
+<li><p><strong>FND:</strong> disyunción de las conjunciones de átomos correspondientes a modelos de la fórmula (disyunción de las conjunciones de los átomos en las ramas abiertas del tablero semántico).</p></li>
+<li><p><strong>FNC:</strong> negación de la disyunción de conjunciones de átomos correspondientes a contramodelos de la fórmula, o la conjunción de disyunciones de los contramodelos con literales complementarios.</p></li>
+</ul>
+
+<h3 id="decisión-de-tautologías">Decisión de tautologías</h3>
+<p><strong>Mediante FNC.</strong> Una disyunción de literales es tautología si dos complementarios aparecen en ella. Podemos determinar si una fórmula es tautología:</p>
+<ol>
+<li><p>Pasando a FNC con el algoritmo de reescritura.</p></li>
+<li><p>Viendo si todas las disyunciones tienen dos o más literales complementarios. En ese caso, es tautología.</p></li>
+</ol>
+<p><strong>Mediante FND.</strong> Una conjunción de literales es satisfactible si no hay literales complementarios, e insatisfactible en caso contrario. Se verifica:</p>
+<ol>
+<li><p>Pasando a FND mediante el algoritmo.</p></li>
+<li><p>Comprobando si las conjunciones tienen dos o más literales complementarios. Si todas los tienen, es insatisfactible; si no, es satisfactible.</p></li>
+</ol>
+
+<h2 id="forma-clausal">Forma clausal</h2>
+<p>Es una representación análoga a la FNC más fácil de manipular. La <strong>cláusula</strong> es un conjunto de literales unidos por disyunciones. Características:</p>
+<ul>
+<li><p>El orden de los literales no importa (la disyunción es conmutativa).</p></li>
+<li><p>No hay elementos repetidos, por ser un conjunto.</p></li>
+<li><p>El complementario de un literal $L$ es $\overline L$ o <span style="white-space:nowrap">$L^c$.</span></p></li>
+<li><p>La cláusula vacía no tiene literales y se denota como $\{\,\}$ o $\square$ (en menor medida).</p></li>
+<li><p>Una cláusula con dos literales complementarios es tautología.</p></li>
+<li><p>Una cláusula unitaria es la que tiene 1 literal.</p></li>
+</ul>
+<p>Una <strong>fórmula clausal</strong> es un conjunto de cláusulas unidas por conjunciones. El paso de FNC a clausal es inmediato.</p>
+<ul>
+<li><p>El conjunto de cláusulas vacío <span style="white-space:nowrap">($\emptyset$)</span> no tiene cláusulas.</p></li>
+<li><p>La cláusula vacía es insatisfactible y el conjunto vacío <span style="white-space:nowrap">($\emptyset$)</span> es una tautología.</p></li>
+<li><p>Cualquier fórmula en lógica de proposiciones puede ser una fórmula en forma clausal.</p></li>
+</ul>
+<p><strong>Teorema.</strong> Dado un conjunto de cláusulas <span style="white-space:nowrap">$S$,</span> si $C\in S$ es una tautología, entonces <span style="white-space:nowrap">$S\setminus\{C\}\equiv S$.</span></p>
+
+<h3 id="subsunción">Subsunción</h3>
+<p>Sean dos cláusulas $C$ y $D$ tales que <span style="white-space:nowrap">$C\subseteq D$.</span> $C$ <strong>subsume</strong> a $D$ y $D$ es subsumida por <span style="white-space:nowrap">$C$.</span></p>
+<p><strong>Teorema.</strong> Sea un conjunto $S$ y $C,D\in S$ tales que $C$ subsume a <span style="white-space:nowrap">$D$,</span> entonces <span style="white-space:nowrap">$S\equiv S\setminus\{D\}$.</span></p>
+<ul>
+<li><p>Es por la equivalencia $F\wedge(F\vee G)\equiv F$ (absorción).</p></li>
+<li><p>Tomando $C$ como $F$ y $D$ como <span style="white-space:nowrap">$F\vee G$,</span> tenemos que $C\subseteq D$ y <span style="white-space:nowrap">$C\wedge D\equiv C$.</span></p></li>
+</ul>
+
+<h3 id="equisatisfactibilidad">Equisatisfactibilidad</h3>
+<p>Dos fórmulas son <strong>equisatisfactibles</strong> <span style="white-space:nowrap">($F\approx G$)</span> si se verifica que $F$ es satisfactible si y solo si $G$ es satisfactible. O $F$ y $G$ son satisfactibles o ninguna lo es.</p>
+<p><strong>Teorema.</strong> Sea un conjunto de cláusulas <span style="white-space:nowrap">$S$,</span> $\{L\}\in S$ unitaria y $\mathrm{Elim}_u(S,\{L\})$ el conjunto resultante de eliminar de $S$ todas las cláusulas que contienen <span style="white-space:nowrap">$L$,</span> y $\overline L$ del resto de cláusulas. Entonces <span style="white-space:nowrap">$S\approx\mathrm{Elim}_u(S,\{L\})$.</span></p>
+
+<h3 id="literales-puros">Literales puros</h3>
+<p>Un literal es <strong>puro</strong> en un conjunto de cláusulas $S$ si aparece en dicho conjunto pero su complementario no.</p>
+<p><strong>Teorema.</strong> Sea un conjunto de cláusulas <span style="white-space:nowrap">$S$,</span> $L$ un literal puro de $S$ y $\mathrm{Elim}_p(S,L)$ el conjunto resultante de eliminar todas las cláusulas que contienen $L$ de <span style="white-space:nowrap">$S$:</span> $$\mathrm{Elim}_p(S,L)=\{C\mid C\in S,\;L\notin C\}$$ Entonces <span style="white-space:nowrap">$S\approx\mathrm{Elim}_p(S,L)$.</span></p>
+<p><strong>Teorema.</strong> Dado un conjunto de cláusulas $S$ y un literal $L$ en <span style="white-space:nowrap">$S$:</span> $$S\approx(S\cup\{\{L\}\})\vee(S\cup\{\{\overline L\}\})$$</p>
+
+<h3 id="cláusula-de-horn">Cláusula de Horn</h3>
+<p>Realizar deducciones con FNC o fórmula clausal es complejo. Conviene usar cláusulas que faciliten la inferencia, especialmente en programación lógica.</p>
+<p>Una <strong>cláusula de Horn</strong> contiene como máximo un literal positivo: $$\{\neg p_1,\dots,\neg p_m,q\}\equiv p_1\wedge\dots\wedge p_m\to q$$</p>
+<ul>
+<li><p>Si <span style="white-space:nowrap">$m=0$,</span> la cláusula resultante se denomina <strong>hecho</strong>.</p></li>
+<li><p>Si no tiene literal positivo, la cláusula se denomina <strong>objetivo</strong>.</p></li>
+<li><p>En otros casos, la cláusula es denominada <strong>regla</strong>.</p></li>
+</ul>
+
+<h2 id="algoritmo-dpll">Algoritmo DPLL</h2>
+<p>Es un algoritmo de decisión de satisfactibilidad de una fórmula en cálculo de proposiciones, expresada como un conjunto de cláusulas.</p>
+<p>La función $\mathrm{DPLL}(S)$ tiene como entrada un conjunto $S$ de cláusulas y como salida «satisfactible» o «insatisfactible»:</p>
+<ol>
+<li><p>Si <span style="white-space:nowrap">$S=\emptyset$,</span> devolver «satisfactible».</p></li>
+<li><p>Si <span style="white-space:nowrap">$\{\,\}\in S$,</span> devolver «insatisfactible».</p></li>
+<li><p>Si <span style="white-space:nowrap">$\{L\}\in S$,</span> devolver <span style="white-space:nowrap">$\mathrm{DPLL}(\mathrm{Elim}_u(S,\{L\}))$.</span></p></li>
+<li><p>Si $L$ es un literal en <span style="white-space:nowrap">$S$,</span> ejecutamos una <strong>división</strong>:</p>
+<ul>
+<li><p>Si $\mathrm{DPLL}(S\cup\{\{L\}\})$ es «satisfactible», devolver «satisfactible».</p></li>
+<li><p>Si no, devolver <span style="white-space:nowrap">$\mathrm{DPLL}(S\cup\{\{\overline L\}\})$.</span></p></li>
+</ul></li>
+</ol>
+<p>Además, este algoritmo permite obtener un modelo de <span style="white-space:nowrap">$S$:</span></p>
+<ul>
+<li><p>Para cualquier literal $L$ o $\overline L$ en <span style="white-space:nowrap">$\{L\}\in S$,</span> o siendo $L$ un literal en <span style="white-space:nowrap">$S$,</span> se encuentra la interpretación que hace cierto al literal. Por ejemplo, siendo $p$ el átomo en <span style="white-space:nowrap">$L$,</span> $\{p\}\Rightarrow i(p)=V$ y <span style="white-space:nowrap">$\{\neg p\}\Rightarrow i(p)=F$.</span></p></li>
+<li><p>Se agregan todos esos modelos en una interpretación.</p></li>
+<li><p>Para los literales puros en $S$ podemos prescindir de darles una interpretación.</p></li>
+</ul>
+<p>El algoritmo DPLL es la base de muchos <em>SAT solvers</em>, programas que determinan la satisfactibilidad de un conjunto de fórmulas proposicionales en forma clausal.</p>
+<p>El algoritmo DPLL no es determinista: no prescribe un orden de elección de cláusulas unitarias, de literales puros o sobre qué literal hacer la división.</p>
+<p>Se puede usar como generador de modelos, ejecutando ambas opciones de la división y almacenando las llamadas a la función DPLL y el literal de la cláusula unitaria, literal puro o usado en la división como nodos de un árbol.</p>
+{% endraw %}
