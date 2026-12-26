@@ -1,0 +1,141 @@
+---
+layout: new_apuntamentos
+title: "Manexo de árbores en Python"
+subject: "Programación II"
+lang: gl
+use_math: false
+pdf: "pdf/manexo-de-arbores-en-python.pdf"
+chuleta: "chuletas/PROII_ArboresPython_orixinal.pdf"
+---
+{% raw %}
+<h2 id="percorrido-mediante-cola">Percorrido mediante cola</h2>
+<p>Neste exemplo empregaremos BinaryTree para xerar unha árbore aleatoria; posteriormente percorrerémola e engadiremos os números nunha lista. A continuación instalaremos a biblioteca:</p>
+<pre><code>pip install binarytree</code></pre>
+<p>Unha vez instalada, deberemos importar os módulos a empregar. Neste caso deberemos usar tamén <code>random</code> para xerar a semente da árbore.</p>
+<pre><code>from binarytree import bst
+import random</code></pre>
+<p>A <strong>semente</strong> é un valor inicial que se proporciona ao xerador de números aleatorios para que poida producir unha secuencia de números que, aínda que parezan aleatorios, son en realidade deterministas. Isto significa que, se se usa a mesma semente, obterase a mesma secuencia de números aleatorios cada vez que se execute o programa.</p>
+<p>A continuación estableceremos a semente e crearemos unha árbore binaria de busca (BST) con raíz de valor 3, a lista <code>cola</code>, onde se engaden as ramas a analizar, e a lista <code>resultado</code>, onde se gardan os nodos procesados. Na cola engadimos <code>root</code>, xa que equivale ao primeiro elemento da árbore. Unha vez visitemos este nodo será eliminado e engadiremos os do nivel inferior.</p>
+<pre><code>random.seed(2025)
+root = bst(3)
+print(&quot;Árbore a percorrer:&quot;, root)  # Pódese omitir
+cola = [root]
+print(&quot;Cola actual:&quot;, cola)
+resultado = []</code></pre>
+<p>Resultado:</p>
+<pre><code>      __6_____
+     /        \
+    4         _12
+   / \       /   \
+  3   5     11    13
+ /         /        \
+0         9          14</code></pre>
+<pre><code>Cola actual: [Node(6)]</code></pre>
+<p>A continuación engadiremos un bucle <code>while</code> que fará o seguinte:</p>
+<ul>
+<li><p><code>while len(cola) &gt; 0</code>: mentres haxa nodos na cola, seguimos percorrendo a árbore.</p></li>
+<li><p><code>seguinte = cola.pop(0)</code>: extrae o primeiro nodo da cola (FIFO).</p></li>
+<li><p><code>resultado.append(seguinte.value)</code>: garda o valor do nodo actual na lista resultado.</p></li>
+<li><p><code>if seguinte.left</code>: se o nodo ten un fillo esquerdo, agrégao á cola.</p></li>
+<li><p><code>if seguinte.right</code>: se o nodo ten un fillo dereito, agrégao á cola.</p></li>
+</ul>
+<pre><code>while len(cola) &gt; 0:
+    seguinte = cola.pop(0)
+    resultado.append(seguinte.value)
+    if seguinte.left:
+        cola.append(seguinte.left)
+    if seguinte.right:
+        cola.append(seguinte.right)</code></pre>
+<p>Finalmente mostramos o resultado:</p>
+<pre><code>print(resultado)
+[6, 4, 12, 3, 5, 11, 13, 0, 9, 14]</code></pre>
+
+<h2 id="percorridos-inorde-preorde-e-postorde">Percorridos inorde, preorde e postorde</h2>
+<p>Pódense facer este tipo de percorridos mediante a sintaxe <code>arbore.tipo</code> (por exemplo, <code>root.inorder</code>):</p>
+<pre><code>from binarytree import build
+values = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+root = build(values)
+print(root)
+inorder = root.inorder
+print(&quot;Resultado inorder:&quot;, inorder)
+preorder = root.preorder
+print(&quot;Resultado preorder:&quot;, preorder)
+postorder = root.postorder
+print(&quot;Resultado postorder:&quot;, postorder)</code></pre>
+<p>A árbore xerada é:</p>
+<pre><code>        ________1________
+       /                 \
+    __2___             ___3___
+   /      \           /       \
+  4       _5        _6        _7
+ / \     /  \      /  \      /  \
+8   9   10   11   12   13   14   15</code></pre>
+<p>Os resultados, indicando o valor de cada nodo, son:</p>
+<ul>
+<li><p><strong>Inorder:</strong> 8, 4, 9, 2, 10, 5, 11, 1, 12, 6, 13, 3, 14, 7, 15</p></li>
+<li><p><strong>Preorder:</strong> 1, 2, 4, 8, 9, 5, 10, 11, 3, 6, 12, 13, 7, 14, 15</p></li>
+<li><p><strong>Postorder:</strong> 8, 9, 4, 10, 11, 5, 2, 12, 13, 6, 14, 15, 7, 3, 1</p></li>
+</ul>
+
+<h2 id="funcións-para-buscar-nunha-bst-e-engadir-elementos">Funcións para buscar nunha BST e engadir elementos</h2>
+<p>Neste apartado elaboraremos dúas funcións: unha que engada un elemento na árbore e outra que faga unha busca na BST. Para a función de inserir o elemento pediremos dous valores (a árbore e o elemento) e devolveremos a árbore xa modificada.</p>
+<pre><code>import binarytree
+
+def insert(root, value):
+    if root is None:  # Se a árbore está baleira
+        return binarytree.Node(value)
+    if value &lt; root.value:  # Se o valor é menor ca raíz
+        root.left = insert(root.left, value)  # Chámase recursivamente
+    else:  # En caso contrario é engadido á dereita
+        root.right = insert(root.right, value)
+    return root</code></pre>
+<p>Agora definiremos a función que buscará os valores desexados:</p>
+<pre><code>def search(root, value):
+    toret = None
+    if root is not None:
+        if root.value == value:
+            toret = root
+        elif value &lt; root.value:
+            toret = search(root.left, value)
+        else:
+            toret = search(root.right, value)
+    return toret</code></pre>
+<p>Por último empregaremos as funcións co seguinte exemplo:</p>
+<pre><code># Creación dunha BST con profundidade 4
+root = binarytree.bst(4)
+print(&quot;Árbore binaria de busca inicial:&quot;)
+print(root)
+# Inserindo un novo valor na BST
+new_value = 42
+root = insert(root, new_value)
+print(f&quot;\nÁrbore despois de inserir {new_value}:&quot;)
+print(root)
+# Buscando un elemento na BST
+search_value = 10
+found_node = search(root, search_value)
+if found_node:
+    print(f&quot;\nO valor {search_value} foi atopado na BST.&quot;)
+else:
+    print(f&quot;\nO valor {search_value} non está na BST.&quot;)</code></pre>
+<p>Árbore binaria de busca inicial:</p>
+<pre><code>                 ____26
+                /      \
+      _________23       29
+     /           \
+  __9___          25
+ /      \
+4       _11
+ \     /   \
+  8   10    20</code></pre>
+<p>Árbore despois de inserir 42:</p>
+<pre><code>                 ____26
+                /      \
+      _________23       29
+     /           \        \
+  __9___          25       42
+ /      \
+4       _11
+ \     /   \
+  8   10    20</code></pre>
+<pre><code>O valor 10 foi atopado na BST.</code></pre>
+{% endraw %}

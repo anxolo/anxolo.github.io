@@ -1,0 +1,112 @@
+---
+layout: new_apuntamentos
+title: "Distribuciones relacionadas con la distribución normal"
+subject: "Estadística"
+lang: es
+use_math: true
+pdf: "pdf/distribuciones-relacionadas-con-la-normal.pdf"
+chuleta: "chuletas/EST_DistribucionesNormal_amano.pdf"
+---
+{% raw %}
+<h2 id="distribuciones">Distribuciones</h2>
+
+<h3 id="chi-cuadrado">Chi-cuadrado</h3>
+<p>$$\chi^2_n=Z_1^2+Z_2^2+\dots+Z_n^2$$ $\chi^2_{n,\alpha}$ es el valor tal que <span style="white-space:nowrap">$P(\chi^2_n\le\chi^2_{n,\alpha})=\alpha$.</span></p>
+<ul>
+<li><p>Está tabulada y no tiene valores negativos.</p></li>
+<li><p>Usando el teorema central del límite, si $n$ es grande se puede aproximar por una distribución normal de media $\mu=n$ y varianza <span style="white-space:nowrap">$2n$.</span></p></li>
+<li><p>Si $X\sim\chi^2_n$ e $Y\sim\chi^2_m$ son independientes, entonces <span style="white-space:nowrap">$X+Y\sim\chi^2_{n+m}$.</span></p></li>
+<li><p>Si $n&gt;100$ se pueden obtener probabilidades y cuantiles con: $$\sqrt{2\chi^2_n}-\sqrt{2n-1}\sim N(0,1)$$</p></li>
+</ul>
+
+<h3 id="t-de-student">t de Student</h3>
+<p>Sean $X\sim N(0,1)$ e <span style="white-space:nowrap">$Y\sim\chi^2_n$:</span> $$t_n=\frac{X}{\sqrt{\frac{Y}{n}}}$$</p>
+<ul>
+<li><p>Es una variable aleatoria simétrica respecto al 0 <span style="white-space:nowrap">($E(X)=0$).</span></p></li>
+<li><p>$\mathrm{Var}(X)=\dfrac{n}{n-2}$ si <span style="white-space:nowrap">$n&gt;2$.</span></p></li>
+<li><p>$t_{n,\alpha}$ es el valor de $t_n$ tal que <span style="white-space:nowrap">$P(t_n\le t_{n,\alpha})=\alpha$.</span></p></li>
+<li><p>Está tabulada con valores positivos y negativos.</p></li>
+<li><p>Cuanto más aumentas los grados, se aproxima más a <span style="white-space:nowrap">$N(0,1)$.</span></p></li>
+<li><p>Tiene mayor dispersión que la distribución normal y mayor curtosis.</p></li>
+</ul>
+
+<h3 id="f-de-fisher-snedecor">F de Fisher-Snedecor</h3>
+<p>Sean $X\sim\chi^2_n$ e <span style="white-space:nowrap">$Y\sim\chi^2_m$:</span> $$F_{n,m}=\frac{X/n}{Y/m}\qquad F_{n,m}=\frac{\chi^2_n/n}{\chi^2_m/m}$$</p>
+<ul>
+<li><p>Toma valores no negativos.</p></li>
+<li><p>$E(X)=\dfrac{m}{m-2}$ con <span style="white-space:nowrap">$m&gt;2$.</span></p></li>
+<li><p>Está tabulada para probabilidades próximas a 1.</p></li>
+<li><p>Si <span style="white-space:nowrap">$X\sim F_{n,m}$,</span> entonces <span style="white-space:nowrap">$\dfrac{1}{X}\sim F_{m,n}$.</span></p></li>
+<li><p>$F_{m,n,\alpha}=\dfrac{1}{F_{n,m,1-\alpha}}$</p></li>
+<li><p>$P(F_{n,m}\le F_{n,m,\alpha})=\alpha$</p></li>
+</ul>
+
+<h2 id="propiedades-de-los-estimadores">Propiedades de los estimadores</h2>
+
+<h3 id="insesgados">Insesgados</h3>
+<p>Al seleccionar muchas muestras, la media está próxima a <span style="white-space:nowrap">$\theta$.</span> $$\mathrm{sesgo}(\hat\theta)=E(\hat\theta)-\theta$$</p>
+<ul>
+<li><p>Si es nulo <span style="white-space:nowrap">($\theta=0$),</span> el estimador está centrado o es insesgado.</p></li>
+<li><p>Es <strong>asintóticamente insesgado</strong> si: $$\lim_{n\to\infty}E(\hat\theta_n)=\theta\quad\forall\theta\in\Theta$$</p></li>
+</ul>
+
+<h3 id="eficiencia">Eficiencia</h3>
+<p>$$\mathrm{Efic}(\hat\theta)=\frac{1}{\mathrm{Var}(\hat\theta)}$$ La <strong>eficiencia relativa</strong> es: $$ER(\hat\theta_1,\hat\theta_2)=\frac{\mathrm{Efic}(\hat\theta_1)}{\mathrm{Efic}(\hat\theta_2)}=\frac{\mathrm{Var}(\hat\theta_2)}{\mathrm{Var}(\hat\theta_1)}$$</p>
+
+<h3 id="error-cuadrático-medio">Error cuadrático medio</h3>
+<p>Mide la «distancia» del parámetro al estimador: $$ECM=E[(\hat\theta-\theta)^2]=(\mathrm{sesgo}(\hat\theta))^2+\mathrm{Var}(\hat\theta)$$</p>
+
+<h3 id="desigualdad-de-fréchet-cramér-rao">Desigualdad de Fréchet-Cramér-Rao</h3>
+<p>Es el límite inferior para la varianza: $$\mathrm{Var}(\hat\theta)\ge\frac{1}{I(\theta)}$$ $$I(\theta)=E_\theta\left[\left(\frac{\partial}{\partial\theta}\ln f_\theta(x)\right)^2\right]$$ Condiciones:</p>
+<ul>
+<li><p>$\Theta$ es abierto en <span style="white-space:nowrap">$\mathbb{R}$.</span></p></li>
+<li><p>El soporte de la función de densidad no depende de <span style="white-space:nowrap">$\theta$.</span></p></li>
+<li><p>La función de densidad es derivable respecto a <span style="white-space:nowrap">$\theta$.</span></p></li>
+<li><p>El estimador $\hat\theta=T(x_1,\dots,x_n)$ es insesgado <span style="white-space:nowrap">($E(\hat\theta)=\theta$).</span></p></li>
+<li><p>Verifica: $$\int T(x_1,\dots,x_n)\frac{\partial f_\theta(x_1,\dots,x_n)}{\partial\theta}\,dx_1\cdots dx_n=1$$</p></li>
+</ul>
+<p>Si $\mathrm{Var}(\hat\theta)=C(\theta)=\dfrac{1}{I(\theta)}$, es un <strong>estimador centrado uniformemente de mínima varianza</strong>.</p>
+
+<h3 id="consistentes">Consistentes</h3>
+<p>Un estimador es consistente en media cuadrática si: $$\lim_{n\to\infty}ECM(\hat\theta_n)=0\quad\forall\theta\in\Theta$$ o bien: $$\lim_{n\to\infty}\mathrm{sesgo}(\hat\theta_n)=\lim_{n\to\infty}\mathrm{Var}(\hat\theta_n)=0$$</p>
+
+<h2 id="casos-de-interés">Casos de interés</h2>
+
+<h3 id="estimador-de-la-media-poblacional">Estimador de la media poblacional</h3>
+<ul>
+<li><p><strong>Media muestral:</strong> $\displaystyle\bar X=\frac1n\sum_{i=1}^n X_i$</p></li>
+<li><p><strong>Varianza del estimador:</strong> $\mathrm{Var}(\bar X)=\dfrac{\sigma^2}{n}$</p></li>
+<li><p><strong>Distribución bajo normalidad:</strong> $\bar X\sim N\left(\mu,\dfrac{\sigma^2}{n}\right)$</p></li>
+</ul>
+
+<h3 id="estimador-de-la-varianza-poblacional">Estimador de la varianza poblacional</h3>
+<ul>
+<li><p><strong>Varianza muestral</strong> (sesgada): $$S^2=\frac1n\sum_{i=1}^n(X_i-\bar X)^2=\frac1n\sum X_i^2-\bar X^2$$</p></li>
+<li><p><strong>Cuasivarianza</strong> (insesgada): $$\hat S^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2=\frac{n}{n-1}S^2$$</p></li>
+<li><p><strong>Bajo normalidad:</strong> $$\frac{(n-1)\hat S^2}{\sigma^2}\sim\chi^2_{n-1}$$</p></li>
+</ul>
+
+<h3 id="estimador-con-muestras-grandes">Estimador con muestras grandes</h3>
+<ul>
+<li><p><strong>Estimador de la proporción:</strong> $\hat p=\dfrac{X_1+\dots+X_n}{n}$</p></li>
+<li><p><strong>Media y varianza:</strong> $E[\hat p]=p$ y $\mathrm{Var}(\hat p)=\dfrac{p(1-p)}{n}$</p></li>
+<li><p><strong>Distribución aproximada:</strong> $\hat p\sim N\left(p,\dfrac{p(1-p)}{n}\right)$</p></li>
+</ul>
+
+<h2 id="diferencia-de-medias">Diferencia de medias</h2>
+
+<h3 id="varianzas-conocidas">Varianzas conocidas</h3>
+<p>$$\bar X-\bar Y\sim N\left(\mu_x-\mu_y,\sqrt{\frac{\sigma_x^2}{n}+\frac{\sigma_y^2}{m}}\right)$$</p>
+
+<h3 id="varianzas-desconocidas-pero-iguales">Varianzas desconocidas pero iguales</h3>
+<p>Estimador combinado: $$\hat S^2=\frac{(n-1)\hat S_x^2+(m-1)\hat S_y^2}{n+m-2}$$ Distribución: $$T=\frac{(\bar X-\bar Y)-(\mu_x-\mu_y)}{\hat S\cdot\sqrt{\frac1n+\frac1m}}\sim t_{n+m-2}$$</p>
+
+<h3 id="varianzas-desconocidas-y-distintas">Varianzas desconocidas y distintas</h3>
+<p>$$T=\frac{(\bar X-\bar Y)-(\mu_x-\mu_y)}{\sqrt{\frac{\hat S_x^2}{n}+\frac{\hat S_y^2}{m}}}\sim\text{aprox. }N(0,1)$$ $$\delta\simeq\frac{\left[(m-1)\frac{\hat S_x^2}{n}-(n-1)\frac{\hat S_y^2}{m}\right]^2}{(m-1)\left(\frac{\hat S_x^2}{n}\right)^2+(n-1)\left(\frac{\hat S_y^2}{m}\right)^2}$$</p>
+
+<h2 id="cociente-de-varianzas">Cociente de varianzas</h2>
+<p>$$\frac{(n-1)\hat S_x^2}{\sigma_x^2}\sim\chi^2_{n-1}\qquad\frac{(m-1)\hat S_y^2}{\sigma_y^2}\sim\chi^2_{m-1}$$ $$\frac{\hat S_x^2/\sigma_x^2}{\hat S_y^2/\sigma_y^2}=\frac{\hat S_x^2}{\sigma_x^2}\cdot\frac{\sigma_y^2}{\hat S_y^2}\sim F_{n-1,m-1}$$</p>
+
+<h2 id="diferencia-de-proporciones">Diferencia de proporciones</h2>
+<p>$$\hat p_x-\hat p_y\sim N\left(p_x-p_y,\sqrt{\frac{p_x(1-p_x)}{n}+\frac{p_y(1-p_y)}{m}}\right)$$</p>
+{% endraw %}

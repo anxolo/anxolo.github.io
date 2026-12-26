@@ -1,0 +1,98 @@
+---
+layout: new_apuntamentos
+title: "Lógica de proposiciones - Semántica"
+subject: "Lógica"
+lang: es
+use_math: true
+pdf: "pdf/logica-de-proposiciones-semantica.pdf"
+chuleta: "chuletas/LOG_Semantica_amano.pdf"
+---
+{% raw %}
+<h2 id="objetivo">Objetivo</h2>
+<p>Obtener una función que, a partir de los símbolos del lenguaje de la lógica de proposiciones, le da significado. El referente obligado de esta función es el <strong>álgebra de Boole</strong> <span style="white-space:nowrap">$\mathbb{B}=\{V,F\}$.</span></p>
+<ul>
+<li><p><strong>Valor de verdad:</strong> es verdadero <span style="white-space:nowrap">($V$)</span> si la proposición es verdadera y falso <span style="white-space:nowrap">($F$)</span> si es falsa. A partir de los valores de verdad de las proposiciones obtenemos los de las fórmulas (fbfs).</p></li>
+<li><p><strong>Valoración:</strong> sea una fbf $F$ y $X$ el conjunto de sus átomos. Una valoración o <strong>interpretación</strong> de $F$ es una función $i:X\to\mathbb{B}$ que asigna valores de verdad a los átomos de <span style="white-space:nowrap">$X$.</span> $i(p)$ determina el valor de verdad de $p\in X$ bajo la interpretación <span style="white-space:nowrap">$i$.</span></p></li>
+</ul>
+
+<h3 id="valor-de-verdad-de-una-fórmula">Valor de verdad de una fórmula</h3>
+<p>Sea una fbf $F$ y $X$ el conjunto de sus átomos. El valor de verdad de $F$ bajo la interpretación $i$ se constituye como: $$i(F)=\begin{cases}i(p)&amp;\text{si }p\in X\\\mathrm{Sig}_\neg(i(G))&amp;\text{si }F\text{ es }\neg G\\\mathrm{Sig}_*(i(G),i(H))&amp;\text{si }F\text{ es }G*H\end{cases}$$ con <span style="white-space:nowrap">$*\in\{\wedge,\vee,\to,\leftrightarrow\}$.</span></p>
+<p>El cálculo del valor de verdad de una fbf es <strong>recursivo</strong>, teniendo que obtener los valores de sus subfórmulas constituyentes en primer lugar.</p>
+<ul>
+<li><p>Una interpretación $i$ es <strong>modelo</strong> de la fórmula <span style="white-space:nowrap">$F$,</span> o satisface a <span style="white-space:nowrap">$F$,</span> si <span style="white-space:nowrap">$i(F)=V$.</span></p></li>
+<li><p>Una interpretación $i$ es un <strong>contramodelo</strong> o contraejemplo de $F$ si <span style="white-space:nowrap">$i(F)=F$.</span></p></li>
+</ul>
+
+<h3 id="tabla-de-verdad">Tabla de verdad</h3>
+<p>Es la enumeración de los valores de verdad de una fórmula $F$ para todas sus posibles interpretaciones, con una interpretación por línea.</p>
+
+<h2 id="clasificación-de-las-fórmulas">Clasificación de las fórmulas</h2>
+<p>Una fórmula $F$ es:</p>
+<ul>
+<li><p><strong>Tautología o válida</strong>, si todas las interpretaciones son modelos. Se denota $\models F$ (símbolo antes).</p></li>
+<li><p><strong>Insatisfactible, inconsistente o contradicción</strong>, si ninguna la satisface (todas <span style="white-space:nowrap">$F$).</span> Se denota <span style="white-space:nowrap">$F\models$.</span></p></li>
+<li><p><strong>Satisfactible o consistente</strong>, si existen una o más interpretaciones que la satisfagan.</p></li>
+<li><p><strong>Contingente</strong>, si no es tautología ni insatisfactible: tiene tanto modelos como contramodelos.</p></li>
+</ul>
+<p>De aquí salen dos <strong>lemas</strong>:</p>
+<ul>
+<li><p>Si $F$ es una tautología, $\neg F$ es insatisfactible: $\models F\Rightarrow\neg F\models$</p></li>
+<li><p>Si $F$ es insatisfactible, $\neg F$ es tautología: $F\models\;\Rightarrow\;\models\neg F$</p></li>
+</ul>
+
+<h2 id="conjuntos-de-fórmulas">Conjuntos de fórmulas</h2>
+<p>Una interpretación $i$ es un modelo de un conjunto de fórmulas $S$ si es un modelo para todas las fórmulas de <span style="white-space:nowrap">$S$.</span></p>
+<ul>
+<li><p>Un conjunto de fórmulas $S=\{F_1,\dots,F_n\}$ es <strong>insatisfactible</strong> si no existe un modelo para <span style="white-space:nowrap">$S$.</span> Se denota $S\models$ o $\{F_1,\dots,F_n\}\models$</p></li>
+<li><p>Un conjunto de fórmulas $S$ es <strong>satisfactible</strong> si existe al menos un modelo para <span style="white-space:nowrap">$S$.</span></p></li>
+</ul>
+<p><strong>Teorema.</strong> Sea un conjunto <strong>satisfactible</strong> de fórmulas <span style="white-space:nowrap">$S=\{F_1,\dots,F_n\}$:</span></p>
+<ul>
+<li><p>Si <span style="white-space:nowrap">$F_i\in S$,</span> entonces $S\setminus\{F_i\}$ es satisfactible.</p></li>
+<li><p>Si $F$ es una tautología, entonces $S\cup\{F\}$ es satisfactible.</p></li>
+<li><p>Si $F$ es insatisfactible, entonces $S\cup\{F\}$ es insatisfactible: $F\models\;\Rightarrow S\cup\{F\}\models$</p></li>
+</ul>
+<p><strong>Teorema.</strong> Sea un conjunto <strong>insatisfactible</strong> de fórmulas <span style="white-space:nowrap">$S=\{F_1,\dots,F_n\}$,</span> es decir, <span style="white-space:nowrap">$S\models$:</span></p>
+<ul>
+<li><p>$S\cup\{F\}$ es insatisfactible para cualquier fórmula <span style="white-space:nowrap">$F$:</span> $S\cup\{F\}\models$</p></li>
+<li><p>Si $F_i\in S$ es tautología, entonces $S\setminus\{F_i\}$ es insatisfactible: $S\setminus\{F_i\}\models$</p></li>
+</ul>
+<p><strong>Teorema.</strong> Sea un conjunto de fórmulas <span style="white-space:nowrap">$S=\{F_1,\dots,F_n\}$:</span></p>
+<ul>
+<li><p>$S$ es satisfactible si y solo si $F_1\wedge\dots\wedge F_n$ es satisfactible.</p></li>
+<li><p>$S$ es insatisfactible si y solo si $F_1\wedge\dots\wedge F_n$ es insatisfactible.</p></li>
+</ul>
+
+<h2 id="consecuencia-lógica">Consecuencia lógica</h2>
+<p>Una fórmula $F$ es <strong>consecuencia lógica o semántica</strong> de un conjunto de fórmulas $S=\{F_1,\dots,F_n\}$ si cualquier interpretación $i$ que hace ciertas a <strong>todas</strong> las fórmulas $F_i\in S$ también hace cierta a $F$ (todo modelo de $F_1,\dots,F_n$ también es modelo de <span style="white-space:nowrap">$F$).</span></p>
+<p>Un <strong>argumento</strong> con premisas $\{F_1,\dots,F_n\}$ y conclusión $F$ es <strong>válido</strong> si y solo si <span style="white-space:nowrap">$\{F_1,\dots,F_n\}\models F$.</span></p>
+<p>Para determinar la consecuencia lógica o si el argumento es válido podemos:</p>
+<ul>
+<li><p>Ver si todos los modelos de $\{F_1,\dots,F_n\}$ lo son también de $F$ (con tablas de verdad; no es práctico si el número de átomos es alto).</p></li>
+<li><p>Encontrar un <strong>contramodelo</strong> para $\{F_1,\dots,F_n\}$ y <span style="white-space:nowrap">$F$:</span> una interpretación $i$ tal que $i(F_1)=\dots=i(F_n)=V$ e <span style="white-space:nowrap">$i(F)=F$.</span> Si existe, <span style="white-space:nowrap">$\{F_1,\dots,F_n\}\not\models F$.</span></p></li>
+</ul>
+<p><strong>Teorema.</strong> <span style="white-space:nowrap">$\{F_1,\dots,F_n\}\models F$:</span></p>
+<ul>
+<li><p>si y solo si $\models F_1\wedge\dots\wedge F_n\to F$ (tautología);</p></li>
+<li><p>si y solo si $\{F_1,\dots,F_n,\neg F\}\models$ (insatisfactible);</p></li>
+<li><p>si y solo si $F_1\wedge\dots\wedge F_n\wedge\neg F\models$ (insatisfactible).</p></li>
+</ul>
+<p><strong>¡Ojo!</strong></p>
+<ul>
+<li><p>En ocasiones una interpretación parcial es lo necesario para obtener la interpretación de una fórmula (eliminamos filas de la tabla…).</p></li>
+<li><p>Para ver que $F$ no es tautología basta con tener un contraejemplo (y un modelo para ver que no es insatisfactible).</p></li>
+</ul>
+
+<h2 id="equivalencia-funcional">Equivalencia funcional</h2>
+<p>Dos fórmulas $F$ y $G$ son <strong>funcionalmente equivalentes</strong>, <span style="white-space:nowrap">$F\equiv G$,</span> si y solo si $i(F)=i(G)$ para cualquier interpretación <span style="white-space:nowrap">$i$.</span> Además, $F\equiv G$ si y solo si <span style="white-space:nowrap">$\models F\leftrightarrow G$.</span> Las equivalencias básicas están en el <a href="AnexoReglas">Anexo de reglas</a>.</p>
+<p><strong>Teorema de sustitución.</strong> Sea $F$ una fórmula y $G$ una subfórmula de $F$ tal que <span style="white-space:nowrap">$G\equiv H$.</span> Entonces <span style="white-space:nowrap">$F\equiv F&#39;$,</span> siendo $F&#39;$ la fórmula resultante de sustituir todas las ocurrencias de $G$ en $F$ por <span style="white-space:nowrap">$H$.</span></p>
+<p><strong>Teorema.</strong> Dada una función <span style="white-space:nowrap">$f:\mathbb{B}^n\to\mathbb{B}$,</span> existe una fórmula $F$ tal que <span style="white-space:nowrap">$\mathrm{Sem}_F=f$,</span> y se puede construir solo con las conectivas <span style="white-space:nowrap">$\wedge$,</span> $\vee$ y <span style="white-space:nowrap">$\neg$.</span></p>
+<p>Es decir, toda función booleana de $n$ variables puede representar la semántica de una fórmula del cálculo de proposiciones, y todas las tablas de verdad en la lógica se pueden construir con las conectivas <span style="white-space:nowrap">$\vee$,</span> $\wedge$ y <span style="white-space:nowrap">$\neg$.</span> Formas de reescribir:</p>
+<ul>
+<li><p>$F\wedge G$ con el conjunto <span style="white-space:nowrap">$\{\vee,\neg\}$:</span> $\neg(\neg F\vee\neg G)$</p></li>
+<li><p>$F\vee G$ con el conjunto <span style="white-space:nowrap">$\{\wedge,\neg\}$:</span> $\neg(\neg F\wedge\neg G)$</p></li>
+</ul>
+
+<h2 id="teorema-de-compacidad">Teorema de compacidad</h2>
+<p>Sea $S$ un conjunto de fbfs. $S$ es satisfactible si y solo si cada subconjunto de $S$ es satisfactible, o insatisfactible si y solo si <strong>un</strong> subconjunto finito de $S$ es insatisfactible (solo uno).</p>
+{% endraw %}

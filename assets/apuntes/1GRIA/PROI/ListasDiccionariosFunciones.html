@@ -1,0 +1,114 @@
+---
+layout: new_apuntamentos
+title: "Listas, funciones, diccionarios y ejecución paso a paso"
+subject: "Programación I"
+lang: es
+use_math: false
+pdf: "pdf/listas-diccionarios-y-funciones.pdf"
+chuleta: "chuletas/PROI_ListasDiccionariosFunciones_amano.pdf"
+---
+{% raw %}
+<h2 id="listas">Listas</h2>
+
+<h3 id="split">Split</h3>
+<p><code>str.split("cadena")</code> o <code>cadena.split()</code> separa una cadena en una lista:</p>
+<pre><code>&quot;Hola que tal&quot;  -&gt;  [&quot;Hola&quot;, &quot;que&quot;, &quot;tal&quot;]</code></pre>
+<p>Si añadimos un segundo parámetro, <code>str.split(p1, p2)</code>, trocea en base a <code>p2</code>.</p>
+
+<h3 id="enumerate">Enumerate</h3>
+<p><code>enumerate(l)</code> enumera la lista en tuplas:</p>
+<pre><code>print(list(enumerate(&quot;Hola&quot;)))
+[(0, &quot;H&quot;), (1, &quot;o&quot;), (2, &quot;l&quot;), (3, &quot;a&quot;)]</code></pre>
+<p><strong>Truco:</strong> usarlo con <code>for i, x</code>.</p>
+
+<h3 id="rebanar-slice">Rebanar (slice)</h3>
+<pre><code>[índice_inicial:índice_final:paso]</code></pre>
+<p>El índice inicial indica desde dónde, el índice final hasta dónde y el paso muestra cada x elementos. Por ejemplo, <code>días_semana[0:5:2]</code> da lunes, miércoles y viernes.</p>
+
+<h3 id="for-sobre-listas">For sobre listas</h3>
+<ul>
+<li><p><code>range(n)</code>: devuelve una lista de n elementos, de 0 a n-1.</p></li>
+<li><p><code>range(n1, n2)</code>: devuelve una lista desde n1 a n2-1.</p></li>
+<li><p><code>range(n1, n2, n3)</code>: devuelve una lista desde n1 a n2-1 con separación de n3 elementos.</p></li>
+</ul>
+
+<h3 id="comprimir">Comprimir</h3>
+<pre><code>[expr(&lt;id&gt;) for &lt;id&gt; in expr-lista&lt;id&gt;]
+[expr(&lt;id&gt;) for &lt;id&gt; in expr-lista&lt;id&gt; if expr(&lt;id&gt;)]</code></pre>
+
+<h3 id="otras-funciones">Otras funciones</h3>
+<ul>
+<li><p><code>min(l2)</code>: elemento más pequeño de <code>l2</code>.</p></li>
+<li><p><code>max(l2)</code>: elemento más grande de <code>l2</code>.</p></li>
+<li><p><code>sum(l2)</code>: suma de los elementos de <code>l2</code>.</p></li>
+</ul>
+
+<h2 id="diccionarios">Diccionarios</h2>
+<p>Un <strong>diccionario</strong> es un conjunto de pares clave y valor. Asocia un conjunto de índices y un conjunto de valores: cada clave apunta a un valor. La asociación de clave y valor es un par clave-valor o elemento. No se permiten llaves duplicadas. Se accede a ellos por <code>diccionario[clave]</code> y se actualizan valores con <code>update()</code>.</p>
+<pre><code>diccionario_prueba = {
+    &quot;Nombre&quot;: &quot;Juan&quot;,
+    &quot;Apellidos&quot;: &quot;Pérez Pérez&quot;,
+    &quot;Edad&quot;: 18
+}
+print(&quot;¡Hola&quot;, diccionario_prueba[&quot;Nombre&quot;], &quot;!&quot;)</code></pre>
+
+<h3 id="for-para-diccionarios">For para diccionarios</h3>
+<ul>
+<li><p><code>dict.keys(diccionario)</code>: lista las claves del diccionario.</p></li>
+<li><p><code>dict.values(diccionario)</code>: lista los valores del diccionario.</p></li>
+<li><p><code>dict.items()</code>: lista de los elementos del diccionario.</p></li>
+</ul>
+
+<h3 id="otras-operaciones">Otras operaciones</h3>
+<ul>
+<li><p><code>del d1[1]</code>: elimina la clave 1 y el valor asociado.</p></li>
+<li><p><code>min(d1)</code>: clave más pequeña de <code>d1</code>.</p></li>
+<li><p><code>max(d1)</code>: clave más grande de <code>d1</code>.</p></li>
+</ul>
+
+<h2 id="funciones">Funciones</h2>
+<pre><code>def &lt;nombre&gt;(&lt;parámetro1, parámetro2, ... parámetroN&gt;):
+    sentencia1
+    sentencia2
+    ...
+    sentenciaN
+    return valor1, valor2, ... valorN   # opcional</code></pre>
+
+<h3 id="paso-de-parámetros">Paso de parámetros</h3>
+<ul>
+<li><p><strong>Paso por valor</strong> (texto, número, booleano y tupla): los cambios realizados en la función a parámetros no afectan fuera (copia).</p></li>
+<li><p><strong>Paso por referencia</strong> (lista y diccionario): los cambios se aplican fuera (original).</p></li>
+</ul>
+
+<h3 id="importar">Importar</h3>
+<p>Un <code>fichero.py</code> es un módulo. Al importarlo se ejecuta el código libre. Existe la variable <code>__name__</code>.</p>
+<pre><code>import fichero
+fichero.func</code></pre>
+
+<h3 id="documentación-docstrings">Documentación (docstrings)</h3>
+<ul>
+<li><p>Va antes de la primera sentencia, entre triples comillas: <code>"""..."""</code></p></li>
+<li><p>Está disponible mediante <code>help()</code>.</p></li>
+<li><p>Empieza por mayúscula y acaba en punto.</p></li>
+<li><p>No hay que repetir el nombre de la función.</p></li>
+<li><p>La documentación de parámetros se prefija con <code>:param &lt;nombre&gt;</code></p></li>
+<li><p>Los valores de retorno se prefijan con <code>:return:</code></p></li>
+</ul>
+
+<h2 id="ejecución-paso-a-paso">Ejecución paso a paso</h2>
+<p>Es la ejecución controlada del código para observar el comportamiento instrucción a instrucción, para identificar y corregir errores o <em>bugs</em>. Tiene como beneficios entender el flujo del programa y localizar y corregir errores.</p>
+<p>Los <strong><em>breakpoints</em></strong> son marcas en el código para detener la ejecución en un punto concreto.</p>
+<p>Pasos:</p>
+<ul>
+<li><p><strong>Step over:</strong> ejecuta el código línea a línea sin entrar en la función.</p></li>
+<li><p><strong>Step into:</strong> ejecuta el código línea a línea entrando en la función y ejecutando línea a línea.</p></li>
+<li><p><strong>Step out:</strong> sale de la función actual y continúa con el flujo del programa.</p></li>
+</ul>
+<p>Opciones (en IDLE):</p>
+<ul>
+<li><p><strong>Stack:</strong> pila de ejecución.</p></li>
+<li><p><strong>Locals:</strong> variables locales.</p></li>
+<li><p><strong>Globals:</strong> variables globales.</p></li>
+<li><p><strong>Source:</strong> código.</p></li>
+</ul>
+{% endraw %}

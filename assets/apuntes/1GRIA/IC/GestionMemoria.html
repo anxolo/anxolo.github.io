@@ -1,0 +1,92 @@
+---
+layout: new_apuntamentos
+title: "Gestión de la memoria"
+subject: "Introducción a los computadores"
+lang: es
+use_math: true
+pdf: "pdf/gestion-de-la-memoria.pdf"
+chuleta: "chuletas/IC_GestionMemoria_amano.pdf"
+---
+{% raw %}
+<h2 id="sistemas-monoprogramados">Sistemas monoprogramados</h2>
+<p>En un sistema monoprogramado la memoria está ocupada por el <strong>sistema operativo</strong> y por el <strong>proceso en ejecución</strong>, que ocupa el resto de la memoria. El tamaño de memoria está limitado por la cantidad de memoria principal que es ocupada por el S.O.</p>
+<p>El S.O. está protegido por un <strong>registro de límites</strong> perteneciente a la CPU, que contiene la dirección más alta. El proceso ocupa la memoria desde el S.O.</p>
+<figure>
+<img src="img/gestionmemoria-1.svg" alt="Memoria de un sistema monoprogramado: el sistema operativo y, a continuación, el proceso" width="415" height="81" loading="lazy">
+</figure>
+<p>Si el programa que se desea ejecutar es mayor que el espacio disponible, se necesitará usar programación con <strong><em>overlays</em></strong>: se divide el proceso en partes más pequeñas para que la memoria principal solo tenga la capa que se está ejecutando.</p>
+<figure>
+<img src="img/gestionmemoria-2.svg" alt="Memoria con overlays: sistema operativo, código y datos durante la ejecución y un área de recubrimiento donde se cargan por turnos las fases de inicialización, procesamiento y salida" width="488" height="243" loading="lazy">
+</figure>
+
+<h2 id="sistemas-multiprogramados">Sistemas multiprogramados</h2>
+<p>Son un tipo de S.O. en el que varios procesos comparten la memoria principal, lo que obliga al S.O. a realizar una planificación y gestión de la memoria para controlar su reparto. Utilizan solamente el espacio que necesiten y el tamaño varía a lo largo del tiempo (<strong>ajuste dinámico</strong>).</p>
+
+<h3 id="gestión-de-memoria">Gestión de memoria</h3>
+<p>Consiste en planificar el reparto entre los procesos, para así poder compartir la memoria principal entre un conjunto de procesos. Mediante este sistema podemos:</p>
+<ul>
+<li><p><strong>Asignar memoria</strong> a los procesos en ejecución.</p></li>
+<li><p><strong>Liberar la memoria</strong>, para evitar fugas (no liberar correctamente el espacio reservado) y garantizar la reutilización de la memoria.</p></li>
+<li><p><strong>Controlar la violación de acceso</strong>, es decir, evitar el acceso por parte de procesos a porciones de memoria no asignadas.</p></li>
+</ul>
+<p>Hay dos grandes estrategias:</p>
+<ul>
+<li><p><strong>Gestión de memoria real:</strong> utilizamos la memoria física principal, accediendo los procesos directamente a la RAM. No obstante, la memoria física puede limitar la cantidad de procesos.</p>
+<ul>
+<li><p><strong>Asignación contigua:</strong> los procesos ocupan posiciones de memoria contiguas.</p></li>
+<li><p><strong>Asignación no contigua:</strong> dividimos el proceso en fragmentos y lo distribuimos en ubicaciones no adyacentes de la memoria principal.</p></li>
+</ul></li>
+<li><p><strong>Gestión de memoria virtual:</strong> el S.O. utiliza una zona del SSD o disco duro llamada <strong>área de intercambio</strong>. Los datos de los procesos que no se están usando se trasladan para liberar la RAM y dejar espacio a procesos importantes.</p></li>
+</ul>
+<p>La memoria principal se divide en <strong>particiones</strong> que contienen un proceso completo. Estas están protegidas por registros de límites para evitar violaciones de acceso. Mediante los registros de límites se puede saber dónde comienzan y terminan las particiones (registros base y límite) o para relocalización.</p>
+
+<h3 id="particiones-fijas">Particiones fijas</h3>
+<p>Es la forma más sencilla: creamos particiones estáticas iguales y las distribuimos, una por proceso. Hay espacio inutilizado y se desperdicia memoria (<strong>fragmentación interna</strong>). Además, no se pueden ejecutar procesos mayores que las particiones establecidas.</p>
+<figure>
+<img src="img/gestionmemoria-3.svg" alt="Memoria con particiones fijas: sistema operativo, P1, P2 y una partición libre, con espacio desperdiciado en las de P1 y P2" width="461" height="88" loading="lazy">
+</figure>
+
+<h3 id="particiones-variables">Particiones variables</h3>
+<p>Cada proceso ocupa solo el espacio que necesita. El tamaño de las particiones varía a lo largo del tiempo según se carguen los procesos.</p>
+
+<h3 id="técnicas-en-sistemas-multiprogramados">Técnicas en sistemas multiprogramados</h3>
+<ul>
+<li><p><strong>Combinación de huecos:</strong> cuando un proceso libera espacio deja un hueco. Si hay huecos adyacentes, se combinan.</p></li>
+<li><p><strong>Compactación de memoria:</strong> mueve los procesos cargados en la memoria para eliminar huecos dispersos y consolidar el espacio libre en un bloque.</p></li>
+</ul>
+
+<h3 id="estrategias-de-colocación">Estrategias de colocación</h3>
+<ul>
+<li><p><strong>Primer ajuste:</strong> desde el inicio de la memoria.</p></li>
+<li><p><strong>Siguiente ajuste:</strong> desde el último proceso.</p></li>
+<li><p><strong>Mejor ajuste:</strong> el más pequeño primero.</p></li>
+<li><p><strong>Peor ajuste:</strong> el más grande primero.</p></li>
+</ul>
+
+<h3 id="multiprogramación-con-intercambio-a-disco">Multiprogramación con intercambio a disco</h3>
+<p>Se trabaja con dos niveles de almacenamiento para no limitar el número de procesos no activos en memoria secundaria. Se catalogan los procesos entre los que deben ser residentes en memoria principal y los que se pueden pasar a disco. En los segundos se pueden usar prioridades, de forma que un fragmento no pase a disco si hay otro cuya prioridad le obliga a que pase antes.</p>
+
+<h2 id="memoria-virtual">Memoria virtual</h2>
+<p>Método que permite direccionar un espacio de almacenamiento mayor que el disponible en memoria principal. El S.O. usa memoria a dos niveles y particiona los procesos en bloques, manteniendo en memoria los bloques que se están usando. Según el tamaño de los bloques hay dos tipos, que se combinan:</p>
+<ul>
+<li><p><strong>Páginas:</strong> mismo tamaño, fijo.</p></li>
+<li><p><strong>Segmentos:</strong> tamaño diferente, variable.</p></li>
+</ul>
+<p>Hay dos tipos de direcciones:</p>
+<ul>
+<li><p><strong>Virtuales o lógicas:</strong> a las que se refiere un proceso durante su ejecución. Cuando un proceso hace referencia a una dirección virtual, accede a almacenamiento secundario. Las genera la CPU.</p></li>
+<li><p><strong>Reales:</strong> las direcciones que tiene la memoria principal.</p></li>
+</ul>
+
+<h3 id="mecanismos-de-traducción-dinámica-dat">Mecanismos de traducción dinámica (DAT)</h3>
+<p>Son los encargados de transformar direcciones virtuales a reales, basándose en que direcciones contiguas dentro del espacio de direcciones virtuales no tienen por qué ser contiguas en el almacenamiento real: $$dv_y\to dr_x\qquad dv_{y+1}\to dr_z\qquad dr_z\neq dr_{x+1}$$ El DAT crea un mapa que indica las direcciones virtuales que están en la memoria principal y dónde.</p>
+
+<h3 id="paginación">Paginación</h3>
+<p>Si enumeramos las páginas y las líneas de dichas páginas, podemos acceder a su información a través del número de página y el <strong>desplazamiento</strong> (número de línea). Gracias a la paginación podemos guardar las páginas en el almacenamiento de forma desordenada. Se usa una <strong>tabla de mapas de páginas</strong> para realizar la traducción dinámica de direcciones y acceder rápidamente.</p>
+<p>A tener en cuenta:</p>
+<ul>
+<li><p>Si $p$ es el tamaño del marco de página, el primer marco comienza en $0$ y acaba en <span style="white-space:nowrap">$p-1$,</span> y el segundo comienza en $p$ y acaba en <span style="white-space:nowrap">$2p-1$.</span></p></li>
+<li><p>El intercambio de información es a nivel de página: se trasladan páginas enteras.</p></li>
+<li><p>Las páginas continuas de un proceso en el espacio virtual de direcciones no tienen por qué ocupar marcos de página continuos en memoria principal.</p></li>
+</ul>
+{% endraw %}

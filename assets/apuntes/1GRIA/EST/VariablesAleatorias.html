@@ -1,0 +1,103 @@
+---
+layout: new_apuntamentos
+title: "Variables aleatorias"
+subject: "Estadística"
+lang: es
+use_math: true
+pdf: "pdf/variables-aleatorias.pdf"
+chuleta: "chuletas/EST_VariablesAleatorias_amano.pdf"
+---
+{% raw %}
+<h2 id="características">Características</h2>
+<ul>
+<li><p><strong>Media:</strong></p>
+<ul>
+<li><p>Continua: $\displaystyle E(X)=\int_{-\infty}^\infty xf(x)\,dx$</p></li>
+<li><p>Discreta: $E(X)=\sum x_ip_i$</p></li>
+</ul></li>
+<li><p><strong>Varianza:</strong> $\mathrm{Var}(X)=E[X^2]-E[X]^2$</p></li>
+<li><p><strong>Desviación típica:</strong> $\sigma=\sqrt{\mathrm{Var}(X)}$</p></li>
+<li><p><strong>Momentos:</strong></p>
+<ul>
+<li><p>Centrados en el origen: $a_r=E(X^r)$</p></li>
+<li><p>Centrados en la media: $\mu_r=E((X-\mu)^r)$</p></li>
+</ul></li>
+<li><p><strong>Cuantiles:</strong> si tenemos <span style="white-space:nowrap">$F(x)$,</span> vamos sumando. Si no, se iguala a la probabilidad deseada.</p></li>
+<li><p><strong>Rango intercuartílico:</strong> $Q_3-Q_1$</p></li>
+</ul>
+
+<h3 id="moda">Moda</h3>
+<p>En una variable <strong>discreta</strong> es el valor de mayor probabilidad. En una <strong>continua</strong> es el valor que hace máxima la función:</p>
+<ol>
+<li><p>Derivar.</p></li>
+<li><p>Puntos críticos (igualar a 0).</p></li>
+<li><p>Segunda derivada.</p></li>
+<li><p>Sustituir los puntos.</p></li>
+<li><p>Si es negativo, es un máximo.</p></li>
+</ol>
+
+<h3 id="propiedades">Propiedades</h3>
+<ul>
+<li><p>$E(aX+b)=aE(X)+b$</p></li>
+<li><p>$E(X-\mu)=0$</p></li>
+<li><p>$\mathrm{Var}(aX+b)=a^2\,\mathrm{Var}(X)$</p></li>
+<li><p>$\mathrm{Var}(aX-b)=a^2\,\mathrm{Var}(X)$</p></li>
+</ul>
+
+<h2 id="distribuciones-discretas">Distribuciones discretas</h2>
+
+<h3 id="bernoulli">Bernoulli</h3>
+<p><span style="white-space:nowrap">$Be(p)$:</span> éxito o fracaso. $$E(X)=p\qquad\mathrm{Var}(X)=pq$$ $$F(x)=\begin{cases}0&amp;\text{si }x&lt;0\\q&amp;\text{si }0\le x&lt;1\\1&amp;\text{si }x\ge1\end{cases}$$</p>
+
+<h3 id="binomial">Binomial</h3>
+<p><span style="white-space:nowrap">$B(n,p)$:</span> $n$ experimentos independientes. $$P(X=k)=\binom nk\cdot p^k\cdot q^{n-k}$$ $$E(X)=np\qquad\mathrm{Var}(X)=npq\;\Rightarrow\;\sigma=\sqrt{npq}$$</p>
+
+<h3 id="geométrica">Geométrica</h3>
+<p><span style="white-space:nowrap">$Geom(p)$:</span> número de fracasos hasta el primer éxito. $k$ son los fracasos. $$P(X=k)=p\cdot q^k$$ $$E(X)=\frac qp\qquad\mathrm{Var}(X)=\frac q{p^2}$$</p>
+
+<h3 id="binomial-negativa">Binomial negativa</h3>
+<p><span style="white-space:nowrap">$BN(r,p)$:</span> número de fracasos hasta $r$ éxitos. $r$ es el número de éxitos. $$P(X=k)=\binom{r+k-1}k\cdot p^r\cdot q^k$$ $$E(X)=\frac{rq}p\qquad\mathrm{Var}(X)=\frac{rq}{p^2}$$</p>
+
+<h3 id="poisson">Poisson</h3>
+<p><span style="white-space:nowrap">$Pois(\lambda)$:</span> número de sucesos en un soporte. $$P(X=k)=e^{-\lambda t}\frac{(\lambda t)^k}{k!}$$ $$E(X)=\lambda t\qquad\mathrm{Var}(X)=\lambda t$$ $$(X+Y)\sim Pois(\lambda_1+\lambda_2)$$</p>
+
+<h2 id="distribuciones-continuas">Distribuciones continuas</h2>
+<p>$$\int_{-\infty}^\infty f(x)\,dx=1\qquad F(x)=\int_{-\infty}^x f(t)\,dt$$ El «valor puntual» siempre es <span style="white-space:nowrap">$P(X=x_1)=0$.</span></p>
+
+<h3 id="uniforme">Uniforme</h3>
+<p><span style="white-space:nowrap">$U(a,b)$:</span> $$F(x)=\begin{cases}0&amp;\text{si }x\le a\\\frac{x-a}{b-a}&amp;\text{si }a&lt;x&lt;b\\1&amp;\text{si }x\ge b\end{cases}$$ $$E(X)=\frac{a+b}2\qquad\mathrm{Var}(X)=\frac{(b-a)^2}{12}$$</p>
+
+<h3 id="exponencial">Exponencial</h3>
+<p><span style="white-space:nowrap">$Exp(\lambda)$:</span> $$F(x)=1-e^{-\lambda x}\qquad P(T&gt;t)=e^{-\lambda t}$$ $$E(X)=\frac1\lambda\qquad\mathrm{Var}(X)=\frac1{\lambda^2}$$ Carece de memoria: <span style="white-space:nowrap">$P(15&lt;T&lt;25\mid T&gt;15)=P(T&lt;10)$.</span></p>
+
+<h3 id="normal">Normal</h3>
+<p><span style="white-space:nowrap">$N(\mu,\sigma)$.</span> Para <strong>tipificar</strong>, se resta la media al valor y se divide entre la desviación típica: $$Z=\frac{X-\mu}\sigma$$ $$P(\mu-z\cdot\sigma\le X\le\mu+z\cdot\sigma)$$</p>
+
+<h2 id="transformación-de-una-variable-aleatoria-continua">Transformación de una variable aleatoria continua</h2>
+<p>$$g(y)=f(h^{-1}(y))\cdot\left|\frac{dh^{-1}(y)}{dy}\right|$$ Por ejemplo, con <span style="white-space:nowrap">$Y=\frac12(4-X)$:</span></p>
+<ol>
+<li><p>Sacamos la inversa: <span style="white-space:nowrap">$X=4-2Y$,</span> por lo que <span style="white-space:nowrap">$\dfrac{dh^{-1}(y)}{dy}=-2$.</span></p></li>
+<li><p>Para sacar los nuevos intervalos, sustituimos en $Y$ los valores $\frac12$ y <span style="white-space:nowrap">$2$:</span></p>
+<ul>
+<li><p>Si <span style="white-space:nowrap">$x=\frac12$,</span> $y=\frac12\left(4-\frac12\right)=\frac74$</p></li>
+<li><p>Si <span style="white-space:nowrap">$x=2$,</span> $y=\frac12(4-2)=1$</p></li>
+</ul></li>
+<li><p>Sustituimos en <span style="white-space:nowrap">$f(x)$:</span> $$g(y)=f(4-2y)\cdot|-2|=2f(4-2y)=2\cdot\frac{8(4-2y)}{15}$$</p></li>
+</ol>
+
+<h2 id="desigualdades">Desigualdades</h2>
+
+<h3 id="desigualdad-de-markov">Desigualdad de Markov</h3>
+<p>Si tenemos una variable aleatoria $X$ que solo toma valores positivos, sirve para acotar probabilidades: $$P(X\ge k)\le\frac{E(X)}k$$</p>
+
+<h3 id="desigualdad-de-tchebychev">Desigualdad de Tchebychev</h3>
+<p>Si conocemos la media y la desviación estándar: $$P(|X-\mu|\ge k\sigma)\le\frac1{k^2}$$ $$P(|X-\mu|&lt;k\sigma)\ge1-\frac1{k^2}$$</p>
+
+<h2 id="corrección-de-continuidad">Corrección de continuidad</h2>
+<ul>
+<li><p>$P(X\ge k)=P(X\ge k-0{,}5)$</p></li>
+<li><p>$P(X&gt;k)=P(X&gt;k+0{,}5)$</p></li>
+<li><p>$P(X\le k)=P(X\le k+0{,}5)$</p></li>
+<li><p>$P(X&lt;k)=P(X&lt;k-0{,}5)$</p></li>
+</ul>
+{% endraw %}

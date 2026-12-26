@@ -1,0 +1,557 @@
+---
+layout: new_apuntamentos
+title: "Comandos de terminal y BASH - Práctica"
+subject: "Introducción a los computadores"
+lang: es
+use_math: false
+pdf: "pdf/comandos-de-terminal-y-bash.pdf"
+chuleta: "chuletas/IC_TerminalBash_amano.pdf"
+---
+{% raw %}
+<h2 id="conceptos-básicos">Conceptos básicos</h2>
+
+<h3 id="qué-es-linux">¿Qué es Linux?</h3>
+<p>Es un S.O. libre (de código abierto) que se basa en los principios del software libre. Es totalmente gratuito y su distribución es completamente legal. A diferencia de otros S.O. comerciales, puede ser modificado y adaptado por cualquier persona. El S.O. está compuesto por el núcleo Linux y software adicional que permiten interactuar con el hardware y realizar tareas cotidianas (herramientas, apps…). Su éxito fue debido a licenciarlo bajo los términos de la <strong>Licencia Pública General de GNU (GPL)</strong>, que permite a los usuarios:</p>
+<ul>
+<li><p><strong>Ver el código fuente:</strong> se puede estudiar su funcionamiento.</p></li>
+<li><p><strong>Modificar el código:</strong> se puede adaptar a las necesidades personales.</p></li>
+<li><p><strong>Distribuir copias:</strong> se puede compartir gratuitamente o vendiendo servicios asociados.</p></li>
+</ul>
+
+<h3 id="distribuciones-de-linux">Distribuciones de Linux</h3>
+<p>Son modificaciones del S.O. que incluyen al núcleo de Linux software adicional (herramientas del sistema, apps y entornos gráficos). Se crearon tras ganar popularidad. Una de las fortalezas de Linux es su flexibilidad, por lo que se crearon distribuciones para diferentes propósitos. Las más conocidas son:</p>
+<ul>
+<li><p><strong>Ubuntu:</strong> popular y sencilla, para usuarios de escritorio. Basada en Debian y mantenida por Canonical. Quiere ofrecer sencillez y modernidad.</p></li>
+<li><p><strong>Kubuntu:</strong> variante de Ubuntu que usa el entorno de escritorio KDE Plasma en vez de GNOME. Interfaz elegante y personalizable.</p></li>
+<li><p><strong>Fedora:</strong> distribución patrocinada por Red Hat, enfocada en estar a la vanguardia de nuevas tecnologías.</p></li>
+<li><p><strong>Debian:</strong> base de muchas distribuciones, conocida por su rigidez en el uso de software libre y su estabilidad. Ideal para servidores.</p></li>
+<li><p><strong>CentOS:</strong> versión gratuita de Red Hat Enterprise Linux (RHEL) para servidores y entornos empresariales. Robusta y con soporte a largo plazo.</p></li>
+</ul>
+
+<h3 id="terminal">Terminal</h3>
+<p>Una <strong>terminal</strong> es una herramienta que te permite interactuar directamente con el S.O. a través de comandos (a diferencia de las interfaces gráficas de usuario o GUI, con ventanas y botones) y recibir respuestas en texto.</p>
+<p>Además, es un punto de acceso al S.O., permitiendo realizar acciones como ejecutar programas… En S.O. como Linux, macOS o alguna versión de Windows es muy poderosa y flexible, aunque intimidante para principiantes por no tener elementos visuales.</p>
+
+<h3 id="prompt">Prompt</h3>
+<p>Es el conjunto de caracteres que indican que el terminal está listo para recibir comandos:</p>
+<pre><code>usuario@nombre_equipo:~$</code></pre>
+<ul>
+<li><p><code>usuario</code>: usuario actual.</p></li>
+<li><p><code>nombre_equipo</code>: nombre de la computadora o sistema.</p></li>
+<li><p><code>~</code>: directorio actual.</p></li>
+<li><p><code>$</code>: privilegios estándar. Si es <code>#</code>, administrador.</p></li>
+</ul>
+
+<h3 id="shell-intérprete-de-comandos">Shell: intérprete de comandos</h3>
+<p>Programa que interpreta y ejecuta los comandos. Es el intermediario entre el usuario y el núcleo del S.O., ya que traduce los comandos. Hay varios tipos en sistemas UNIX y Linux. Los más conocidos son:</p>
+<ul>
+<li><p><strong>Bash (Bourne Again Shell):</strong> el más común en Linux y macOS. Tiene numerosas funciones y permite <em>scripts</em> para automatizar tareas.</p></li>
+<li><p><strong>Zsh (Z Shell):</strong> actualización de Bash, con más características y personalización.</p></li>
+<li><p><strong>Fish (Friendly Interactive Shell):</strong> más fácil de usar. Sintaxis simple e integración interactiva.</p></li>
+<li><p><strong>Sh (Bourne Shell):</strong> el más básico. Está en todos los sistemas UNIX.</p></li>
+</ul>
+<p>Un ejemplo de interacción sería:</p>
+<ol>
+<li><p>El usuario escribe el comando <code>ls</code>.</p></li>
+<li><p>El <em>shell</em> lee el comando y lo interpreta.</p></li>
+<li><p>El <em>shell</em> busca el programa correspondiente.</p></li>
+<li><p>El <em>shell</em> lo ejecuta y muestra el resultado en la terminal.</p></li>
+</ol>
+
+<h2 id="rutas-de-archivos-en-linux">Rutas de archivos en Linux</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Directorio</strong></th>
+<th style="text-align: left;"><strong>Contenido</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/home</code></td>
+<td style="text-align: left;">Carpetas de los usuarios (por ejemplo, profesor y alumno), con sus Descargas, Documentos…</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/var</code></td>
+<td style="text-align: left;">Datos variables. Registros de <em>logs</em> y archivos temporales de apps.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/lib</code>, <code>/lib64</code></td>
+<td style="text-align: left;">Programas, como Python. Bibliotecas compartidas para ejecutar comandos en <code>/bin</code> y <code>/sbin</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/tmp</code></td>
+<td style="text-align: left;">Archivos temporales que se eliminan tras reiniciar el sistema o cerrar la app.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/bin</code>, <code>/sbin</code></td>
+<td style="text-align: left;">Comandos esenciales del sistema. <code>/bin</code> tiene herramientas básicas y <code>/sbin</code> de administración.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/usr</code></td>
+<td style="text-align: left;">Información, apps y archivos de usuario.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Hay dos directorios importantes:</p>
+<ul>
+<li><p><strong>De inicio:</strong> por defecto al abrir la terminal (<code>/home/alumno</code>). Se abrevia con <code>~</code>.</p></li>
+<li><p><strong>Actual:</strong> en el que estamos trabajando (<code>/home/alumno/documentos</code>).</p></li>
+</ul>
+<p>Y dos tipos de rutas:</p>
+<ul>
+<li><p><strong>Absoluta:</strong> desde la raíz (<code>/home/alumno/Descargas</code>).</p></li>
+<li><p><strong>Relativa:</strong> desde donde estoy (<code>/descargas</code>). Para movernos usamos <code>..</code> para subir al padre y <code>.</code> para referirnos al actual.</p></li>
+</ul>
+<p><strong>Ejemplo:</strong> estoy en Descargas y quiero ir a <code>lib</code>.</p>
+<ul>
+<li><p>Absoluta: <code>/lib</code></p></li>
+<li><p>Relativa: <code>./../../lib</code>. Desde donde estoy (<code>.</code>), voy a su padre (<code>..</code>, alumno), voy a su padre (<code>..</code>, home) y entro en <code>lib</code>.</p></li>
+</ul>
+
+<h2 id="comandos-de-terminal">Comandos de terminal</h2>
+
+<h3 id="sistema-y-usuarios">Sistema y usuarios</h3>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Comando</strong></th>
+<th style="text-align: left;"><strong>Función</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>man</code></td>
+<td style="text-align: left;">Guía de usuario de un comando: <code>man [-k] comando</code>. Con <code>-k</code> se hace una búsqueda por palabra clave.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>echo</code></td>
+<td style="text-align: left;">Mostrar mensajes de texto en la terminal o salida: <code>echo [-ne] texto</code>. <code>-n</code> es para el salto de línea y <code>-e</code> para los códigos con barra invertida (texto entre comillas y comandos).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>date</code></td>
+<td style="text-align: left;">Obtener la fecha y hora del sistema. Podemos establecer el formato precedido con <code>+</code>: <code>date +"Hoy es %x"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cal</code></td>
+<td style="text-align: left;">Obtener el calendario mensual o anual. Hay que poner el año completo, ya que 96 no es 1996. Si ponemos el número de mes antes del año, da el de ese mes: <code>cal 09 2024</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>clear</code></td>
+<td style="text-align: left;">Limpia la terminal.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>who</code></td>
+<td style="text-align: left;">Usuarios activos y detalles (nombre de usuario, terminal, hora de inicio…): <code>who [am i] [-q]</code>. <code>am i</code> sirve para ver quién soy y <code>-q</code> da el número de usuarios y sus nombres.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>finger</code></td>
+<td style="text-align: left;">Obtener información de un usuario conectado: <code>finger usuario</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>id</code></td>
+<td style="text-align: left;">Obtener el identificador de usuario y grupo de un usuario: <code>id usuario</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>passwd</code></td>
+<td style="text-align: left;">Cambio de contraseña de un usuario: <code>passwd usuario</code>. Si ponemos usuario se le cambia a ese; si no, a nosotros. Se puede usar para establecer una contraseña temporal: <code>sudo passwd --minlen 8 --maxdays 90</code> (caracteres y días).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>exit</code></td>
+<td style="text-align: left;">Salir del <em>shell</em> actual. Finalizar sesión.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Los códigos de <code>echo</code> son:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Código</strong></th>
+<th style="text-align: left;"><strong>Significado</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>\b</code></td>
+<td style="text-align: left;">Retroceso de espacio</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\f</code></td>
+<td style="text-align: left;">Salto de página</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\n</code></td>
+<td style="text-align: left;">Salto de línea</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\r</code></td>
+<td style="text-align: left;">Retorno de carro</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\t</code></td>
+<td style="text-align: left;">Tabulador horizontal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\v</code></td>
+<td style="text-align: left;">Tabulador vertical</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\a</code></td>
+<td style="text-align: left;">Alerta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\"</code></td>
+<td style="text-align: left;">Dobles comillas</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="directorios-y-archivos">Directorios y archivos</h3>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Comando</strong></th>
+<th style="text-align: left;"><strong>Función</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>cd</code></td>
+<td style="text-align: left;">Cambiar de directorio (<em>change directory</em>) o moverse entre carpetas, que viene a ser lo mismo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mkdir</code></td>
+<td style="text-align: left;">Crear un directorio o carpeta (<em>make a directory</em>): <code>mkdir home/alumno/documentos/prueba</code>. Podemos omitir <code>home/alumno</code> si es el de inicio. Si no ponemos la ruta, se crea en el directorio actual.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pwd</code></td>
+<td style="text-align: left;">Mostrar el directorio (carpetas).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rmdir</code></td>
+<td style="text-align: left;">Eliminar directorios ya vacíos. Si está lleno, usar <code>-p</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tee</code></td>
+<td style="text-align: left;">Crear archivos y editar: <code>tee [-a] nombre</code>. Con <code>-a</code> los nuevos datos se añaden al final del fichero. <strong>¡Ojo!</strong> Ctrl + D para salir y volver al <em>shell</em>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cat</code></td>
+<td style="text-align: left;">Ver uno o varios archivos (<code>cat fich1</code>) o combinarlos (<code>cat fich1 fich2</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>touch</code></td>
+<td style="text-align: left;">Crear uno o varios archivos vacíos. No reemplaza.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>more</code></td>
+<td style="text-align: left;">Ver archivos por página.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>less</code></td>
+<td style="text-align: left;">Como <code>more</code>, pero con búsqueda de texto, moverse en ambos sentidos, navegación interactiva… Se usan las flechas, AvPág, RePág, Inicio y Fin.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cp</code></td>
+<td style="text-align: left;">Copiar archivos o directorios y cambiar el nombre: <code>cp [-irp] origen destino</code>. El origen y el destino pueden ser dos ficheros, dos directorios o una lista de ficheros y un directorio. <code>-i</code> pide confirmación individual, <code>-r</code> es recursivo y <code>-p</code> copia sin modificar permisos o fechas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rm</code></td>
+<td style="text-align: left;">Eliminar archivos permanentemente: <code>rm [-ir] fichero</code>. <code>-i</code> pide confirmar y <code>-r</code> es recursivo.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mv</code></td>
+<td style="text-align: left;">Mover archivos o cambiar el nombre: <code>mv [-i] archivo nuevo_nombre</code>. Por ejemplo: <code>mv descargas/usuarios.txt uno/dos/usuarios_1.txt</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>head</code></td>
+<td style="text-align: left;">Primeras líneas o caracteres de un archivo de texto. Se le puede indicar el número de líneas o de caracteres.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tail</code></td>
+<td style="text-align: left;">Igual que <code>head</code>, pero al final. Con <code>-</code> empieza por el final, con <code>+</code> empieza por el principio, <code>-c</code> es para caracteres y <code>-f</code> muestra los cambios en tiempo real.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>wc</code></td>
+<td style="text-align: left;">Estadísticas de un fichero (tamaño, longitud…): <code>-c</code> número de <em>bytes</em>, <code>-w</code> número de palabras, <code>-l</code> número de líneas y <code>-L</code> tamaño de la línea más larga.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="comandos-especiales">Comandos especiales</h3>
+<ul>
+<li><p><code>apt</code> / <code>apt-get</code>: instalar, actualizar y gestionar software. Necesita permisos de administrador (<code>sudo</code>).</p>
+<pre><code>sudo apt-get acción paquete
+sudo apt acción paquete</code></pre>
+<p>Las acciones son <code>install</code>, <code>update</code>, <code>remove</code>, <code>clean</code>, <code>autoclean</code> (archivos de paquetes obsoletos), <code>autoremove</code> (paquetes no necesarios) y <code>search</code>.</p></li>
+<li><p><code>df</code> (<em>disk free</em>): espacio total de la partición. El directorio o archivo es opcional: <code>df [opciones] [directorio o archivo]</code></p>
+<ul>
+<li><p><code>-h</code>: tamaños con unidades.</p></li>
+<li><p><code>-T</code>: tipo de sistema de archivos.</p></li>
+<li><p><code>-a</code>: todos los sistemas, incluyendo los de 0 bloques.</p></li>
+</ul></li>
+<li><p><code>lsblk</code>: información de los dispositivos de bloques.</p>
+<ul>
+<li><p><code>-f</code>: información adicional del sistema de archivos (tipo, punto de montaje).</p></li>
+<li><p><code>-o</code>: especificar las columnas de salida (NAME, SIZE…).</p></li>
+</ul></li>
+<li><p><code>uptime</code>: ver cuánto tiempo lleva encendido el sistema.</p></li>
+</ul>
+
+<h2 id="búsquedas">Búsquedas</h2>
+
+<h3 id="find">Find</h3>
+<pre><code>find directorios_donde_buscar -[name|mtime|size|type] expresión</code></pre>
+<ul>
+<li><p><code>-name</code>: por nombre. <code>?</code> es un carácter y <code>*</code> coincide con 0 o más caracteres.</p></li>
+<li><p><code>-mtime</code>: por días. <code>n</code> es el número de días, <code>+n</code> hace más de n días y <code>-n</code> los últimos n.</p></li>
+<li><p><code>-size</code>: por tamaño. <code>+n</code> es más de esa capacidad, <code>-n</code> menos de esa capacidad y <code>n</code> esa capacidad exacta.</p></li>
+<li><p><code>-type</code>: por tipo. <code>f</code> es archivo y <code>d</code> directorio.</p></li>
+<li><p><code>-exec</code>: ejecuta un comando sobre cada archivo encontrado.</p></li>
+</ul>
+
+<h3 id="expresiones-regulares">Expresiones regulares</h3>
+<p>Se componen de <strong>literales</strong>, como «abc», y <strong>metacaracteres</strong>. Hay dos tipos:</p>
+<ul>
+<li><p><strong>Básicas:</strong> las clásicas de UNIX en <code>grep</code> o <code>sed</code>. Usan <code>^ $ . * +</code></p></li>
+<li><p><strong>Extendidas:</strong> más potencia. Usan <code>| ^ [] () \</code></p></li>
+</ul>
+<p>Las <strong>secuencias de escape</strong> transforman los metacaracteres en literales y los literales en metacaracteres.</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Tipo</strong></th>
+<th style="text-align: left;"><strong>Símbolo</strong></th>
+<th style="text-align: left;"><strong>Significado</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Sustitución simple</td>
+<td style="text-align: left;"><code>.</code></td>
+<td style="text-align: left;">Cualquier carácter: <code>a.b</code> = aab, acb…</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alternativa</td>
+<td style="text-align: left;"><code>|</code></td>
+<td style="text-align: left;">«O»: <code>perro|gato</code> = cualquiera que tenga uno.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Clases de caracteres</td>
+<td style="text-align: left;"><code>[]</code></td>
+<td style="text-align: left;">Buscar caracteres en grupos: <code>[abc]</code> = a, b, c.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Posición</td>
+<td style="text-align: left;"><code>^</code></td>
+<td style="text-align: left;">Individual: tiene que estar al inicio de la cadena. Con corchetes: no puede coincidir con los caracteres de ese grupo (<code>[^0-9]</code> = no decimal).</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>$</code></td>
+<td style="text-align: left;">Al final de la cadena de caracteres.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Repetición</td>
+<td style="text-align: left;"><code>*</code></td>
+<td style="text-align: left;">0 o más ocurrencias de la expresión regular.</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>+</code></td>
+<td style="text-align: left;">1 o más ocurrencias.</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>?</code></td>
+<td style="text-align: left;">1 o ninguna ocurrencia.</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>{}</code></td>
+<td style="text-align: left;">Literales; encierran un número: <code>a{1,3}</code> = a, aa, aaa.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Agrupación</td>
+<td style="text-align: left;"><code>()</code></td>
+<td style="text-align: left;">Regiones en una expresión: <code>(ab)</code> = ab, abab, ababab…</td>
+</tr>
+<tr>
+<td style="text-align: left;">Delimitar</td>
+<td style="text-align: left;"><code>\&lt; \&gt;</code></td>
+<td style="text-align: left;">Palabra sola, no forma parte de otra.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="grep">Grep</h3>
+<p>Busca patrones de texto en archivos:</p>
+<pre><code>grep [-virnwcE] [patrón] [archivo]</code></pre>
+<ul>
+<li><p><code>-v</code>: muestra las líneas sin el patrón.</p></li>
+<li><p><code>-i</code>: ignora mayúsculas y minúsculas.</p></li>
+<li><p><code>-r</code>: búsqueda recursiva.</p></li>
+<li><p><code>-n</code>: muestra el número de línea junto a la línea.</p></li>
+<li><p><code>-w</code>: solo selecciona concordantes con la expresión regular que formen palabras completas.</p></li>
+<li><p><code>-c</code>: número de líneas con el patrón.</p></li>
+<li><p><code>-E</code>: uso de expresiones regulares extendidas.</p></li>
+</ul>
+
+<h2 id="nano-y-scripts">Nano y scripts</h2>
+
+<h3 id="nano">Nano</h3>
+<p>Se abre con <code>nano documento</code>. La movilidad es por flechas y tiene un menú inferior con opciones.</p>
+
+<h3 id="scripts">Scripts</h3>
+<ul>
+<li><p><strong>Definición:</strong> empezamos el <em>script</em> con <code>#!/bin/bash</code></p></li>
+<li><p><strong>Permisos:</strong> los damos con <code>chmod u+x script</code></p></li>
+<li><p><strong>Comentarios:</strong> con <code>#</code></p></li>
+</ul>
+<h4 id="variables">Variables</h4>
+<p>Por defecto son texto.</p>
+<pre><code>var1=6
+var2=&quot;Hola&quot;</code></pre>
+<p>Se accede a ellas con <code>${var:pos_inicial:longitud}</code>. También podemos convertir a mayúsculas o minúsculas, por ejemplo <code>${var1,,}</code>:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Símbolo</strong></th>
+<th style="text-align: left;"><strong>Conversión</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>^</code></td>
+<td style="text-align: left;">Primera letra a mayúscula</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>^^</code></td>
+<td style="text-align: left;">Todas a mayúsculas</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>,</code></td>
+<td style="text-align: left;">Primera letra a minúscula</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>,,</code></td>
+<td style="text-align: left;">Todas a minúsculas</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4 id="parámetros">Parámetros</h4>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Parámetro</strong></th>
+<th style="text-align: left;"><strong>Significado</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>$0</code></td>
+<td style="text-align: left;"><em>Script</em> actual (nombre)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$1</code> - <code>$9</code></td>
+<td style="text-align: left;">Argumentos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$#</code></td>
+<td style="text-align: left;">Número de argumentos</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$*</code></td>
+<td style="text-align: left;">Todos los argumentos en cadena (excepto 0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$@</code></td>
+<td style="text-align: left;">Todos los argumentos en lista (excepto 0)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$$</code></td>
+<td style="text-align: left;">PID del proceso <em>shell</em> actual</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$!</code></td>
+<td style="text-align: left;">PID del último proceso lanzado como tarea de fondo</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$?</code></td>
+<td style="text-align: left;">Código de retorno del último comando o <em>script</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$LINENO</code></td>
+<td style="text-align: left;">Número de línea del <em>script</em> donde aparece</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="comandos-para-scripts">Comandos para scripts</h3>
+<ul>
+<li><p><code>shift</code>: desplaza a la izquierda los argumentos del <em>script</em> (menos el 0).</p></li>
+<li><p><code>echo</code>: muestra por pantalla.</p></li>
+<li><p><code>read</code>: lee información de teclado y la asigna a una variable.</p></li>
+<li><p><code>exit</code>: finaliza el <em>script</em> y da el código de retorno.</p></li>
+<li><p><code>id -u</code>: devuelve el UID de quien ejecuta.</p></li>
+<li><p><code>expr</code>: suma, resta, multiplicación, división y módulo. Hay que <strong>escapar el asterisco</strong> y dejar espacios.</p>
+<pre><code>expr arg1 op arg2 [op arg3...]
+expr 1 + 1     # 2
+expr 5 \* 5    # 25</code></pre></li>
+<li><p><code>let</code>: similar a <code>expr</code>, con suma, resta, multiplicación, división entera, módulo y potencia. Puedes usar <code>=</code> para asignar el resultado a una variable. Se puede escribir como <code>let expresión</code> o <code>((expresión))</code>.</p>
+<pre><code>let d=4+6
+((12-4))</code></pre></li>
+</ul>
+
+<h3 id="estructuras">Estructuras</h3>
+<h4 id="if">If</h4>
+<pre><code>if orden; then
+    orden
+elif orden; then
+    orden
+else
+    orden
+fi</code></pre>
+<h4 id="case">Case</h4>
+<pre><code>case opción in
+    1)
+        echo &quot;Opc 1&quot;
+        ;;
+    2)
+        echo &quot;Opc 2&quot;
+        ;;
+esac</code></pre>
+<h4 id="for">For</h4>
+<pre><code>for animal in perro gato
+do
+    echo $animal
+done</code></pre>
+<p>También se puede recorrer una secuencia, con <code>{1..5}</code> o <code>$(seq 1 2 10)</code>, o usar estas cabeceras:</p>
+<pre><code>for ((i=0; i&lt;5; i++))
+for archivo in /ruta/.../*</code></pre>
+<h4 id="while">While</h4>
+<pre><code>while [ condición ]
+do
+    # código
+done</code></pre>
+<h4 id="funciones">Funciones</h4>
+<pre><code>mi_funcion() {
+    # contenido
+    return/echo
+}</code></pre>
+<p><strong>¡Ojo!</strong> <code>return</code> es para booleanos y <code>echo</code> para el resto de tipos.</p>
+{% endraw %}

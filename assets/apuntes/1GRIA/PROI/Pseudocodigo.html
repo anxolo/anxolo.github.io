@@ -1,0 +1,186 @@
+---
+layout: new_apuntamentos
+title: "Pseudocódigo a código"
+subject: "Programación I"
+lang: es
+use_math: false
+pdf: "pdf/pseudocodigo-a-codigo.pdf"
+chuleta: "chuletas/PROI_Pseudocodigo_amano.pdf"
+---
+{% raw %}
+<h2 id="pseudocódigo-a-python">Pseudocódigo a Python</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Pseudocódigo</strong></th>
+<th style="text-align: left;"><strong>Python</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Escribir("Hola Mundo")</code></td>
+<td style="text-align: left;"><code>print("Hola Mundo")</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Definir variable como cadena</code></td>
+<td style="text-align: left;"><code>variable = ""</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Leer() variable cadena</code></td>
+<td style="text-align: left;"><code>variable = input()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cadena &lt;- hola</code></td>
+<td style="text-align: left;"><code>cadena = "Hola"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>real &lt;- 6,1</code></td>
+<td style="text-align: left;"><code>real = 6.1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>entero &lt;- 3</code></td>
+<td style="text-align: left;"><code>entero = 3</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ctr &lt;- ctr + 1</code></td>
+<td style="text-align: left;"><code>ctr = ctr + 1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>variable &lt;- Falso</code></td>
+<td style="text-align: left;"><code>variable = False</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Definir variable como entero</code></td>
+<td style="text-align: left;"><code>variable = int(input())</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Si... Si no...</code></td>
+<td style="text-align: left;"><code>if ...: ... else: ...</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Mientras... Haz...</code></td>
+<td style="text-align: left;"><code>while ...:</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>El condicional se escribe de la siguiente forma. Si se continúa, se usa <code>elif</code>.</p>
+<pre><code>if condición:
+    print
+else:
+    print</code></pre>
+
+<h2 id="operadores">Operadores</h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Pseudocódigo</strong></th>
+<th style="text-align: left;"><strong>Python</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>x + y</code></td>
+<td style="text-align: left;"><code>x + y</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>x - y</code></td>
+<td style="text-align: left;"><code>x - y</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>x * y</code></td>
+<td style="text-align: left;"><code>x * y</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>x / y</code></td>
+<td style="text-align: left;"><code>x / y</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>x módulo y</code></td>
+<td style="text-align: left;"><code>x % y</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="secuencias-variables-datos-y-operadores">Secuencias, variables, datos y operadores</h2>
+
+<h3 id="tipos-de-datos">Tipos de datos</h3>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Tipo</strong></th>
+<th style="text-align: left;"><strong>Significado</strong></th>
+<th style="text-align: left;"><strong>Ejemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">Enteros</td>
+<td style="text-align: left;">42</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">Reales</td>
+<td style="text-align: left;">3,14</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>str</code></td>
+<td style="text-align: left;">Cadenas de caracteres</td>
+<td style="text-align: left;">Hola</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;">Verdadero o falso</td>
+<td style="text-align: left;">True</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="abreviaturas">Abreviaturas</h3>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Operador</strong></th>
+<th style="text-align: left;"><strong>Significado</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>+=</code></td>
+<td style="text-align: left;">Suma</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-=</code></td>
+<td style="text-align: left;">Resta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*=</code></td>
+<td style="text-align: left;">Producto</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>**=</code></td>
+<td style="text-align: left;">Potencia</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/=</code></td>
+<td style="text-align: left;">División</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>//=</code></td>
+<td style="text-align: left;">División entera</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>%=</code>&amp;Resto de la división</td>
+<td style="text-align: left;">Resto de la división</td>
+</tr>
+</tbody>
+</table>
+</div>
+{% endraw %}
