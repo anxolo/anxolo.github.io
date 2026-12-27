@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anxo López Rodríguez - {{ page.title }}</title>
+    <meta name="description" content="Anxo López Rodríguez">
+    <meta name="color-scheme" content="light dark">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-body: #F8FAFC;
+            --bg-link: #FFFFFF;
+            --text-title: #0F172A;
+            --text-body: #334155;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --blue: #768CB6;
+            --text-icon: #334155;
+        }
+        :root.dark {
+            --bg-body: #0F172A;
+            --bg-link: #1E293B;
+            --text-title: #FFFFFF;
+            --text-body: #CBD5E1;
+            --text-muted: #94A3B8;
+            --border: #334155;
+            --text-icon: #F1F5F9;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-body);
+            background-color: var(--bg-body);
+            transition: background-color .3s ease, color .3s ease;
+        }
+        a { color: inherit; text-decoration: none; }
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+        .top {
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            font-size: .875rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .langs { display: flex; gap: .25rem; }
+        .langs a { padding: .35rem .5rem; }
+        .langs a:hover, .langs a[aria-current] { color: var(--text-title); }
+        .langs a[aria-current] { font-weight: 800; }
+        #theme-toggle {
+            width: 2.5rem;
+            height: 2.5rem;
+            border: 0;
+            background: none;
+            color: var(--text-body);
+            font-size: 1.125rem;
+            cursor: pointer;
+        }
+        .dark #theme-toggle { color: #FACC15; }
+
+        main {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            max-width: 30rem;
+            margin: 0 auto;
+            padding: .5rem 1.25rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+        .avatar {
+            width: 8rem;
+            height: 8rem;
+            margin: 0 auto 1.25rem;
+            border-radius: 50%;
+            border: 4px solid var(--border);
+            object-fit: cover;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .1);
+        }
+        h1 { margin: 0 0 1rem; font-size: clamp(1.7rem, 7vw, 2.25rem); font-weight: 800; line-height: 1.2; letter-spacing: -.025em; color: var(--text-title); }
+        .bio { margin: 0 0 .75rem; font-size: .95rem; }
+
+        .links { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .85rem; }
+        .links a {
+            display: grid;
+            grid-template-columns: 2.75rem 1fr 2.75rem;
+            align-items: center;
+            padding: .6rem;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background-color: var(--bg-link);
+            color: var(--text-title);
+            font-weight: 700;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, .07);
+            transition: transform .2s ease, box-shadow .2s ease, background-color .3s ease;
+        }
+        .links a:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .15); }
+        .links i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            color: var(--text-icon);
+            font-size: 1.6rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
+    </style>
+    <script>
+        localStorage.setItem('lang', '{{ page.lang }}');
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+    </script>
+</head>
+<body>
+    <div class="top">
+        <nav class="langs" aria-label="{{ page.lang_label }}">
+            <a href="/gl/contactme-rrss" lang="gl"{% if page.lang == 'gl' %} aria-current="page"{% endif %}>GL</a>
+            <a href="/es/contactme-rrss" lang="es"{% if page.lang == 'es' %} aria-current="page"{% endif %}>ES</a>
+            <a href="/en/contactme-rrss" lang="en"{% if page.lang == 'en' %} aria-current="page"{% endif %}>EN</a>
+        </nav>
+        <button id="theme-toggle" type="button" aria-label="{{ page.theme_label }}"><i class="fa-solid fa-moon"></i></button>
+    </div>
+
+    <main>
+        <img class="avatar" src="/assets/pictures/anxo-rrss.jpg" alt="{{ page.photo_alt }}">
+        <h1>Anxo López Rodríguez</h1>
+        {{ content }}
+        <ul class="links">
+            <li><a href="https://instagram.com/anxolo_"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></a></li>
+            <li><a href="https://www.x.com/anxolo_/"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><span>X (Twitter)</span></a></li>
+            <li><a href="https://bsky.app/profile/anxolo.bsky.social"><i class="fa-brands fa-bluesky" aria-hidden="true"></i><span>Bluesky</span></a></li>
+            <li><a href="https://es.linkedin.com/in/anxo-lopez-rodriguez"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a></li>
+            <li><a href="https://github.com/anxolo"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a></li>
+            <li><a href="/{{ page.lang }}/"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>{{ page.web_label }}</span></a></li>
+        </ul>
+    </main>
+
+    <script>
+        const root = document.documentElement;
+        const toggle = document.getElementById('theme-toggle');
+        const isDark = () => root.classList.contains('dark');
+
+        function paintToggle() {
+            toggle.firstElementChild.className = isDark() ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+        toggle.addEventListener('click', () => {
+            root.classList.toggle('dark');
+            localStorage.setItem('theme', isDark() ? 'dark' : 'light');
+            paintToggle();
+        });
+        paintToggle();
+    </script>
+</body>
+</html>
